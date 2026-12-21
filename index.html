@@ -12,122 +12,142 @@
   <style>
     :root {
       --tosca: #00A693;
-      --tosca-dark: #008273;
+      --tosca-dark: #007f70;
       --gold: #D4AF37;
     }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(135deg, #f0fdfa 0%, #e6f6f4 50%, #f8fafc 100%);
+      background: #f2f8f7;
       color: #0f172a;
       overflow-x: hidden;
+    }
+    .digital-card {
+      background: #ffffff;
+      border: 1px solid #d5ebe7;
+      border-radius: 1.25rem;
+      box-shadow: 0 6px 20px -6px rgba(0, 166, 147, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .digital-card:hover {
+      border-color: #00A693;
+      box-shadow: 0 10px 26px -8px rgba(0, 166, 147, 0.22);
+    }
+    .menu-card.active {
+      background: linear-gradient(135deg, #00A693 0%, #007f70 100%);
+      color: #ffffff;
+      border-color: #007f70;
+      box-shadow: 0 8px 20px -4px rgba(0, 166, 147, 0.45);
     }
     .grid-cell {
       transition: transform 0.08s ease, background-color 0.08s ease, color 0.08s ease;
     }
     .grid-cell.active {
-      background: linear-gradient(135deg, #00A693, #008273);
+      background: linear-gradient(135deg, #00A693, #007f70);
       color: #fff !important;
-      transform: scale(1.18);
+      transform: scale(1.16);
       z-index: 10;
       box-shadow: 0 0 18px rgba(0, 166, 147, 0.75), 0 0 0 2px #D4AF37;
       border-color: #D4AF37 !important;
     }
     .grid-cell.winner {
-      background: linear-gradient(135deg, #D4AF37, #F59E0B);
+      background: linear-gradient(135deg, #D4AF37, #f59e0b);
       color: #fff !important;
       border-color: #b45309 !important;
     }
     @keyframes popZoom {
       0% { transform: scale(0.3); opacity: 0; }
-      50% { transform: scale(1.15); opacity: 1; }
+      55% { transform: scale(1.12); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
     .animate-pop {
-      animation: popZoom 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: popZoom 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .machine-display {
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(160deg, #0b1922 0%, #0f2a2e 60%, #091d1f 100%);
       border: 3px solid var(--gold);
-      box-shadow: inset 0 4px 20px rgba(0,0,0,0.6), 0 12px 30px rgba(0, 166, 147, 0.2);
+      box-shadow: inset 0 4px 28px rgba(0,0,0,0.55), 0 16px 36px -10px rgba(0, 166, 147, 0.35);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- SIDEBAR -->
-  <aside class="w-full lg:w-80 bg-white border-b lg:border-b-0 lg:border-r border-teal-100 shadow-lg flex flex-col z-20 shrink-0">
-    <div class="p-5 bg-gradient-to-br from-[#00A693] to-[#007a6c] text-white">
+  <!-- SIDEBAR KARTU DIGITAL -->
+  <aside class="w-full lg:w-80 bg-white border-b lg:border-b-0 lg:border-r border-teal-100 shadow-sm flex flex-col z-20 shrink-0">
+    <!-- Brand Header -->
+    <div class="p-5 bg-gradient-to-br from-[#00A693] to-[#007466] text-white">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl shadow-inner">🎁</div>
+        <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl shadow-inner border border-white/25">🎁</div>
         <div>
           <h1 class="font-extrabold text-base leading-tight tracking-wide">MESIN SPRINT</h1>
-          <p class="text-xs text-teal-100 font-semibold tracking-widest">DOORPRIZE & REGISTRASI</p>
+          <p class="text-[11px] text-teal-100 font-semibold tracking-widest uppercase">Doorprize & Registrasi</p>
         </div>
       </div>
     </div>
 
     <div class="p-4 flex-1 overflow-y-auto space-y-4">
-      <!-- Status Integrasi Spreadsheet -->
-      <div class="p-3 rounded-xl border border-teal-200 bg-teal-50/60">
-        <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-bold text-teal-900">Data Spreadsheet</span>
-          <span id="syncBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Menunggu</span>
+      <!-- Kartu Status Sinkronisasi Spreadsheet -->
+      <div class="p-3.5 rounded-2xl bg-teal-50/70 border border-teal-200/80 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-teal-950">Status Spreadsheet</span>
+          <span id="syncBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Menunggu</span>
         </div>
-        <p class="text-xs text-slate-600 mb-2">Total peserta terintegrasi: <strong id="totalPesertaLabel">0</strong></p>
+        <p id="syncSheetInfo" class="text-[11px] text-teal-900/75">Terhubung ke: <strong id="namaTabAktif">Belum tersambung</strong></p>
         <div class="flex gap-2">
-          <button onclick="muatDataSpreadsheet()" class="flex-1 text-xs font-bold bg-[#00A693] hover:bg-[#008273] text-white py-1.5 rounded-lg transition">↻ Sinkron Data</button>
-          <button onclick="bukaModalSetting()" class="px-2.5 text-xs font-bold bg-white border border-teal-300 text-teal-800 hover:bg-teal-50 rounded-lg transition" title="Pengaturan URL Apps Script">⚙️</button>
+          <button onclick="muatDataSpreadsheet()" class="flex-1 text-xs font-bold bg-[#00A693] hover:bg-[#007f70] text-white py-2 rounded-xl transition shadow-sm">↻ Sinkron Sekarang</button>
+          <button onclick="bukaModalSetting()" class="px-3 text-xs font-bold bg-white border border-teal-300 text-teal-800 hover:bg-teal-50 rounded-xl transition" title="Atur URL Apps Script">⚙️</button>
         </div>
       </div>
 
-      <!-- Menu Utama: Registrasi Peserta -->
-      <div class="space-y-1.5">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">Menu Utama</p>
-        <button onclick="gantiHalaman('registrasi')" id="nav-registrasi" class="w-full text-left p-3 rounded-xl border-2 transition flex items-center justify-between">
-          <div>
-            <div class="font-bold text-sm">📝 Registrasi Peserta</div>
-            <div class="text-xs opacity-75">Input & Daftar Hadir</div>
-          </div>
-          <span id="badgeTotalReg" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">0</span>
-        </button>
-      </div>
-
-      <!-- Menu Sesi Undian Doorprize -->
+      <!-- Menu Kartu Digital -->
       <div class="space-y-2">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">Mesin Sprint Doorprize</p>
-
-        <button onclick="pilihSesi('hiburan1')" id="btn-hiburan1" class="w-full text-left p-3 rounded-xl border-2 transition flex items-center justify-between">
-          <div>
-            <div class="font-bold text-sm">Hadiah Hiburan • Sesi 1</div>
-            <div class="text-xs opacity-75">Target: 10 Pemenang</div>
+        <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 px-1">Menu Utama</p>
+        <button onclick="gantiHalaman('registrasi')" id="nav-registrasi" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">📝</span>
+            <div>
+              <div class="font-extrabold text-sm leading-tight">Registrasi Peserta</div>
+              <div class="text-[11px] opacity-80">Input & Daftar Hadir</div>
+            </div>
           </div>
-          <span id="count-hiburan1" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">0/10</span>
-        </button>
-
-        <button onclick="pilihSesi('hiburan2')" id="btn-hiburan2" class="w-full text-left p-3 rounded-xl border-2 transition flex items-center justify-between">
-          <div>
-            <div class="font-bold text-sm">Hadiah Hiburan • Sesi 2</div>
-            <div class="text-xs opacity-75">Target: 10 Pemenang</div>
-          </div>
-          <span id="count-hiburan2" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-100 text-teal-800">0/10</span>
-        </button>
-
-        <button onclick="pilihSesi('utama')" id="btn-utama" class="w-full text-left p-3 rounded-xl border-2 transition flex items-center justify-between">
-          <div>
-            <div class="font-bold text-sm">🏆 Hadiah Utama</div>
-            <div class="text-xs opacity-75">Target: 3 Pemenang</div>
-          </div>
-          <span id="count-utama" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">0/3</span>
+          <span id="badgeTotalReg" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-100 text-teal-900">0</span>
         </button>
       </div>
 
-      <!-- Riwayat Pemenang Sesi Aktif -->
+      <div class="space-y-2">
+        <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 px-1">Sesi Sprint Doorprize</p>
+
+        <button onclick="pilihSesi('hiburan1')" id="btn-hiburan1" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
+          <div>
+            <div class="font-extrabold text-sm">Hiburan • Sesi 1</div>
+            <div class="text-[11px] opacity-80">Target: 10 Pemenang</div>
+          </div>
+          <span id="count-hiburan1" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-100 text-teal-900">0/10</span>
+        </button>
+
+        <button onclick="pilihSesi('hiburan2')" id="btn-hiburan2" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
+          <div>
+            <div class="font-extrabold text-sm">Hiburan • Sesi 2</div>
+            <div class="text-[11px] opacity-80">Target: 10 Pemenang</div>
+          </div>
+          <span id="count-hiburan2" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-100 text-teal-900">0/10</span>
+        </button>
+
+        <button onclick="pilihSesi('utama')" id="btn-utama" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
+          <div>
+            <div class="font-extrabold text-sm">🏆 Hadiah Utama</div>
+            <div class="text-[11px] opacity-80">Target: 3 Pemenang</div>
+          </div>
+          <span id="count-utama" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">0/3</span>
+        </button>
+      </div>
+
+      <!-- Riwayat Pemenang -->
       <div class="space-y-2 pt-2 border-t border-slate-100">
         <div class="flex items-center justify-between px-1">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Riwayat Pemenang</p>
+          <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Riwayat Pemenang</p>
           <button onclick="konfirmasiReset()" class="text-[11px] font-bold text-rose-600 hover:underline">Reset</button>
         </div>
-        <div id="daftarPemenang" class="space-y-1.5 max-h-48 overflow-y-auto pr-1 text-xs">
+        <div id="daftarPemenang" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs">
           <p class="text-slate-400 italic text-center py-3">Belum ada pemenang.</p>
         </div>
       </div>
@@ -135,73 +155,100 @@
   </aside>
 
   <!-- AREA UTAMA -->
-  <main class="flex-1 p-4 lg:p-6 max-w-6xl mx-auto w-full">
+  <main class="flex-1 p-4 lg:p-6 max-w-6xl mx-auto w-full space-y-5">
 
-    <!-- ==================== HALAMAN 1: MESIN SPRINT DOORPRIZE ==================== -->
+    <!-- BAR KARTU STATISTIK RINGKAS -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="digital-card p-4 flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-teal-100 text-[#007f70] flex items-center justify-center text-xl font-bold">👥</div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Peserta</p>
+          <p id="statTotalPeserta" class="text-2xl font-extrabold text-slate-900 leading-none mt-0.5">0</p>
+        </div>
+      </div>
+      <div class="digital-card p-4 flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-bold">🎟️</div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Belum Menang</p>
+          <p id="statSisaPeserta" class="text-2xl font-extrabold text-[#007f70] leading-none mt-0.5">0</p>
+        </div>
+      </div>
+      <div class="digital-card p-4 flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold">🏅</div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Pemenang</p>
+          <p id="statTotalPemenang" class="text-2xl font-extrabold text-amber-600 leading-none mt-0.5">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 1: MESIN SPRINT DOORPRIZE ==================== -->
     <section id="view-sprint" class="space-y-4">
-      <!-- Header Mesin Sprint Doorprize -->
-      <div class="machine-display rounded-2xl p-5 lg:p-6 text-center text-white relative overflow-hidden">
-        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/10 border border-[#D4AF37]/50 text-[#FDE68A] text-xs font-bold tracking-widest uppercase mb-2">
+      <div class="machine-display rounded-3xl p-6 lg:p-8 text-center text-white relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#D4AF37]/60 text-[#FDE68A] text-xs font-extrabold tracking-widest uppercase mb-3">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           MESIN SPRINT DOORPRIZE
         </div>
 
-        <div id="displayNomor" class="text-5xl lg:text-7xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-teal-100 to-[#D4AF37] my-1">
+        <div id="displayNomor" class="text-6xl lg:text-8xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-teal-100 to-[#D4AF37] my-1">
           SIAP!
         </div>
-        <div id="displayNama" class="text-sm lg:text-lg font-semibold text-teal-200 min-h-[28px]">
-          Tekan tombol MULAI SPRINT (5 Detik) untuk mengacak
+        <div id="displayNama" class="text-sm lg:text-xl font-bold text-teal-200 min-h-[30px]">
+          Tekan MULAI SPRINT (5 Detik) untuk mengacak seluruh nomor peserta
         </div>
 
-        <div class="w-full max-w-md mx-auto h-2 bg-white/10 rounded-full overflow-hidden mt-3">
-          <div id="progressBar" class="h-full bg-gradient-to-r from-[#00A693] via-emerald-300 to-[#D4AF37] w-0 transition-none"></div>
+        <div class="w-full max-w-lg mx-auto h-2.5 bg-white/10 rounded-full overflow-hidden mt-4">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-[#00A693] via-emerald-300 to-[#D4AF37] w-0"></div>
         </div>
       </div>
 
-      <!-- Kontrol & Nama Hadiah -->
-      <div class="bg-white rounded-2xl border border-teal-100 p-4 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">
+      <!-- Kontrol Undian -->
+      <div class="digital-card p-4 flex flex-col md:flex-row items-center justify-between gap-3">
         <div class="w-full md:w-1/2">
-          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Hadiah untuk <span id="labelSesiAktif" class="text-[#00A693]">Hadiah Hiburan • Sesi 1</span>:</label>
-          <input id="inputHadiah" type="text" value="Hadiah Hiburan Sesi 1" class="w-full text-sm font-bold px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A693]" />
+          <label class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">Hadiah untuk <span id="labelSesiAktif" class="text-[#00A693]">Hiburan • Sesi 1</span>:</label>
+          <input id="inputHadiah" type="text" value="Hadiah Hiburan Sesi 1" class="w-full text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A693]" />
         </div>
-        <button id="btnMulai" onclick="mulaiSprint()" class="w-full md:w-auto px-8 py-3.5 rounded-2xl font-extrabold text-white text-sm lg:text-base bg-gradient-to-r from-[#00A693] to-[#007a6c] hover:from-[#008e7e] hover:to-[#006357] shadow-lg shadow-teal-600/30 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50">
+        <button id="btnMulai" onclick="mulaiSprint()" class="w-full md:w-auto px-8 py-3.5 rounded-2xl font-extrabold text-white text-sm lg:text-base bg-gradient-to-r from-[#00A693] to-[#007466] hover:brightness-110 shadow-lg shadow-teal-600/30 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50">
           <span>🚀</span>
           <span>MULAI SPRINT (5 DETIK)</span>
         </button>
       </div>
 
-      <!-- Grid Nomor Peserta -->
-      <div class="bg-white rounded-2xl border border-teal-100 shadow-md p-4">
+      <!-- Kartu Grid Nomor Peserta -->
+      <div class="digital-card p-5">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Nomor Peserta Terdaftar (Sinkron dari Spreadsheet)</h2>
-          <span id="infoSisa" class="text-xs font-bold text-[#00A693]">Tersedia: 0 nomor</span>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Nomor Peserta Terdaftar</h2>
+          <span id="infoSisa" class="text-xs font-extrabold text-[#00A693]">Tersedia: 0 nomor</span>
         </div>
         <div id="gridPeserta" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2 max-h-[380px] overflow-y-auto p-1"></div>
       </div>
     </section>
 
-    <!-- ==================== HALAMAN 2: REGISTRASI PESERTA ==================== -->
+    <!-- ==================== VIEW 2: REGISTRASI PESERTA ==================== -->
     <section id="view-registrasi" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-teal-100 shadow-md overflow-hidden">
-        <div class="bg-gradient-to-r from-[#00A693] to-[#008273] p-5 text-white">
-          <h2 class="text-lg font-extrabold">📝 Form Registrasi Peserta Doorprize</h2>
-          <p class="text-xs text-teal-100 mt-0.5">Setiap peserta yang didaftarkan otomatis mendapat Nomor Peserta & langsung masuk ke Mesin Sprint Doorprize.</p>
+      <div class="digital-card overflow-hidden">
+        <div class="bg-gradient-to-r from-[#00A693] to-[#007466] p-5 text-white flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold">📝 Form Registrasi Peserta</h2>
+            <p class="text-xs text-teal-100 mt-0.5">Data langsung tersimpan ke Google Sheets & masuk ke antrean undian.</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 border border-white/25">Sinkronisasi Langsung</span>
         </div>
 
         <form id="formRegistrasi" onsubmit="simpanRegistrasi(event)" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Waktu Kedatangan</label>
-            <input id="regWaktu" type="datetime-local" required class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:border-[#00A693]" />
+            <input id="regWaktu" type="datetime-local" required class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:border-[#00A693]" />
           </div>
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap <span class="text-rose-500">*</span></label>
-            <input id="regNama" type="text" required placeholder="Contoh: Ahmad Fauzan" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A693]" />
+            <input id="regNama" type="text" required placeholder="Masukkan nama lengkap" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A693]" />
           </div>
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Kecamatan <span class="text-rose-500">*</span></label>
-            <select id="regKecamatan" required class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-[#00A693]">
+            <select id="regKecamatan" required class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-[#00A693]">
               <option value="">-- Pilih Kecamatan --</option>
               <option value="Palu Selatan">Palu Selatan</option>
               <option value="Palu Timur">Palu Timur</option>
@@ -216,51 +263,37 @@
 
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nomor HP / WhatsApp <span class="text-rose-500">*</span></label>
-            <input id="regHp" type="tel" required placeholder="Contoh: 081234567890" class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A693]" />
+            <input id="regHp" type="tel" required placeholder="Contoh: 081234567890" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A693]" />
           </div>
 
           <div class="md:col-span-2">
             <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap <span class="text-rose-500">*</span></label>
-            <textarea id="regAlamat" rows="2" required placeholder="Jalan, Kelurahan, RT/RW..." class="w-full text-sm px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A693]"></textarea>
+            <textarea id="regAlamat" rows="2" required placeholder="Jalan, Kelurahan, RT/RW..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A693]"></textarea>
           </div>
 
           <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
-            <span id="regStatus" class="text-xs font-semibold text-slate-500"></span>
-            <button id="btnSimpanReg" type="submit" class="px-6 py-3 rounded-xl font-extrabold text-sm text-white bg-[#00A693] hover:bg-[#008273] shadow-md transition disabled:opacity-50">
-              + Simpan & Daftarkan ke Mesin Sprint
+            <span id="regStatus" class="text-xs font-bold text-slate-500"></span>
+            <button id="btnSimpanReg" type="submit" class="px-6 py-3 rounded-xl font-extrabold text-sm text-white bg-[#00A693] hover:bg-[#007f70] shadow-md transition disabled:opacity-50">
+              + Simpan & Daftarkan Peserta
             </button>
           </div>
         </form>
       </div>
 
-      <!-- Tabel Daftar Peserta -->
-      <div class="bg-white rounded-2xl border border-teal-100 shadow-md p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="text-sm font-extrabold text-slate-800">Daftar Peserta Terdaftar (<span id="countTabelPeserta">0</span>)</h3>
-          <input id="cariPeserta" oninput="renderTabelPeserta()" type="text" placeholder="Cari nama / nomor / kecamatan..." class="text-xs px-3 py-2 rounded-xl border border-slate-300 w-60 focus:outline-none focus:border-[#00A693]" />
+      <!-- Kartu Daftar Peserta Digital -->
+      <div class="digital-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-slate-800">Daftar Kartu Peserta (<span id="countKartuPeserta">0</span>)</h3>
+          <input id="cariPeserta" oninput="renderKartuPeserta()" type="text" placeholder="Cari nama / nomor / kecamatan..." class="text-xs px-3.5 py-2 rounded-xl border border-slate-300 w-64 focus:outline-none focus:border-[#00A693]" />
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse">
-            <thead>
-              <tr class="bg-teal-50 text-teal-900 border-b border-teal-200">
-                <th class="p-2.5 font-extrabold">No. Undian</th>
-                <th class="p-2.5 font-extrabold">Waktu Kedatangan</th>
-                <th class="p-2.5 font-extrabold">Nama Lengkap</th>
-                <th class="p-2.5 font-extrabold">Kecamatan</th>
-                <th class="p-2.5 font-extrabold">Alamat</th>
-                <th class="p-2.5 font-extrabold">Nomor HP</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyPeserta" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
+        <div id="gridKartuPeserta" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- OVERLAY HITUNGAN 1 - 2 - 3 -->
-  <div id="overlayCountdown" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center flex-col">
+  <!-- OVERLAY HITUNGAN 1-2-3 -->
+  <div id="overlayCountdown" class="fixed inset-0 bg-slate-900/85 backdrop-blur-sm z-50 hidden items-center justify-center flex-col">
     <p class="text-teal-200 font-bold tracking-widest uppercase text-sm mb-4">MESIN SPRINT DOORPRIZE</p>
     <div id="countdownNumber" class="text-[11rem] leading-none font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white to-[#D4AF37] drop-shadow-2xl">1</div>
   </div>
@@ -271,35 +304,35 @@
       <div class="w-16 h-16 mx-auto -mt-12 rounded-2xl bg-gradient-to-br from-[#D4AF37] to-amber-500 text-white flex items-center justify-center text-3xl shadow-lg">🎉</div>
       <p class="text-xs font-extrabold tracking-widest uppercase text-[#00A693] mt-3">SELAMAT KEPADA PEMENANG!</p>
       <div id="winNomor" class="text-5xl font-extrabold text-slate-900 my-1">-</div>
-      <div id="winNama" class="text-xl font-bold text-[#008273]">-</div>
+      <div id="winNama" class="text-xl font-bold text-[#007f70]">-</div>
       <div id="winKecamatan" class="text-xs font-semibold text-slate-500 mb-3">-</div>
       <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">
         <p class="text-[11px] font-bold uppercase text-amber-700">Hadiah yang Diraih:</p>
         <p id="winHadiah" class="text-sm font-extrabold text-amber-900 mt-0.5">-</p>
       </div>
-      <p id="winSyncStatus" class="text-[11px] text-slate-500 mb-4">Menyimpan ke Google Sheets...</p>
-      <button onclick="tutupModalPemenang()" class="w-full py-3 rounded-xl font-extrabold text-white bg-[#00A693] hover:bg-[#008273] transition">Tutup & Lanjutkan</button>
+      <p id="winSyncStatus" class="text-[11px] font-semibold text-slate-500 mb-4">Menyimpan ke Google Sheets...</p>
+      <button onclick="tutupModalPemenang()" class="w-full py-3 rounded-xl font-extrabold text-white bg-[#00A693] hover:bg-[#007f70] transition">Tutup & Lanjutkan</button>
     </div>
   </div>
 
-  <!-- MODAL PENGATURAN SPREADSHEET -->
+  <!-- MODAL PENGATURAN URL GAS -->
   <div id="modalSetting" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
-      <h3 class="text-lg font-extrabold text-slate-900">⚙️ Pengaturan URL Google Apps Script</h3>
-      <p class="text-xs text-slate-600">Tempel URL Web App (`https://script.google.com/macros/s/AKfycbxBpyPzge8q0OyfEqxcQDaqnWS9e0-dpwJ1bPapS4c39clqE0xb7YdfhIFRZg1CcTk0WQ/exec`) dari deployment `Code.gs` Anda:</p>
-      <input id="inputGasUrl" type="url" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A693]" placeholder="https://script.google.com/macros/s/.../exec" />
+      <h3 class="text-lg font-extrabold text-slate-900">⚙️ URL Web App Google Apps Script</h3>
+      <p class="text-xs text-slate-600">Tempel URL Web App (`.../exec`) dari hasil Deploy <strong>Code.gs</strong> Anda:</p>
+      <input id="inputGasUrl" type="url" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A693]" placeholder="https://script.google.com/macros/s/.../exec" />
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="tutupModalSetting()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Batal</button>
-        <button onclick="simpanSettingGas()" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#00A693] hover:bg-[#008273] text-white">Simpan & Sinkronkan</button>
+        <button onclick="simpanSettingGas()" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#00A693] hover:bg-[#007f70] text-white">Simpan & Sinkronkan</button>
       </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI
+    // TEMPEL URL WEB APP (.../exec) ANDA DI SINI AGAR LANGSUNG AKTIF
     // =========================================================================
-    const DEFAULT_GAS_URL = "URL_APPS_SCRIPT_ANDA";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbx4VPc1g_qVoNduWOE977uhOqIn3PyCm5PXwL1-V3NlSjQ6E8EDwmoPUeSJ1Q7ub68JCA/exec";
 
     const DURASI_ACAK_MS = 5000;
     const KONFIG_SESI = {
@@ -319,8 +352,7 @@
     function setWaktuSekarang() {
       const now = new Date();
       const pad = n => String(n).padStart(2, '0');
-      const localISO = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
-      document.getElementById('regWaktu').value = localISO;
+      document.getElementById('regWaktu').value = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
     }
 
     function initAudio() {
@@ -394,26 +426,21 @@
     }
 
     function renderNavigasi() {
-      const navReg = document.getElementById('nav-registrasi');
-      navReg.className = halamanAktif === 'registrasi'
-        ? 'w-full text-left p-3 rounded-xl border-2 border-[#00A693] bg-teal-50 text-teal-950 transition flex items-center justify-between shadow-sm'
-        : 'w-full text-left p-3 rounded-xl border-2 border-slate-100 bg-white hover:border-teal-200 text-slate-700 transition flex items-center justify-between';
-
+      document.getElementById('nav-registrasi').classList.toggle('active', halamanAktif === 'registrasi');
       Object.keys(KONFIG_SESI).forEach(k => {
-        const btn = document.getElementById(`btn-${k}`);
         const count = semuaPemenang.filter(p => p.sesi === KONFIG_SESI[k].label).length;
         document.getElementById(`count-${k}`).textContent = `${count}/${KONFIG_SESI[k].max}`;
-        btn.className = (halamanAktif === 'sprint' && k === sesiAktif)
-          ? 'w-full text-left p-3 rounded-xl border-2 border-[#00A693] bg-teal-50 text-teal-950 transition flex items-center justify-between shadow-sm'
-          : 'w-full text-left p-3 rounded-xl border-2 border-slate-100 bg-white hover:border-teal-200 text-slate-700 transition flex items-center justify-between';
+        document.getElementById(`btn-${k}`).classList.toggle('active', halamanAktif === 'sprint' && k === sesiAktif);
       });
     }
 
     async function muatDataSpreadsheet() {
       const badge = document.getElementById('syncBadge');
+      const tabInfo = document.getElementById('namaTabAktif');
       if (!gasUrl) {
-        badge.textContent = 'Mode Lokal';
-        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        badge.textContent = 'URL Kosong';
+        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        tabInfo.textContent = 'Klik ⚙️ untuk isi URL';
         semuaPeserta = JSON.parse(localStorage.getItem('sprint_peserta_lokal') || '[]');
         semuaPemenang = JSON.parse(localStorage.getItem('sprint_pemenang_lokal') || '[]');
         renderSemua();
@@ -421,20 +448,25 @@
       }
 
       badge.textContent = 'Sinkronisasi...';
-      badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800';
+      badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800';
 
       try {
-        const res = await fetch(`${gasUrl}?action=getData&t=${Date.now()}`);
+        const res = await fetch(`${gasUrl}?action=getData&t=${Date.now()}`, { redirect: 'follow' });
         const data = await res.json();
         if (data.status === 'success') {
           semuaPeserta = data.peserta || [];
           semuaPemenang = data.pemenang || [];
           badge.textContent = 'Terhubung ✓';
-          badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          tabInfo.textContent = data.sheetName || 'Data_Peserta';
+        } else {
+          throw new Error(data.message);
         }
       } catch (err) {
         badge.textContent = 'Gagal Muat';
-        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800';
+        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800';
+        tabInfo.textContent = 'Cek izin Deploy Anyone';
+        console.error(err);
       }
       renderSemua();
     }
@@ -443,10 +475,9 @@
       e.preventDefault();
       const btn = document.getElementById('btnSimpanReg');
       const statusEl = document.getElementById('regStatus');
-      const waktuInput = document.getElementById('regWaktu').value.replace('T', ' ');
       const payload = {
         action: 'tambahPeserta',
-        waktuKedatangan: waktuInput,
+        waktuKedatangan: document.getElementById('regWaktu').value.replace('T', ' '),
         nama: document.getElementById('regNama').value.trim(),
         kecamatan: document.getElementById('regKecamatan').value,
         noHp: document.getElementById('regHp').value.trim(),
@@ -454,36 +485,46 @@
       };
 
       btn.disabled = true;
-      statusEl.textContent = 'Menyimpan data registrasi...';
+      statusEl.textContent = 'Mengirim ke Google Sheets...';
+      statusEl.className = 'text-xs font-bold text-sky-700';
 
-      if (gasUrl) {
-        try {
-          await fetch(gasUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          // Tambahkan langsung ke memori lokal agar instan tampil, lalu sinkronkan
-          const noBaru = String(semuaPeserta.length + 1).padStart(3, '0');
-          semuaPeserta.push({ nomor: noBaru, waktu: payload.waktuKedatangan, nama: payload.nama, kecamatan: payload.kecamatan, noHp: payload.noHp, alamat: payload.alamat });
-          statusEl.textContent = `✓ Berhasil! No. Undian ${noBaru} (${payload.nama}) tersimpan ke Google Sheets.`;
-          statusEl.className = 'text-xs font-bold text-emerald-700';
-        } catch (err) {
-          statusEl.textContent = '⚠ Gagal mengirim ke Google Sheets.';
-          statusEl.className = 'text-xs font-bold text-rose-600';
-        }
-      } else {
+      if (!gasUrl) {
         const noBaru = String(semuaPeserta.length + 1).padStart(3, '0');
         semuaPeserta.push({ nomor: noBaru, waktu: payload.waktuKedatangan, nama: payload.nama, kecamatan: payload.kecamatan, noHp: payload.noHp, alamat: payload.alamat });
         localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
-        statusEl.textContent = `✓ Mode Lokal: No. Undian ${noBaru} (${payload.nama}) berhasil ditambahkan.`;
-        statusEl.className = 'text-xs font-bold text-emerald-700';
+        statusEl.textContent = `⚠ Mode lokal (URL Apps Script belum diisi).`;
+        statusEl.className = 'text-xs font-bold text-amber-700';
+        document.getElementById('formRegistrasi').reset();
+        setWaktuSekarang();
+        renderSemua();
+        btn.disabled = false;
+        return;
       }
 
-      document.getElementById('formRegistrasi').reset();
-      setWaktuSekarang();
-      renderSemua();
+      try {
+        // Menggunakan Content-Type text/plain agar lolos CORS & langsung terbaca oleh Apps Script doPost
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          statusEl.textContent = `✓ Tersimpan di Spreadsheet! No. Undian: ${result.peserta.nomor} (${result.peserta.nama})`;
+          statusEl.className = 'text-xs font-bold text-emerald-700';
+          document.getElementById('formRegistrasi').reset();
+          setWaktuSekarang();
+          await muatDataSpreadsheet();
+        } else {
+          throw new Error(result.message || 'Gagal menyimpan');
+        }
+      } catch (err) {
+        statusEl.textContent = '✕ Gagal menyimpan ke Spreadsheet: ' + err.message;
+        statusEl.className = 'text-xs font-bold text-rose-600';
+        console.error(err);
+      }
+
       btn.disabled = false;
     }
 
@@ -492,46 +533,60 @@
       return semuaPeserta.filter(p => !nomorMenang.has(String(p.nomor)));
     }
 
-    function renderTabelPeserta() {
+    function renderKartuPeserta() {
       const q = (document.getElementById('cariPeserta').value || '').toLowerCase();
       const filtered = semuaPeserta.filter(p =>
         (p.nama || '').toLowerCase().includes(q) ||
         (p.nomor || '').toLowerCase().includes(q) ||
         (p.kecamatan || '').toLowerCase().includes(q)
       );
-      document.getElementById('countTabelPeserta').textContent = semuaPeserta.length;
-      const tbody = document.getElementById('tbodyPeserta');
+      document.getElementById('countKartuPeserta').textContent = semuaPeserta.length;
+      const container = document.getElementById('gridKartuPeserta');
+      const nomorMenang = new Set(semuaPemenang.map(p => String(p.nomor)));
+
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400 italic">Belum ada data peserta. Silakan isi form di atas.</td></tr>';
+        container.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-xs italic">Belum ada data peserta yang cocok.</div>';
         return;
       }
-      tbody.innerHTML = filtered.map(p => `
-        <tr class="hover:bg-teal-50/40">
-          <td class="p-2.5 font-extrabold text-[#008273]">${p.nomor}</td>
-          <td class="p-2.5 text-slate-600">${p.waktu || '-'}</td>
-          <td class="p-2.5 font-bold text-slate-800">${p.nama}</td>
-          <td class="p-2.5"><span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold">${p.kecamatan || '-'}</span></td>
-          <td class="p-2.5 text-slate-600">${p.alamat || '-'}</td>
-          <td class="p-2.5 text-slate-700">${p.noHp || '-'}</td>
-        </tr>
-      `).join('');
+
+      container.innerHTML = filtered.map(p => {
+        const sudahMenang = nomorMenang.has(String(p.nomor));
+        return `
+          <div class="rounded-2xl border ${sudahMenang ? 'border-amber-300 bg-amber-50/40' : 'border-teal-100 bg-white'} p-4 shadow-sm flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${sudahMenang ? 'bg-amber-400 text-white' : 'bg-[#00A693] text-white'}">#${p.nomor}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sudahMenang ? 'bg-amber-100 text-amber-800' : 'bg-teal-50 text-teal-800'}">${sudahMenang ? 'Pemenang' : (p.kecamatan || '-')}</span>
+            </div>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900 leading-snug">${p.nama}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">📍 ${p.alamat || '-'}</div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+              <span>📞 ${p.noHp || '-'}</span>
+              <span>${(p.waktu || '').slice(0, 16)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderSemua() {
       renderNavigasi();
-      document.getElementById('totalPesertaLabel').textContent = semuaPeserta.length;
-      document.getElementById('badgeTotalReg').textContent = semuaPeserta.length;
       const tersedia = getPesertaTersedia();
+      document.getElementById('badgeTotalReg').textContent = semuaPeserta.length;
+      document.getElementById('statTotalPeserta').textContent = semuaPeserta.length;
+      document.getElementById('statSisaPeserta').textContent = tersedia.length;
+      document.getElementById('statTotalPemenang').textContent = semuaPemenang.length;
       document.getElementById('infoSisa').textContent = `Tersedia: ${tersedia.length} nomor`;
 
       const grid = document.getElementById('gridPeserta');
       if (semuaPeserta.length === 0) {
-        grid.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-xs italic">Belum ada peserta terdaftar. Buka menu <strong>Registrasi Peserta</strong> di sidebar untuk menambah data.</div>';
+        grid.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-xs italic">Belum ada peserta terdaftar. Buka menu <strong>Registrasi Peserta</strong> di sidebar.</div>';
       } else {
         const nomorMenang = new Set(semuaPemenang.map(p => String(p.nomor)));
         grid.innerHTML = semuaPeserta.map((p, idx) => {
           const isWin = nomorMenang.has(String(p.nomor));
-          return `<div id="cell-${idx}" title="${p.nama} (${p.kecamatan || ''})" class="grid-cell rounded-lg border border-slate-200 py-2 text-center text-xs font-extrabold ${isWin ? 'winner' : 'bg-slate-50 text-slate-700'}">${p.nomor}</div>`;
+          return `<div id="cell-${idx}" title="${p.nama}" class="grid-cell rounded-xl border border-slate-200 py-2 text-center text-xs font-extrabold ${isWin ? 'winner' : 'bg-slate-50 text-slate-700'}">${p.nomor}</div>`;
         }).join('');
       }
 
@@ -541,14 +596,14 @@
         list.innerHTML = '<p class="text-slate-400 italic text-center py-3">Belum ada pemenang di sesi ini.</p>';
       } else {
         list.innerHTML = pemenangSesi.map((p, i) => `
-          <div class="p-2 rounded-lg bg-teal-50/70 border border-teal-100">
-            <div class="font-extrabold text-[#008273]">${i + 1}. ${p.nomor} - ${p.nama}</div>
+          <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-100">
+            <div class="font-extrabold text-[#007f70]">${i + 1}. #${p.nomor} • ${p.nama}</div>
             <div class="text-[11px] text-slate-600 truncate">🎁 ${p.hadiah}</div>
           </div>
         `).join('');
       }
 
-      renderTabelPeserta();
+      renderKartuPeserta();
     }
 
     async function mulaiSprint() {
@@ -562,7 +617,7 @@
 
       const tersedia = getPesertaTersedia();
       if (tersedia.length === 0) {
-        alert('Belum ada peserta tersedia untuk diundi. Silakan tambahkan peserta di menu Registrasi Peserta.');
+        alert('Belum ada peserta tersedia untuk diundi. Daftarkan peserta terlebih dahulu.');
         return;
       }
 
@@ -649,19 +704,22 @@
       if (gasUrl) {
         statusEl.textContent = 'Menyimpan pemenang ke Google Sheets...';
         try {
-          await fetch(gasUrl, {
+          const res = await fetch(gasUrl, {
             method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ action: 'simpanPemenang', ...dataBaru })
           });
-          statusEl.textContent = '✓ Tersimpan di Google Sheets (Pemenang_Doorprize)';
+          const result = await res.json();
+          statusEl.textContent = result.status === 'success'
+            ? '✓ Tersimpan di Google Sheets (Pemenang_Doorprize)'
+            : '⚠ Gagal simpan ke Sheets: ' + result.message;
         } catch (err) {
           statusEl.textContent = '⚠ Tersimpan lokal (gagal kirim ke Sheets)';
         }
       } else {
         localStorage.setItem('sprint_pemenang_lokal', JSON.stringify(semuaPemenang));
-        statusEl.textContent = 'Mode Lokal: Tersimpan di memori browser.';
+        statusEl.textContent = 'Mode Lokal: Tersimpan di browser.';
       }
 
       sedangBerjalan = false;
@@ -699,8 +757,8 @@
         try {
           await fetch(gasUrl, {
             method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ action: 'resetPemenang' })
           });
         } catch (e) {}
