@@ -12,44 +12,43 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --coral: #E65747;
-      --coral-dark: #c94435;
-      --amber: #F5C46B;
-      --cream: #FAEB95;
-      --mint: #90DCCA;
-      --mint-dark: #3d9b87;
+      --amber-ochre: #D98327;
+      --amber-dark: #b4691b;
+      --cream-light: #ECE8AF;
+      --leaf-green: #4A943E;
+      --pine-dark: #186049;
     }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(155deg, #eefaf7 0%, #f7f9f2 55%, #fff6f3 100%);
-      color: #1e293b;
+      background: linear-gradient(155deg, #edf6ee 0%, #f7f6e6 55%, #fdf3e7 100%);
+      color: #132a22;
       overflow-x: hidden;
     }
     .digital-card {
       background: #ffffff;
-      border: 1px solid #cdeae2;
+      border: 1px solid #c9decb;
       border-radius: 1.25rem;
-      box-shadow: 0 8px 24px -8px rgba(61, 155, 135, 0.16);
+      box-shadow: 0 8px 24px -8px rgba(24, 96, 73, 0.16);
     }
     .menu-card.active {
-      background: linear-gradient(135deg, var(--coral) 0%, var(--coral-dark) 100%);
+      background: linear-gradient(135deg, var(--pine-dark) 0%, var(--leaf-green) 100%);
       color: #ffffff;
-      border-color: var(--coral-dark);
-      box-shadow: 0 10px 22px -6px rgba(230, 87, 71, 0.45);
+      border-color: var(--pine-dark);
+      box-shadow: 0 10px 22px -6px rgba(24, 96, 73, 0.45);
     }
     .grid-cell { transition: transform 0.08s ease, background-color 0.08s ease, color 0.08s ease; }
     .grid-cell.active {
-      background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+      background: linear-gradient(135deg, var(--amber-ochre), var(--amber-dark));
       color: #fff !important;
       transform: scale(1.16);
       z-index: 10;
-      box-shadow: 0 0 18px rgba(230, 87, 71, 0.7), 0 0 0 2px var(--amber);
-      border-color: var(--amber) !important;
+      box-shadow: 0 0 18px rgba(217, 131, 39, 0.72), 0 0 0 2px var(--cream-light);
+      border-color: var(--cream-light) !important;
     }
     .grid-cell.winner {
-      background: linear-gradient(135deg, var(--amber), #e5a93c);
-      color: #1e293b !important;
-      border-color: #c98a1c !important;
+      background: linear-gradient(135deg, var(--pine-dark), var(--leaf-green));
+      color: var(--cream-light) !important;
+      border-color: var(--amber-ochre) !important;
     }
     @keyframes popZoom {
       0% { transform: scale(0.3); opacity: 0; }
@@ -58,36 +57,36 @@
     }
     .animate-pop { animation: popZoom 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .machine-display {
-      background: linear-gradient(160deg, #1b262c 0%, #24383b 58%, #3a2324 100%);
-      border: 3px solid var(--amber);
-      box-shadow: inset 0 4px 28px rgba(0,0,0,0.5), 0 16px 36px -10px rgba(230, 87, 71, 0.3);
+      background: linear-gradient(160deg, #103b2e 0%, var(--pine-dark) 58%, #284b26 100%);
+      border: 3px solid var(--amber-ochre);
+      box-shadow: inset 0 4px 28px rgba(0,0,0,0.45), 0 16px 36px -10px rgba(24, 96, 73, 0.35);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
   <!-- ==================== MODE TAMU (SCAN BARCODE ONLY) ==================== -->
-  <div id="guest-only-shell" class="hidden w-full min-h-screen bg-gradient-to-br from-[#90DCCA] via-[#F5C46B] to-[#E65747] p-4 sm:p-6 flex items-center justify-center">
+  <div id="guest-only-shell" class="hidden w-full min-h-screen bg-gradient-to-br from-[#186049] via-[#4A943E] to-[#D98327] p-4 sm:p-6 flex items-center justify-center">
     <div class="w-full max-w-lg space-y-4">
-      <div class="digital-card overflow-hidden border-2 border-[#F5C46B]">
-        <div class="bg-gradient-to-r from-[#E65747] to-[#c94435] p-6 text-white text-center">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-white/20 flex items-center justify-center text-3xl mb-3">📝</div>
+      <div class="digital-card overflow-hidden border-2 border-[#ECE8AF]">
+        <div class="bg-gradient-to-r from-[#186049] to-[#4A943E] p-6 text-white text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-[#ECE8AF]/25 flex items-center justify-center text-3xl mb-3">📝</div>
           <h1 class="text-xl font-extrabold tracking-wide">REGISTRASI PESERTA</h1>
-          <p class="text-xs text-[#FAEB95] mt-1">Isi data kehadiran Anda untuk memperoleh nomor undian doorprize.</p>
+          <p class="text-xs text-[#ECE8AF] mt-1">Isi data kehadiran Anda untuk memperoleh nomor undian doorprize.</p>
         </div>
 
         <form id="formGuest" onsubmit="simpanRegistrasi(event, 'guest')" class="p-5 sm:p-6 space-y-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Waktu Kedatangan</label>
-            <input id="guestWaktu" type="datetime-local" required class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#f6fbf9]" />
+            <input id="guestWaktu" type="datetime-local" required class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#f6f9f4]" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap *</label>
-            <input id="guestNama" type="text" required placeholder="Masukkan nama lengkap Anda" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#E65747]" />
+            <input id="guestNama" type="text" required placeholder="Masukkan nama lengkap Anda" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#D98327]" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Kecamatan *</label>
-            <select id="guestKecamatan" required class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-[#E65747]">
+            <select id="guestKecamatan" required class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-[#D98327]">
               <option value="">-- Pilih Kecamatan --</option>
               <option value="Palu Selatan">Palu Selatan</option>
               <option value="Palu Timur">Palu Timur</option>
@@ -101,24 +100,24 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nomor HP / WhatsApp *</label>
-            <input id="guestHp" type="tel" required placeholder="Contoh: 081234567890" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#E65747]" />
+            <input id="guestHp" type="tel" required placeholder="Contoh: 081234567890" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#D98327]" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap *</label>
-            <textarea id="guestAlamat" rows="2" required placeholder="Jalan, Kelurahan, RT/RW..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#E65747]"></textarea>
+            <textarea id="guestAlamat" rows="2" required placeholder="Jalan, Kelurahan, RT/RW..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#D98327]"></textarea>
           </div>
           <p id="guestStatus" class="text-xs font-bold text-center text-slate-500"></p>
-          <button id="btnGuestSubmit" type="submit" class="w-full py-3.5 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r from-[#E65747] to-[#c94435] hover:brightness-110 shadow-lg">
+          <button id="btnGuestSubmit" type="submit" class="w-full py-3.5 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r from-[#D98327] to-[#b4691b] hover:brightness-110 shadow-lg">
             Kirim Registrasi & Ambil Nomor
           </button>
         </form>
 
-        <div id="guestTicketCard" class="hidden mx-5 mb-6 p-5 rounded-2xl bg-[#FAEB95]/55 border-2 border-dashed border-[#E65747] text-center space-y-1.5">
-          <p class="text-[11px] font-extrabold uppercase tracking-widest text-[#c94435]">Nomor Undian Anda</p>
+        <div id="guestTicketCard" class="hidden mx-5 mb-6 p-5 rounded-2xl bg-[#ECE8AF]/75 border-2 border-dashed border-[#186049] text-center space-y-1.5">
+          <p class="text-[11px] font-extrabold uppercase tracking-widest text-[#186049]">Nomor Undian Anda</p>
           <div id="ticketNomor" class="text-5xl font-extrabold text-slate-900">-</div>
-          <div id="ticketNama" class="text-base font-extrabold text-[#c94435]">-</div>
+          <div id="ticketNama" class="text-base font-extrabold text-[#186049]">-</div>
           <div id="ticketKec" class="text-xs text-slate-700">-</div>
-          <button onclick="resetFormTamu()" class="mt-3 px-4 py-2 rounded-xl bg-white border border-[#E65747]/40 text-xs font-bold text-slate-800 hover:bg-[#90DCCA]/30">
+          <button onclick="resetFormTamu()" class="mt-3 px-4 py-2 rounded-xl bg-white border border-[#186049]/40 text-xs font-bold text-slate-800 hover:bg-[#ECE8AF]">
             Daftarkan Peserta Lain
           </button>
         </div>
@@ -127,30 +126,30 @@
   </div>
 
   <!-- ==================== MODE PANITIA ==================== -->
-  <aside id="admin-sidebar" class="w-full lg:w-80 bg-white border-b lg:border-b-0 lg:border-r border-[#90DCCA]/60 shadow-sm flex flex-col z-20 shrink-0">
-    <div class="p-5 bg-gradient-to-br from-[#E65747] to-[#c94435] text-white">
+  <aside id="admin-sidebar" class="w-full lg:w-80 bg-white border-b lg:border-b-0 lg:border-r border-[#4A943E]/30 shadow-sm flex flex-col z-20 shrink-0">
+    <div class="p-5 bg-gradient-to-br from-[#186049] to-[#4A943E] text-white">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-[#FAEB95]/25 flex items-center justify-center text-2xl border border-[#FAEB95]/50">🎁</div>
+        <div class="w-11 h-11 rounded-2xl bg-[#ECE8AF]/25 flex items-center justify-center text-2xl border border-[#ECE8AF]/50">🎁</div>
         <div>
           <h1 class="font-extrabold text-base leading-tight tracking-wide">MESIN SPRINT</h1>
-          <p class="text-[11px] text-[#FAEB95] font-semibold tracking-widest uppercase">Doorprize & Log Hadiah</p>
+          <p class="text-[11px] text-[#ECE8AF] font-semibold tracking-widest uppercase">Doorprize & Log Hadiah</p>
         </div>
       </div>
     </div>
 
     <div class="p-4 flex-1 overflow-y-auto space-y-4">
       <!-- Status Sinkronisasi -->
-      <div class="p-3.5 rounded-2xl bg-[#90DCCA]/25 border border-[#90DCCA] space-y-2">
+      <div class="p-3.5 rounded-2xl bg-[#ECE8AF]/45 border border-[#4A943E]/40 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-slate-900">Status Spreadsheet</span>
-          <span id="syncBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAEB95] text-slate-900">Menunggu</span>
+          <span class="text-xs font-extrabold text-[#186049]">Status Spreadsheet</span>
+          <span id="syncBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#D98327]/20 text-[#b4691b]">Menunggu</span>
         </div>
         <p class="text-[11px] text-slate-700">Tab aktif: <strong id="namaTabAktif">Belum tersambung</strong></p>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="muatDataSpreadsheet()" class="text-xs font-bold bg-[#E65747] hover:bg-[#c94435] text-white py-2 rounded-xl">↻ Sinkron</button>
-          <button onclick="bukaModalQR()" class="text-xs font-bold bg-[#F5C46B] hover:bg-[#e5a93c] text-slate-900 py-2 rounded-xl">📱 QR Daftar</button>
+          <button onclick="muatDataSpreadsheet()" class="text-xs font-bold bg-[#186049] hover:bg-[#4A943E] text-white py-2 rounded-xl">↻ Sinkron</button>
+          <button onclick="bukaModalQR()" class="text-xs font-bold bg-[#D98327] hover:bg-[#b4691b] text-white py-2 rounded-xl">📱 QR Daftar</button>
         </div>
-        <button onclick="bukaModalSetting()" class="w-full text-[11px] font-bold bg-white border border-[#90DCCA] text-slate-800 hover:bg-[#90DCCA]/20 py-1.5 rounded-xl">⚙️ Atur URL Apps Script</button>
+        <button onclick="bukaModalSetting()" class="w-full text-[11px] font-bold bg-white border border-[#186049]/35 text-[#186049] hover:bg-[#ECE8AF]/50 py-1.5 rounded-xl">⚙️ Atur URL Apps Script</button>
       </div>
 
       <!-- Menu Utama -->
@@ -164,7 +163,7 @@
               <div class="text-[11px] opacity-80">Data 7 Kolom Peserta</div>
             </div>
           </div>
-          <span id="badgeTotalReg" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#90DCCA]/50 text-slate-900">0</span>
+          <span id="badgeTotalReg" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0</span>
         </button>
       </div>
 
@@ -176,21 +175,21 @@
             <div class="font-extrabold text-sm">Hadiah Hiburan Sesi 1</div>
             <div class="text-[11px] opacity-80">Target: 10 Pemenang</div>
           </div>
-          <span id="count-hiburan1" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#90DCCA]/50 text-slate-900">0/10</span>
+          <span id="count-hiburan1" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0/10</span>
         </button>
         <button onclick="pilihSesi('hiburan2')" id="btn-hiburan2" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
           <div>
             <div class="font-extrabold text-sm">Hadiah Hiburan Sesi 2</div>
             <div class="text-[11px] opacity-80">Target: 10 Pemenang</div>
           </div>
-          <span id="count-hiburan2" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#90DCCA]/50 text-slate-900">0/10</span>
+          <span id="count-hiburan2" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0/10</span>
         </button>
         <button onclick="pilihSesi('utama')" id="btn-utama" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
           <div>
             <div class="font-extrabold text-sm">🏆 Hadiah Utama</div>
             <div class="text-[11px] opacity-80">Target: 3 Pemenang</div>
           </div>
-          <span id="count-utama" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#FAEB95] text-slate-900">0/3</span>
+          <span id="count-utama" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#D98327]/25 text-[#186049]">0/3</span>
         </button>
       </div>
 
@@ -198,7 +197,7 @@
       <div class="space-y-2 pt-2 border-t border-slate-100">
         <div class="flex items-center justify-between px-1">
           <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Log Pemenang Sesi</p>
-          <button onclick="konfirmasiReset()" class="text-[11px] font-bold text-[#E65747] hover:underline">Reset</button>
+          <button onclick="konfirmasiReset()" class="text-[11px] font-bold text-[#D98327] hover:underline">Reset</button>
         </div>
         <div id="daftarPemenang" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs">
           <p class="text-slate-400 italic text-center py-3">Belum ada pemenang.</p>
@@ -215,19 +214,19 @@
         <p id="statTotalPeserta" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
         <p id="logRincianPeserta" class="text-[10px] text-slate-500 mt-1">Belum menang: 0</p>
       </div>
-      <div class="digital-card p-4 border-b-4 border-b-[#90DCCA]">
-        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#3d9b87]">Hiburan Sesi 1</p>
-        <p id="statSesi1" class="text-2xl font-extrabold text-[#3d9b87] mt-0.5">0</p>
+      <div class="digital-card p-4 border-b-4 border-b-[#4A943E]">
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A943E]">Hiburan Sesi 1</p>
+        <p id="statSesi1" class="text-2xl font-extrabold text-[#4A943E] mt-0.5">0</p>
         <p class="text-[10px] text-slate-500 mt-1">Penerima hadiah</p>
       </div>
-      <div class="digital-card p-4 border-b-4 border-b-[#E65747]">
-        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#E65747]">Hiburan Sesi 2</p>
-        <p id="statSesi2" class="text-2xl font-extrabold text-[#E65747] mt-0.5">0</p>
+      <div class="digital-card p-4 border-b-4 border-b-[#D98327]">
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#D98327]">Hiburan Sesi 2</p>
+        <p id="statSesi2" class="text-2xl font-extrabold text-[#D98327] mt-0.5">0</p>
         <p class="text-[10px] text-slate-500 mt-1">Penerima hadiah</p>
       </div>
-      <div class="digital-card p-4 border-b-4 border-b-[#F5C46B]">
-        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#c98a1c]">Hadiah Utama</p>
-        <p id="statUtama" class="text-2xl font-extrabold text-[#c98a1c] mt-0.5">0</p>
+      <div class="digital-card p-4 border-b-4 border-b-[#186049]">
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#186049]">Hadiah Utama</p>
+        <p id="statUtama" class="text-2xl font-extrabold text-[#186049] mt-0.5">0</p>
         <p class="text-[10px] text-slate-500 mt-1">Penerima hadiah</p>
       </div>
     </div>
@@ -235,34 +234,34 @@
     <!-- VIEW 1: SPRINT -->
     <section id="view-sprint" class="space-y-4">
       <div class="machine-display rounded-3xl p-6 lg:p-8 text-center text-white relative overflow-hidden">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#F5C46B]/70 text-[#FAEB95] text-xs font-extrabold tracking-widest uppercase mb-3">
-          <span class="w-2 h-2 rounded-full bg-[#90DCCA] animate-pulse"></span>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#ECE8AF]/70 text-[#ECE8AF] text-xs font-extrabold tracking-widest uppercase mb-3">
+          <span class="w-2 h-2 rounded-full bg-[#D98327] animate-pulse"></span>
           MESIN SPRINT DOORPRIZE
         </div>
-        <div id="displayNomor" class="text-6xl lg:text-8xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-[#FAEB95] to-[#F5C46B] my-1">SIAP!</div>
-        <div id="displayNama" class="text-sm lg:text-xl font-bold text-[#90DCCA] min-h-[30px]">Tekan MULAI SPRINT (5 Detik) untuk mengacak seluruh nomor peserta</div>
-        <div class="w-full max-w-lg mx-auto h-2.5 bg-white/10 rounded-full overflow-hidden mt-4">
-          <div id="progressBar" class="h-full bg-gradient-to-r from-[#90DCCA] via-[#FAEB95] to-[#E65747] w-0"></div>
+        <div id="displayNomor" class="text-6xl lg:text-8xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-[#ECE8AF] to-[#D98327] my-1">SIAP!</div>
+        <div id="displayNama" class="text-sm lg:text-xl font-bold text-[#ECE8AF] min-h-[30px]">Tekan MULAI SPRINT (7 Detik) untuk mengacak seluruh nomor peserta</div>
+        <div class="w-full max-w-lg mx-auto h-2.5 bg-white/15 rounded-full overflow-hidden mt-4">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-[#4A943E] via-[#ECE8AF] to-[#D98327] w-0"></div>
         </div>
       </div>
 
       <div class="digital-card p-4 flex flex-col md:flex-row items-center justify-between gap-3">
         <div class="w-full md:w-1/2">
           <label class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">
-            Detail Hadiah (<span id="labelSesiAktif" class="text-[#E65747]">Hadiah Hiburan Sesi 1</span>):
+            Detail Hadiah (<span id="labelSesiAktif" class="text-[#186049]">Hadiah Hiburan Sesi 1</span>):
           </label>
-          <input id="inputHadiah" type="text" value="Hadiah Hiburan" class="w-full text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#E65747]" />
+          <input id="inputHadiah" type="text" value="Hadiah Hiburan" class="w-full text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#D98327]" />
         </div>
-        <button id="btnMulai" onclick="mulaiSprint()" class="w-full md:w-auto px-8 py-3.5 rounded-2xl font-extrabold text-white text-sm lg:text-base bg-gradient-to-r from-[#E65747] to-[#c94435] hover:brightness-110 shadow-lg shadow-[#E65747]/30 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50">
+        <button id="btnMulai" onclick="mulaiSprint()" class="w-full md:w-auto px-8 py-3.5 rounded-2xl font-extrabold text-white text-sm lg:text-base bg-gradient-to-r from-[#D98327] to-[#b4691b] hover:brightness-110 shadow-lg shadow-[#D98327]/30 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50">
           <span>🚀</span>
-          <span>MULAI SPRINT (5 DETIK)</span>
+          <span>MULAI SPRINT (7 DETIK)</span>
         </button>
       </div>
 
       <div class="digital-card p-5">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Nomor Peserta Terdaftar (Sinkron Spreadsheet)</h2>
-          <span id="infoSisa" class="text-xs font-extrabold text-[#E65747]">Tersedia: 0 nomor</span>
+          <span id="infoSisa" class="text-xs font-extrabold text-[#186049]">Tersedia: 0 nomor</span>
         </div>
         <div id="gridPeserta" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2 max-h-[360px] overflow-y-auto p-1"></div>
       </div>
@@ -271,14 +270,14 @@
     <!-- VIEW 2: REGISTRASI & LOG 7 KOLOM -->
     <section id="view-registrasi" class="hidden space-y-5">
       <div class="digital-card overflow-hidden">
-        <div class="bg-gradient-to-r from-[#E65747] to-[#c94435] p-5 text-white">
+        <div class="bg-gradient-to-r from-[#186049] to-[#4A943E] p-5 text-white">
           <h2 class="text-lg font-extrabold">📝 Form Registrasi Peserta</h2>
-          <p class="text-xs text-[#FAEB95] mt-0.5">Tersimpan langsung ke Spreadsheet (Nomor Peserta, Waktu Kedatangan, Nama Lengkap, Alamat, Kecamatan, Nomor HP, Hadiah).</p>
+          <p class="text-xs text-[#ECE8AF] mt-0.5">Tersimpan langsung ke Spreadsheet (Nomor Peserta, Waktu Kedatangan, Nama Lengkap, Alamat, Kecamatan, Nomor HP, Hadiah).</p>
         </div>
         <form id="formRegistrasi" onsubmit="simpanRegistrasi(event, 'admin')" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Waktu Kedatangan</label>
-            <input id="regWaktu" type="datetime-local" required class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#f6fbf9]" />
+            <input id="regWaktu" type="datetime-local" required class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#f6f9f4]" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap *</label>
@@ -308,7 +307,7 @@
           </div>
           <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
             <span id="regStatus" class="text-xs font-bold text-slate-500"></span>
-            <button id="btnSimpanReg" type="submit" class="px-6 py-3 rounded-xl font-extrabold text-sm text-white bg-[#E65747] hover:bg-[#c94435]">+ Simpan & Daftarkan Peserta</button>
+            <button id="btnSimpanReg" type="submit" class="px-6 py-3 rounded-xl font-extrabold text-sm text-white bg-[#186049] hover:bg-[#4A943E]">+ Simpan & Daftarkan Peserta</button>
           </div>
         </form>
       </div>
@@ -328,11 +327,11 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl space-y-4">
       <h3 class="text-lg font-extrabold text-slate-900">📱 QR Barcode Registrasi Peserta</h3>
       <p class="text-xs text-slate-600">Scan barcode mengarah khusus ke formulir registrasi (tanpa layar Sprint Doorprize).</p>
-      <div id="qrBox" class="flex justify-center p-4 bg-[#90DCCA]/20 rounded-2xl border border-[#90DCCA]"></div>
+      <div id="qrBox" class="flex justify-center p-4 bg-[#ECE8AF]/40 rounded-2xl border border-[#4A943E]/40"></div>
       <input id="qrLinkText" type="text" readonly class="w-full text-[11px] px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-center font-mono" />
       <div class="flex gap-2 justify-center">
-        <button onclick="salinLinkQR()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#E65747] text-white">Salin Link</button>
-        <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#F5C46B] text-slate-900">Cetak QR</button>
+        <button onclick="salinLinkQR()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#186049] text-white">Salin Link</button>
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#D98327] text-white">Cetak QR</button>
         <button onclick="tutupModalQR()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">Tutup</button>
       </div>
     </div>
@@ -340,25 +339,25 @@
 
   <!-- OVERLAY HITUNGAN 1-2-3 -->
   <div id="overlayCountdown" class="fixed inset-0 bg-slate-900/85 backdrop-blur-sm z-50 hidden items-center justify-center flex-col">
-    <p class="text-[#90DCCA] font-bold tracking-widest uppercase text-sm mb-4">MESIN SPRINT DOORPRIZE</p>
-    <div id="countdownNumber" class="text-[11rem] leading-none font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white to-[#F5C46B]">1</div>
-    <p id="countdownCaption" class="text-[#FAEB95] text-sm font-semibold mt-4">Satu</p>
+    <p class="text-[#ECE8AF] font-bold tracking-widest uppercase text-sm mb-4">MESIN SPRINT DOORPRIZE</p>
+    <div id="countdownNumber" class="text-[11rem] leading-none font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white to-[#D98327]">1</div>
+    <p id="countdownCaption" class="text-[#ECE8AF] text-sm font-semibold mt-4">Satu</p>
   </div>
 
   <!-- MODAL PEMENANG -->
   <div id="modalPemenang" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center border-4 border-[#F5C46B] shadow-2xl animate-pop">
-      <div class="w-16 h-16 mx-auto -mt-12 rounded-2xl bg-gradient-to-br from-[#E65747] to-[#F5C46B] text-white flex items-center justify-center text-3xl shadow-lg">🎉</div>
-      <p class="text-xs font-extrabold tracking-widest uppercase text-[#E65747] mt-3">SELAMAT KEPADA PEMENANG!</p>
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center border-4 border-[#D98327] shadow-2xl animate-pop">
+      <div class="w-16 h-16 mx-auto -mt-12 rounded-2xl bg-gradient-to-br from-[#186049] to-[#D98327] text-white flex items-center justify-center text-3xl shadow-lg">🎉</div>
+      <p class="text-xs font-extrabold tracking-widest uppercase text-[#D98327] mt-3">SELAMAT KEPADA PEMENANG!</p>
       <div id="winNomor" class="text-5xl font-extrabold text-slate-900 my-1">-</div>
-      <div id="winNama" class="text-xl font-bold text-[#3d9b87]">-</div>
+      <div id="winNama" class="text-xl font-bold text-[#186049]">-</div>
       <div id="winKecamatan" class="text-xs font-semibold text-slate-500 mb-3">-</div>
-      <div class="bg-[#FAEB95]/50 border border-[#F5C46B] rounded-xl p-3 mb-4">
-        <p id="winKategori" class="text-[11px] font-extrabold uppercase text-[#c94435]">Hadiah Hiburan Sesi 1</p>
+      <div class="bg-[#ECE8AF]/55 border border-[#D98327] rounded-xl p-3 mb-4">
+        <p id="winKategori" class="text-[11px] font-extrabold uppercase text-[#b4691b]">Hadiah Hiburan Sesi 1</p>
         <p id="winHadiah" class="text-sm font-extrabold text-slate-900 mt-0.5">-</p>
       </div>
       <p id="winSyncStatus" class="text-[11px] font-semibold text-slate-500 mb-4">Menyimpan ke Google Sheets...</p>
-      <button onclick="tutupModalPemenang()" class="w-full py-3 rounded-xl font-extrabold text-white bg-[#E65747] hover:bg-[#c94435]">Tutup & Lanjutkan</button>
+      <button onclick="tutupModalPemenang()" class="w-full py-3 rounded-xl font-extrabold text-white bg-[#186049] hover:bg-[#4A943E]">Tutup & Lanjutkan</button>
     </div>
   </div>
 
@@ -369,14 +368,14 @@
       <input id="inputGasUrl" type="url" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300" placeholder="https://script.google.com/macros/s/.../exec" />
       <div class="flex justify-end gap-2">
         <button onclick="tutupModalSetting()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Batal</button>
-        <button onclick="simpanSettingGas()" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#E65747] text-white">Simpan & Sinkronkan</button>
+        <button onclick="simpanSettingGas()" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#186049] text-white">Simpan & Sinkronkan</button>
       </div>
     </div>
   </div>
 
   <script>
     const DEFAULT_GAS_URL = "URL_APPS_SCRIPT_ANDA";
-    const DURASI_ACAK_MS = 5000;
+    const DURASI_ACAK_MS = 7000;
     const KONFIG_SESI = {
       hiburan1: { kategori: 'Hadiah Hiburan Sesi 1', max: 10, defaultHadiah: 'Hadiah Hiburan' },
       hiburan2: { kategori: 'Hadiah Hiburan Sesi 2', max: 10, defaultHadiah: 'Perlengkapan Rumah Tangga' },
@@ -429,7 +428,7 @@
       document.getElementById('qrLinkText').value = link;
       const box = document.getElementById('qrBox');
       box.innerHTML = '';
-      new QRCode(box, { text: link, width: 200, height: 200, colorDark: '#E65747', colorLight: '#ffffff' });
+      new QRCode(box, { text: link, width: 200, height: 200, colorDark: '#186049', colorLight: '#ffffff' });
       document.getElementById('modalQR').classList.remove('hidden'); document.getElementById('modalQR').classList.add('flex');
     }
     function tutupModalQR() { document.getElementById('modalQR').classList.add('hidden'); document.getElementById('modalQR').classList.remove('flex'); }
@@ -546,14 +545,14 @@
       const tabInfo = document.getElementById('namaTabAktif');
       if (!gasUrl) {
         badge.textContent = 'URL Kosong';
-        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAEB95] text-slate-900';
+        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]';
         semuaPeserta = JSON.parse(localStorage.getItem('sprint_peserta_lokal') || '[]');
         semuaPemenang = JSON.parse(localStorage.getItem('sprint_pemenang_lokal') || '[]');
         renderSemua();
         return;
       }
       badge.textContent = 'Sinkronisasi...';
-      badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#90DCCA]/60 text-slate-900';
+      badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]';
       try {
         const res = await fetch(`${gasUrl}?action=getData&t=${Date.now()}`, { redirect: 'follow' });
         const data = await res.json();
@@ -561,12 +560,12 @@
           semuaPeserta = data.peserta || [];
           semuaPemenang = data.pemenang || [];
           badge.textContent = 'Terhubung ✓';
-          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#90DCCA] text-slate-900';
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#4A943E]/20 text-[#186049]';
           tabInfo.textContent = data.sheetName || 'Data_Peserta';
         }
       } catch (err) {
         badge.textContent = 'Gagal Muat';
-        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E65747]/20 text-[#c94435]';
+        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#D98327]/20 text-[#b4691b]';
       }
       renderSemua();
     }
@@ -589,7 +588,7 @@
 
       btn.disabled = true;
       statusEl.textContent = 'Menyimpan ke Google Sheets...';
-      statusEl.className = 'text-xs font-bold text-center text-[#3d9b87]';
+      statusEl.className = 'text-xs font-bold text-center text-[#186049]';
 
       try {
         if (!gasUrl) {
@@ -609,7 +608,7 @@
             tampilkanTiketTamu(result.peserta.nomor, result.peserta.nama, result.peserta.kecamatan);
           } else {
             statusEl.textContent = `✓ Tersimpan! No. Undian: ${result.peserta.nomor}`;
-            statusEl.className = 'text-xs font-bold text-[#3d9b87]';
+            statusEl.className = 'text-xs font-bold text-[#186049]';
             document.getElementById('formRegistrasi').reset();
             setWaktuInput('regWaktu');
             await muatDataSpreadsheet();
@@ -617,7 +616,7 @@
         }
       } catch (err) {
         statusEl.textContent = '✕ Gagal menyimpan: ' + err.message;
-        statusEl.className = 'text-xs font-bold text-center text-[#c94435]';
+        statusEl.className = 'text-xs font-bold text-center text-[#b4691b]';
       }
       btn.disabled = false;
     }
@@ -658,16 +657,16 @@
         const labelHadiah = p.hadiah || (win ? `${win.kategori} - ${win.hadiah}` : 'Belum mendapat hadiah');
         const sudahMenang = Boolean(win || p.hadiah);
         return `
-          <div class="rounded-2xl border ${sudahMenang ? 'border-[#F5C46B] bg-[#FAEB95]/30' : 'border-[#90DCCA] bg-white'} p-4 shadow-sm flex flex-col gap-2">
+          <div class="rounded-2xl border ${sudahMenang ? 'border-[#D98327] bg-[#ECE8AF]/35' : 'border-[#4A943E]/40 bg-white'} p-4 shadow-sm flex flex-col gap-2">
             <div class="flex items-start justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${sudahMenang ? 'bg-[#F5C46B] text-slate-900' : 'bg-[#E65747] text-white'}">#${p.nomor}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#90DCCA]/35 text-slate-800">${p.kecamatan || '-'}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${sudahMenang ? 'bg-[#186049] text-[#ECE8AF]' : 'bg-[#D98327] text-white'}">#${p.nomor}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#4A943E]/15 text-[#186049]">${p.kecamatan || '-'}</span>
             </div>
             <div>
               <div class="font-extrabold text-sm text-slate-900">${p.nama}</div>
               <div class="text-[11px] text-slate-500">📍 ${p.alamat || '-'}</div>
             </div>
-            <div class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${sudahMenang ? 'bg-[#FAEB95] text-slate-900' : 'bg-slate-100 text-slate-500'}">
+            <div class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${sudahMenang ? 'bg-[#ECE8AF] text-[#186049]' : 'bg-slate-100 text-slate-500'}">
               🎁 ${labelHadiah}
             </div>
             <div class="pt-1 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
@@ -701,7 +700,7 @@
         const nomorMenang = new Set(semuaPemenang.map(p => String(p.nomor)));
         grid.innerHTML = semuaPeserta.map((p, idx) => {
           const isWin = nomorMenang.has(String(p.nomor)) || Boolean(p.hadiah);
-          return `<div id="cell-${idx}" title="${p.nama} - ${p.hadiah || 'Belum menang'}" class="grid-cell rounded-xl border border-slate-200 py-2 text-center text-xs font-extrabold ${isWin ? 'winner' : 'bg-[#f6fbf9] text-slate-700'}">${p.nomor}</div>`;
+          return `<div id="cell-${idx}" title="${p.nama} - ${p.hadiah || 'Belum menang'}" class="grid-cell rounded-xl border border-slate-200 py-2 text-center text-xs font-extrabold ${isWin ? 'winner' : 'bg-[#f6f9f4] text-slate-700'}">${p.nomor}</div>`;
         }).join('');
       }
 
@@ -710,7 +709,7 @@
       const pemenangSesi = semuaPemenang.filter(p => p.kategori === cfgAktif.kategori);
       list.innerHTML = pemenangSesi.length === 0
         ? '<p class="text-slate-400 italic text-center py-3">Belum ada pemenang di kategori ini.</p>'
-        : pemenangSesi.map((p, i) => `<div class="p-2.5 rounded-xl bg-[#FAEB95]/35 border border-[#F5C46B]/70"><div class="font-extrabold text-slate-900">${i + 1}. #${p.nomor} • ${p.nama}</div><div class="text-[11px] text-slate-600 truncate">🎁 ${p.hadiah}</div></div>`).join('');
+        : pemenangSesi.map((p, i) => `<div class="p-2.5 rounded-xl bg-[#ECE8AF]/45 border border-[#D98327]/50"><div class="font-extrabold text-[#186049]">${i + 1}. #${p.nomor} • ${p.nama}</div><div class="text-[11px] text-slate-600 truncate">🎁 ${p.hadiah}</div></div>`).join('');
 
       renderKartuPeserta();
     }
@@ -777,7 +776,7 @@
       });
 
       playFanfare();
-      confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 }, colors: ['#E65747', '#F5C46B', '#FAEB95', '#90DCCA'] });
+      confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 }, colors: ['#D98327', '#ECE8AF', '#4A943E', '#186049'] });
 
       const detailHadiah = document.getElementById('inputHadiah').value.trim() || cfg.defaultHadiah;
       const labelHadiah = detailHadiah.toLowerCase().includes(cfg.kategori.toLowerCase())
