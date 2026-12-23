@@ -75,7 +75,8 @@
         <div class="bg-gradient-to-r from-[#186049] to-[#4A943E] p-6 text-white text-center">
           <div class="w-14 h-14 mx-auto rounded-2xl bg-[#ECE8AF]/25 flex items-center justify-center text-3xl mb-3">📝</div>
           <h1 class="text-xl font-extrabold tracking-wide">REGISTRASI PESERTA</h1>
-          <p class="text-xs text-[#ECE8AF] mt-1">Isi data kehadiran Anda untuk memperoleh nomor undian & QR tiket.</p>
+          <p class="text-xs text-[#ECE8AF] mt-1">Tersinkron langsung ke Spreadsheet panitia & menghasilkan QR tiket resmi.</p>
+          <div id="guestConnPill" class="inline-block mt-2 text-[10px] font-bold px-3 py-0.5 rounded-full bg-white/15 text-[#ECE8AF]">Memeriksa koneksi...</div>
         </div>
 
         <form id="formGuest" onsubmit="simpanRegistrasi(event, 'guest')" class="p-5 sm:p-6 space-y-4">
@@ -111,18 +112,19 @@
           </div>
           <p id="guestStatus" class="text-xs font-bold text-center text-slate-500"></p>
           <button id="btnGuestSubmit" type="submit" class="w-full py-3.5 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r from-[#D98327] to-[#b4691b] hover:brightness-110 shadow-lg">
-            Kirim Registrasi & Ambil QR Tiket
+            Kirim Registrasi & Terbitkan QR Tiket
           </button>
         </form>
 
-        <!-- QR Tiket Peserta Tersinkron Spreadsheet -->
         <div id="guestTicketCard" class="hidden mx-5 mb-6 p-5 rounded-2xl bg-[#ECE8AF]/75 border-2 border-dashed border-[#186049] text-center space-y-2">
-          <p class="text-[11px] font-extrabold uppercase tracking-widest text-[#186049]">Tiket QR Tersinkron Spreadsheet</p>
+          <div class="flex items-center justify-center gap-2">
+            <span id="ticketSyncBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#186049] text-[#ECE8AF]">✓ Tersimpan di Sheet</span>
+          </div>
           <div id="ticketNomor" class="text-5xl font-extrabold text-slate-900">-</div>
           <div id="ticketNama" class="text-base font-extrabold text-[#186049]">-</div>
           <div id="ticketKec" class="text-xs text-slate-700">-</div>
           <div id="guestQrBox" class="flex justify-center p-3 bg-white rounded-2xl border border-[#186049]/30 mx-auto w-fit"></div>
-          <p class="text-[11px] text-slate-700">Screenshot QR ini sebagai bukti kehadiran & nomor undian.</p>
+          <p id="ticketQrPayload" class="text-[10px] font-mono text-slate-600 break-all"></p>
           <button onclick="resetFormTamu()" class="mt-2 px-4 py-2 rounded-xl bg-[#186049] text-white text-xs font-bold hover:bg-[#4A943E]">
             Daftarkan Peserta Lain
           </button>
@@ -138,13 +140,12 @@
         <div class="w-11 h-11 rounded-2xl bg-[#ECE8AF]/25 flex items-center justify-center text-2xl border border-[#ECE8AF]/50">🎁</div>
         <div>
           <h1 class="font-extrabold text-base leading-tight tracking-wide">MESIN SPRINT</h1>
-          <p class="text-[11px] text-[#ECE8AF] font-semibold tracking-widest uppercase">Doorprize & Export</p>
+          <p class="text-[11px] text-[#ECE8AF] font-semibold tracking-widest uppercase">Doorprize & QR Sync</p>
         </div>
       </div>
     </div>
 
     <div class="p-4 flex-1 overflow-y-auto space-y-4">
-      <!-- Status Sinkronisasi & QR -->
       <div class="p-3.5 rounded-2xl bg-[#ECE8AF]/45 border border-[#4A943E]/40 space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold text-[#186049]">Status Spreadsheet</span>
@@ -156,13 +157,12 @@
           <button onclick="bukaModalQRForm()" class="text-xs font-bold bg-[#D98327] hover:bg-[#b4691b] text-white py-2 rounded-xl">📱 QR Daftar</button>
         </div>
         <label class="flex items-center justify-between text-[11px] font-bold text-[#186049] pt-1 cursor-pointer">
-          <span>Auto-Sync QR (20 dtk)</span>
+          <span>Auto-Sync QR (15 dtk)</span>
           <input id="toggleAutoSync" type="checkbox" onchange="aturAutoSync()" class="accent-[#186049]" />
         </label>
         <button onclick="bukaModalSetting()" class="w-full text-[11px] font-bold bg-white border border-[#186049]/35 text-[#186049] hover:bg-[#ECE8AF]/50 py-1.5 rounded-xl">⚙️ Atur URL Apps Script</button>
       </div>
 
-      <!-- Save & Download Data -->
       <div class="p-3.5 rounded-2xl bg-white border border-[#4A943E]/35 space-y-2">
         <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#186049]">Save & Download Data</p>
         <div class="grid grid-cols-2 gap-2">
@@ -172,7 +172,6 @@
         <button onclick="downloadCSV()" class="w-full text-[11px] font-bold bg-[#ECE8AF]/60 hover:bg-[#ECE8AF] text-[#186049] py-1.5 rounded-xl border border-[#186049]/25">⬇️ Download CSV</button>
       </div>
 
-      <!-- Menu Utama -->
       <div class="space-y-2">
         <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 px-1">Menu Utama</p>
         <button onclick="gantiHalaman('registrasi')" id="nav-registrasi" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
@@ -187,7 +186,6 @@
         </button>
       </div>
 
-      <!-- Sesi Undian -->
       <div class="space-y-2">
         <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 px-1">Kategori Hadiah Sprint</p>
         <button onclick="pilihSesi('hiburan1')" id="btn-hiburan1" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
@@ -213,7 +211,6 @@
         </button>
       </div>
 
-      <!-- Log Riwayat Pemenang -->
       <div class="space-y-2 pt-2 border-t border-slate-100">
         <div class="flex items-center justify-between px-1">
           <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Log Pemenang Sesi</p>
@@ -227,7 +224,6 @@
   </aside>
 
   <main id="admin-main" class="flex-1 p-4 lg:p-6 max-w-6xl mx-auto w-full space-y-5">
-    <!-- Log Total Peserta & Sebaran Hadiah -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="digital-card p-4">
         <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Log Total Peserta</p>
@@ -251,7 +247,6 @@
       </div>
     </div>
 
-    <!-- VIEW 1: SPRINT -->
     <section id="view-sprint" class="space-y-4">
       <div class="machine-display rounded-3xl p-6 lg:p-8 text-center text-white relative overflow-hidden">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#ECE8AF]/70 text-[#ECE8AF] text-xs font-extrabold tracking-widest uppercase mb-3">
@@ -287,7 +282,6 @@
       </div>
     </section>
 
-    <!-- VIEW 2: REGISTRASI & LOG 7 KOLOM -->
     <section id="view-registrasi" class="hidden space-y-5">
       <div class="digital-card overflow-hidden">
         <div class="bg-gradient-to-r from-[#186049] to-[#4A943E] p-5 text-white">
@@ -346,15 +340,17 @@
     </section>
   </main>
 
-  <!-- MODAL QR CODE (FORM REGISTRASI / QR PESERTA) -->
+  <!-- MODAL QR -->
   <div id="modalQR" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl space-y-4">
       <h3 id="qrModalTitle" class="text-lg font-extrabold text-slate-900">📱 QR Barcode Registrasi Peserta</h3>
-      <p id="qrModalDesc" class="text-xs text-slate-600">Scan barcode mengarah khusus ke formulir registrasi (tanpa layar Sprint Doorprize).</p>
+      <p id="qrModalDesc" class="text-xs text-slate-600">Scan barcode mengarah khusus ke formulir registrasi.</p>
       <div id="qrBox" class="flex justify-center p-4 bg-[#ECE8AF]/40 rounded-2xl border border-[#4A943E]/40"></div>
       <input id="qrLinkText" type="text" readonly class="w-full text-[11px] px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-center font-mono" />
-      <div class="flex gap-2 justify-center">
+      <p id="qrVerifyResult" class="text-xs font-bold text-[#186049]"></p>
+      <div class="flex gap-2 justify-center flex-wrap">
         <button onclick="salinLinkQR()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#186049] text-white">Salin</button>
+        <button id="btnVerifyQR" onclick="verifikasiQRKeSheet()" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-[#4A943E] text-white">Cek Sheet</button>
         <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#D98327] text-white">Cetak</button>
         <button onclick="tutupModalQR()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">Tutup</button>
       </div>
@@ -399,6 +395,7 @@
 
   <script>
     const DEFAULT_GAS_URL = "URL_APPS_SCRIPT_ANDA";
+    const SHEET_ID = "1TA0cOwcqvib7G_tfV9FAPE7E2xst-Pb7tljzxq8R8zU";
     const SHEET_GID = "369571433";
     const DURASI_ACAK_MS = 7000;
     const KONFIG_SESI = {
@@ -415,10 +412,20 @@
     let sedangBerjalan = false;
     let audioCtx = null;
     let autoSyncTimer = null;
+    let nomorQRTerpilih = '';
 
     function isModeTamu() {
       const params = new URLSearchParams(window.location.search);
       return window.location.hash === '#daftar' || params.get('mode') === 'daftar';
+    }
+
+    function updateGuestConnPill(ok, text) {
+      const pill = document.getElementById('guestConnPill');
+      if (!pill) return;
+      pill.textContent = text;
+      pill.className = ok
+        ? 'inline-block mt-2 text-[10px] font-bold px-3 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]'
+        : 'inline-block mt-2 text-[10px] font-bold px-3 py-0.5 rounded-full bg-[#D98327]/30 text-white';
     }
 
     function terapkanModeTampilan() {
@@ -429,6 +436,7 @@
       if (tamu) {
         document.title = 'Registrasi Peserta';
         setWaktuInput('guestWaktu');
+        updateGuestConnPill(Boolean(gasUrl), gasUrl ? 'Terhubung ke Spreadsheet' : 'URL Apps Script belum diatur');
       } else {
         document.title = 'MESIN SPRINT DOORPRIZE';
         setWaktuInput('regWaktu');
@@ -443,7 +451,7 @@
       if (aktif) {
         autoSyncTimer = setInterval(() => {
           if (!sedangBerjalan && !isModeTamu()) muatDataSpreadsheet();
-        }, 20000);
+        }, 15000);
       }
     }
 
@@ -460,6 +468,9 @@
     }
 
     function bukaModalQRForm() {
+      nomorQRTerpilih = '';
+      document.getElementById('btnVerifyQR').classList.add('hidden');
+      document.getElementById('qrVerifyResult').textContent = '';
       const link = getLinkRegistrasiTamu();
       document.getElementById('qrModalTitle').textContent = '📱 QR Barcode Registrasi Peserta';
       document.getElementById('qrModalDesc').textContent = 'Scan barcode mengarah khusus ke formulir registrasi (tanpa layar Sprint Doorprize).';
@@ -473,7 +484,10 @@
     function bukaQRPeserta(nomor) {
       const p = semuaPeserta.find(item => String(item.nomor) === String(nomor));
       if (!p) return;
-      const payloadQR = `DOORPRIZE|GID:${SHEET_GID}|NO:${p.nomor}|NAMA:${p.nama}|KEC:${p.kecamatan || '-'}|HP:${p.noHp || '-'}`;
+      nomorQRTerpilih = p.nomor;
+      document.getElementById('btnVerifyQR').classList.remove('hidden');
+      document.getElementById('qrVerifyResult').textContent = '';
+      const payloadQR = `DOORPRIZE|SHEET:${SHEET_ID}|GID:${SHEET_GID}|NO:${p.nomor}|NAMA:${p.nama}|KEC:${p.kecamatan || '-'}|HP:${p.noHp || '-'}`;
       document.getElementById('qrModalTitle').textContent = `🎟️ QR Tiket #${p.nomor} • ${p.nama}`;
       document.getElementById('qrModalDesc').textContent = `Tersinkron dengan Spreadsheet (gid=${SHEET_GID}) • Hadiah: ${p.hadiah || 'Belum menang'}`;
       document.getElementById('qrLinkText').value = payloadQR;
@@ -483,12 +497,21 @@
       document.getElementById('modalQR').classList.remove('hidden'); document.getElementById('modalQR').classList.add('flex');
     }
 
-    function tutupModalQR() { document.getElementById('modalQR').classList.add('hidden'); document.getElementById('modalQR').classList.remove('flex'); }
-    function salinLinkQR() {
-      const inp = document.getElementById('qrLinkText'); inp.select();
-      navigator.clipboard?.writeText(inp.value);
-      alert('Data QR berhasil disalin!');
+    async function verifikasiQRKeSheet() {
+      const out = document.getElementById('qrVerifyResult');
+      if (!gasUrl || !nomorQRTerpilih) { out.textContent = 'Atur URL Apps Script terlebih dahulu.'; return; }
+      out.textContent = 'Memeriksa ke Spreadsheet...';
+      try {
+        const res = await fetch(`${gasUrl}?action=verifyQR&nomor=${encodeURIComponent(nomorQRTerpilih)}&t=${Date.now()}`, { redirect: 'follow' });
+        const data = await res.json();
+        out.textContent = data.status === 'success'
+          ? `✓ Terverifikasi di ${data.sheetName}: ${data.peserta.nama} (${data.peserta.kecamatan})`
+          : '✕ Nomor tidak ditemukan di Spreadsheet.';
+      } catch (e) { out.textContent = '⚠ Gagal verifikasi.'; }
     }
+
+    function tutupModalQR() { document.getElementById('modalQR').classList.add('hidden'); document.getElementById('modalQR').classList.remove('flex'); }
+    function salinLinkQR() { const inp = document.getElementById('qrLinkText'); inp.select(); navigator.clipboard?.writeText(inp.value); alert('Data QR berhasil disalin!'); }
     function resetFormTamu() {
       document.getElementById('guestTicketCard').classList.add('hidden');
       document.getElementById('formGuest').classList.remove('hidden');
@@ -517,22 +540,13 @@
       const rows = getRows7Kolom();
       if (rows.length === 0) { alert('Belum ada data peserta untuk di-export.'); return; }
       const wb = XLSX.utils.book_new();
-      const wsPeserta = XLSX.utils.json_to_sheet(rows);
-      XLSX.utils.book_append_sheet(wb, wsPeserta, 'Data_Peserta');
-
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Data_Peserta');
       const winRows = semuaPemenang.map(w => ({
-        'Waktu Menang': w.waktu || '-',
-        'Kategori Hadiah': w.kategori || '-',
-        'Nomor Peserta': w.nomor || '-',
-        'Nama Lengkap': w.nama || '-',
-        'Kecamatan': w.kecamatan || '-',
-        'Hadiah': w.hadiah || '-'
+        'Waktu Menang': w.waktu || '-', 'Kategori Hadiah': w.kategori || '-', 'Nomor Peserta': w.nomor || '-',
+        'Nama Lengkap': w.nama || '-', 'Kecamatan': w.kecamatan || '-', 'Hadiah': w.hadiah || '-'
       }));
-      const wsWin = XLSX.utils.json_to_sheet(winRows);
-      XLSX.utils.book_append_sheet(wb, wsWin, 'Pemenang_Doorprize');
-
-      const tgl = new Date().toISOString().slice(0, 10);
-      XLSX.writeFile(wb, `Doorprize_Peserta_Pemenang_${tgl}.xlsx`);
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(winRows), 'Pemenang_Doorprize');
+      XLSX.writeFile(wb, `Doorprize_Peserta_Pemenang_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
 
     function savePDF() {
@@ -540,29 +554,18 @@
       if (rows.length === 0) { alert('Belum ada data peserta untuk disimpan ke PDF.'); return; }
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-      const tgl = new Date().toLocaleString('id-ID');
-
-      doc.setFontSize(14);
-      doc.setTextColor(24, 96, 73);
+      doc.setFontSize(14); doc.setTextColor(24, 96, 73);
       doc.text('REKAP REGISTRASI & PEMENANG MESIN SPRINT DOORPRIZE', 14, 15);
-      doc.setFontSize(9);
-      doc.setTextColor(90, 90, 90);
-      doc.text(`Total Peserta: ${semuaPeserta.length} | Total Pemenang: ${semuaPemenang.length} | Dicetak: ${tgl}`, 14, 21);
-
+      doc.setFontSize(9); doc.setTextColor(90, 90, 90);
+      doc.text(`Total Peserta: ${semuaPeserta.length} | Total Pemenang: ${semuaPemenang.length} | Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 21);
       const headers = [['Nomor Peserta', 'Waktu Kedatangan', 'Nama Lengkap', 'Alamat', 'Kecamatan', 'Nomor HP', 'Hadiah']];
-      const body = rows.map(r => headers[0].map(h => r[h]));
-
       doc.autoTable({
-        head: headers,
-        body: body,
-        startY: 26,
+        head: headers, body: rows.map(r => headers[0].map(h => r[h])), startY: 26,
         styles: { fontSize: 8, cellPadding: 2 },
         headStyles: { fillColor: [24, 96, 73], textColor: [236, 232, 175] },
         alternateRowStyles: { fillColor: [246, 249, 244] }
       });
-
-      const fileDate = new Date().toISOString().slice(0, 10);
-      doc.save(`Doorprize_Rekap_${fileDate}.pdf`);
+      doc.save(`Doorprize_Rekap_${new Date().toISOString().slice(0, 10)}.pdf`);
     }
 
     function downloadCSV() {
@@ -573,74 +576,48 @@
       const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows.map(r => headers.map(h => esc(r[h])).join(','))].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Doorprize_Data_Peserta_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
+      const a = document.createElement('a'); a.href = url; a.download = `Doorprize_Data_Peserta_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click(); URL.revokeObjectURL(url);
     }
 
-    function initAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    }
-
+    function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
     function playChimeHitungan(angka) {
       initAudio();
       const baseFreq = angka === 1 ? 587.33 : angka === 2 ? 659.25 : 880.0;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.36);
+      const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.36);
     }
-
     function playTick(pitch = 620) {
       initAudio();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+      const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+      osc.type = 'square'; osc.frequency.setValueAtTime(pitch, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+      osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.05);
     }
-
     function playFanfare() {
       initAudio();
       [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.12);
-        gain.gain.setValueAtTime(0.18, audioCtx.currentTime + i * 0.12);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.12 + 0.55);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime + i * 0.12); osc.stop(audioCtx.currentTime + i * 0.12 + 0.6);
+        const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.12);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime + i * 0.12); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.12 + 0.55);
+        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(audioCtx.currentTime + i * 0.12); osc.stop(audioCtx.currentTime + i * 0.12 + 0.6);
       });
     }
-
     function sulihSuaraHitungan(angka, kata) {
       return new Promise((resolve) => {
         playChimeHitungan(angka);
         if (!('speechSynthesis' in window)) { setTimeout(resolve, 1050); return; }
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(kata);
-        utter.lang = 'id-ID'; utter.rate = 0.92; utter.pitch = 1.18; utter.volume = 1.0;
+        const utter = new SpeechSynthesisUtterance(kata); utter.lang = 'id-ID'; utter.rate = 0.92; utter.pitch = 1.18; utter.volume = 1.0;
         const voices = window.speechSynthesis.getVoices();
         const idVoices = voices.filter(v => /id(-|_|$)/i.test(v.lang));
         const wanitaId = idVoices.find(v => /female|woman|gadis|siti|damayanti|ayu|arini|nisa|muslimah/i.test(v.name)) || idVoices[0];
         if (wanitaId) utter.voice = wanitaId;
-        let selesai = false;
-        const done = () => { if (!selesai) { selesai = true; resolve(); } };
-        utter.onend = () => setTimeout(done, 220);
-        utter.onerror = () => setTimeout(done, 400);
-        window.speechSynthesis.speak(utter);
-        setTimeout(done, 1350);
+        let selesai = false; const done = () => { if (!selesai) { selesai = true; resolve(); } };
+        utter.onend = () => setTimeout(done, 220); utter.onerror = () => setTimeout(done, 400);
+        window.speechSynthesis.speak(utter); setTimeout(done, 1350);
       });
     }
 
@@ -651,16 +628,12 @@
       if (hal === 'registrasi') setWaktuInput('regWaktu');
       renderNavigasi();
     }
-
     function pilihSesi(sesi) {
-      sesiAktif = sesi;
-      const cfg = KONFIG_SESI[sesi];
+      sesiAktif = sesi; const cfg = KONFIG_SESI[sesi];
       document.getElementById('labelSesiAktif').textContent = cfg.kategori;
       document.getElementById('inputHadiah').value = cfg.defaultHadiah;
-      gantiHalaman('sprint');
-      renderSemua();
+      gantiHalaman('sprint'); renderSemua();
     }
-
     function renderNavigasi() {
       document.getElementById('nav-registrasi').classList.toggle('active', halamanAktif === 'registrasi');
       Object.keys(KONFIG_SESI).forEach(k => {
@@ -672,31 +645,24 @@
     }
 
     async function muatDataSpreadsheet() {
-      const badge = document.getElementById('syncBadge');
-      const tabInfo = document.getElementById('namaTabAktif');
+      const badge = document.getElementById('syncBadge'); const tabInfo = document.getElementById('namaTabAktif');
       if (!gasUrl) {
-        badge.textContent = 'URL Kosong';
-        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]';
+        badge.textContent = 'URL Kosong'; badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]';
         semuaPeserta = JSON.parse(localStorage.getItem('sprint_peserta_lokal') || '[]');
         semuaPemenang = JSON.parse(localStorage.getItem('sprint_pemenang_lokal') || '[]');
-        renderSemua();
-        return;
+        renderSemua(); return;
       }
-      badge.textContent = 'Sinkronisasi...';
-      badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]';
+      badge.textContent = 'Sinkronisasi...'; badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]';
       try {
         const res = await fetch(`${gasUrl}?action=getData&t=${Date.now()}`, { redirect: 'follow' });
         const data = await res.json();
         if (data.status === 'success') {
-          semuaPeserta = data.peserta || [];
-          semuaPemenang = data.pemenang || [];
-          badge.textContent = 'Terhubung ✓';
-          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#4A943E]/20 text-[#186049]';
+          semuaPeserta = data.peserta || []; semuaPemenang = data.pemenang || [];
+          badge.textContent = 'Terhubung ✓'; badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#4A943E]/20 text-[#186049]';
           tabInfo.textContent = data.sheetName || 'Data_Peserta';
         }
       } catch (err) {
-        badge.textContent = 'Gagal Muat';
-        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#D98327]/20 text-[#b4691b]';
+        badge.textContent = 'Gagal Muat'; badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#D98327]/20 text-[#b4691b]';
       }
       renderSemua();
     }
@@ -706,7 +672,6 @@
       const isGuest = source === 'guest';
       const btn = document.getElementById(isGuest ? 'btnGuestSubmit' : 'btnSimpanReg');
       const statusEl = document.getElementById(isGuest ? 'guestStatus' : 'regStatus');
-
       const payload = {
         action: 'tambahPeserta',
         waktuKedatangan: document.getElementById(isGuest ? 'guestWaktu' : 'regWaktu').value.replace('T', ' '),
@@ -716,55 +681,51 @@
         alamat: document.getElementById(isGuest ? 'guestAlamat' : 'regAlamat').value.trim(),
         hadiah: ''
       };
-
       btn.disabled = true;
       statusEl.textContent = 'Menyimpan ke Google Sheets...';
       statusEl.className = 'text-xs font-bold text-center text-[#186049]';
-
       try {
         if (!gasUrl) {
           const noBaru = String(semuaPeserta.length + 1).padStart(3, '0');
           const pBaru = { nomor: noBaru, waktu: payload.waktuKedatangan, nama: payload.nama, kecamatan: payload.kecamatan, noHp: payload.noHp, alamat: payload.alamat, hadiah: '' };
           semuaPeserta.push(pBaru);
           localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
-          if (isGuest) tampilkanTiketTamu(pBaru);
+          if (isGuest) tampilkanTiketTamu(pBaru, false);
         } else {
-          const res = await fetch(gasUrl, {
-            method: 'POST', redirect: 'follow',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
+          const res = await fetch(gasUrl, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
           const result = await res.json();
           if (result.status !== 'success') throw new Error(result.message);
           if (isGuest) {
-            tampilkanTiketTamu(result.peserta);
+            tampilkanTiketTamu(result.peserta, true);
           } else {
             statusEl.textContent = `✓ Tersimpan! No. Undian: ${result.peserta.nomor}`;
             statusEl.className = 'text-xs font-bold text-[#186049]';
-            document.getElementById('formRegistrasi').reset();
-            setWaktuInput('regWaktu');
+            document.getElementById('formRegistrasi').reset(); setWaktuInput('regWaktu');
             await muatDataSpreadsheet();
           }
         }
       } catch (err) {
-        statusEl.textContent = '✕ Gagal menyimpan: ' + err.message;
+        statusEl.textContent = '✕ Gagal menyimpan ke Sheet: ' + err.message;
         statusEl.className = 'text-xs font-bold text-center text-[#b4691b]';
       }
       btn.disabled = false;
     }
 
-    function tampilkanTiketTamu(p) {
+    function tampilkanTiketTamu(p, synced) {
       document.getElementById('formGuest').classList.add('hidden');
       document.getElementById('guestStatus').textContent = '';
+      const badge = document.getElementById('ticketSyncBadge');
+      badge.textContent = synced ? '✓ Tersinkron di Spreadsheet' : '⚠ Mode Lokal (Belum ke Sheet)';
+      badge.className = synced
+        ? 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#186049] text-[#ECE8AF]'
+        : 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#D98327] text-white';
       document.getElementById('ticketNomor').textContent = p.nomor;
       document.getElementById('ticketNama').textContent = p.nama;
       document.getElementById('ticketKec').textContent = `Kecamatan ${p.kecamatan}`;
-      const qrBox = document.getElementById('guestQrBox');
-      qrBox.innerHTML = '';
-      new QRCode(qrBox, {
-        text: `DOORPRIZE|GID:${SHEET_GID}|NO:${p.nomor}|NAMA:${p.nama}|KEC:${p.kecamatan}|HP:${p.noHp}`,
-        width: 150, height: 150, colorDark: '#186049', colorLight: '#ffffff'
-      });
+      const payload = `DOORPRIZE|SHEET:${SHEET_ID}|GID:${SHEET_GID}|NO:${p.nomor}|NAMA:${p.nama}|KEC:${p.kecamatan}|HP:${p.noHp}`;
+      document.getElementById('ticketQrPayload').textContent = payload;
+      const qrBox = document.getElementById('guestQrBox'); qrBox.innerHTML = '';
+      new QRCode(qrBox, { text: payload, width: 155, height: 155, colorDark: '#186049', colorLight: '#ffffff' });
       document.getElementById('guestTicketCard').classList.remove('hidden');
     }
 
@@ -776,20 +737,13 @@
     function renderKartuPeserta() {
       const q = (document.getElementById('cariPeserta').value || '').toLowerCase();
       const filtered = semuaPeserta.filter(p =>
-        (p.nama || '').toLowerCase().includes(q) ||
-        (p.nomor || '').toLowerCase().includes(q) ||
-        (p.kecamatan || '').toLowerCase().includes(q) ||
-        (p.hadiah || '').toLowerCase().includes(q)
+        (p.nama || '').toLowerCase().includes(q) || (p.nomor || '').toLowerCase().includes(q) ||
+        (p.kecamatan || '').toLowerCase().includes(q) || (p.hadiah || '').toLowerCase().includes(q)
       );
       document.getElementById('countKartuPeserta').textContent = semuaPeserta.length;
       const container = document.getElementById('gridKartuPeserta');
       const winMap = new Map(semuaPemenang.map(p => [String(p.nomor), p]));
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-xs italic">Belum ada data peserta.</div>';
-        return;
-      }
-
+      if (filtered.length === 0) { container.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-xs italic">Belum ada data peserta.</div>'; return; }
       container.innerHTML = filtered.map(p => {
         const win = winMap.get(String(p.nomor));
         const labelHadiah = p.hadiah || (win ? `${win.kategori} - ${win.hadiah}` : 'Belum mendapat hadiah');
@@ -803,19 +757,10 @@
               </div>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#4A943E]/15 text-[#186049]">${p.kecamatan || '-'}</span>
             </div>
-            <div>
-              <div class="font-extrabold text-sm text-slate-900">${p.nama}</div>
-              <div class="text-[11px] text-slate-500">📍 ${p.alamat || '-'}</div>
-            </div>
-            <div class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${sudahMenang ? 'bg-[#ECE8AF] text-[#186049]' : 'bg-slate-100 text-slate-500'}">
-              🎁 ${labelHadiah}
-            </div>
-            <div class="pt-1 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
-              <span>📞 ${p.noHp || '-'}</span>
-              <span>${(p.waktu || '').slice(0, 16)}</span>
-            </div>
-          </div>
-        `;
+            <div><div class="font-extrabold text-sm text-slate-900">${p.nama}</div><div class="text-[11px] text-slate-500">📍 ${p.alamat || '-'}</div></div>
+            <div class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${sudahMenang ? 'bg-[#ECE8AF] text-[#186049]' : 'bg-slate-100 text-slate-500'}">🎁 ${labelHadiah}</div>
+            <div class="pt-1 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500"><span>📞 ${p.noHp || '-'}</span><span>${(p.waktu || '').slice(0, 16)}</span></div>
+          </div>`;
       }).join('');
     }
 
@@ -825,13 +770,10 @@
       const c1 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.hiburan1.kategori).length;
       const c2 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.hiburan2.kategori).length;
       const c3 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.utama.kategori).length;
-
       document.getElementById('badgeTotalReg').textContent = semuaPeserta.length;
       document.getElementById('statTotalPeserta').textContent = semuaPeserta.length;
       document.getElementById('logRincianPeserta').textContent = `Belum menang: ${tersedia.length} • Menang: ${semuaPemenang.length}`;
-      document.getElementById('statSesi1').textContent = c1;
-      document.getElementById('statSesi2').textContent = c2;
-      document.getElementById('statUtama').textContent = c3;
+      document.getElementById('statSesi1').textContent = c1; document.getElementById('statSesi2').textContent = c2; document.getElementById('statUtama').textContent = c3;
       document.getElementById('infoSisa').textContent = `Tersedia: ${tersedia.length} nomor`;
 
       const grid = document.getElementById('gridPeserta');
@@ -844,48 +786,34 @@
           return `<div id="cell-${idx}" title="${p.nama} - ${p.hadiah || 'Belum menang'}" class="grid-cell rounded-xl border border-slate-200 py-2 text-center text-xs font-extrabold ${isWin ? 'winner' : 'bg-[#f6f9f4] text-slate-700'}">${p.nomor}</div>`;
         }).join('');
       }
-
       const cfgAktif = KONFIG_SESI[sesiAktif];
       const list = document.getElementById('daftarPemenang');
       const pemenangSesi = semuaPemenang.filter(p => p.kategori === cfgAktif.kategori);
       list.innerHTML = pemenangSesi.length === 0
         ? '<p class="text-slate-400 italic text-center py-3">Belum ada pemenang di kategori ini.</p>'
         : pemenangSesi.map((p, i) => `<div class="p-2.5 rounded-xl bg-[#ECE8AF]/45 border border-[#D98327]/50"><div class="font-extrabold text-[#186049]">${i + 1}. #${p.nomor} • ${p.nama}</div><div class="text-[11px] text-slate-600 truncate">🎁 ${p.hadiah}</div></div>`).join('');
-
       renderKartuPeserta();
     }
 
     async function mulaiSprint() {
       if (sedangBerjalan) return;
       const cfg = KONFIG_SESI[sesiAktif];
-      if (semuaPemenang.filter(p => p.kategori === cfg.kategori).length >= cfg.max) {
-        alert(`Kuota ${cfg.kategori} sudah penuh!`); return;
-      }
+      if (semuaPemenang.filter(p => p.kategori === cfg.kategori).length >= cfg.max) { alert(`Kuota ${cfg.kategori} sudah penuh!`); return; }
       const tersedia = getPesertaTersedia();
       if (tersedia.length === 0) { alert('Belum ada peserta tersedia.'); return; }
+      sedangBerjalan = true; document.getElementById('btnMulai').disabled = true;
 
-      sedangBerjalan = true;
-      document.getElementById('btnMulai').disabled = true;
-
-      const overlay = document.getElementById('overlayCountdown');
-      const numEl = document.getElementById('countdownNumber');
-      const capEl = document.getElementById('countdownCaption');
+      const overlay = document.getElementById('overlayCountdown'); const numEl = document.getElementById('countdownNumber'); const capEl = document.getElementById('countdownCaption');
       overlay.classList.remove('hidden'); overlay.classList.add('flex');
-
-      const hitungan = [{ angka: 1, kata: 'Satu' }, { angka: 2, kata: 'Dua' }, { angka: 3, kata: 'Tiga' }];
-      for (const h of hitungan) {
-        numEl.textContent = h.angka;
-        capEl.textContent = h.kata;
+      for (const h of [{ angka: 1, kata: 'Satu' }, { angka: 2, kata: 'Dua' }, { angka: 3, kata: 'Tiga' }]) {
+        numEl.textContent = h.angka; capEl.textContent = h.kata;
         numEl.classList.remove('animate-pop'); void numEl.offsetWidth; numEl.classList.add('animate-pop');
         await sulihSuaraHitungan(h.angka, h.kata);
       }
       overlay.classList.add('hidden'); overlay.classList.remove('flex');
 
-      const displayNomor = document.getElementById('displayNomor');
-      const displayNama = document.getElementById('displayNama');
-      const progressBar = document.getElementById('progressBar');
-      const startTime = performance.now();
-      let lastCell = null;
+      const displayNomor = document.getElementById('displayNomor'); const displayNama = document.getElementById('displayNama'); const progressBar = document.getElementById('progressBar');
+      const startTime = performance.now(); let lastCell = null;
       const pemenangTerpilih = tersedia[Math.floor(Math.random() * tersedia.length)];
 
       await new Promise((resolve) => {
@@ -897,15 +825,12 @@
             const acak = tersedia[Math.floor(Math.random() * tersedia.length)];
             const cell = document.getElementById(`cell-${semuaPeserta.findIndex(p => p.nomor === acak.nomor)}`);
             if (cell) { cell.classList.add('active'); lastCell = cell; }
-            displayNomor.textContent = acak.nomor;
-            displayNama.textContent = `${acak.nama} ${acak.kecamatan ? '• ' + acak.kecamatan : ''}`;
-            playTick(500 + (1 - progress) * 400);
-            setTimeout(langkah, 45 + Math.pow(progress, 2.5) * 260);
+            displayNomor.textContent = acak.nomor; displayNama.textContent = `${acak.nama} ${acak.kecamatan ? '• ' + acak.kecamatan : ''}`;
+            playTick(500 + (1 - progress) * 400); setTimeout(langkah, 45 + Math.pow(progress, 2.5) * 260);
           } else {
             const cellWin = document.getElementById(`cell-${semuaPeserta.findIndex(p => p.nomor === pemenangTerpilih.nomor)}`);
             if (cellWin) { cellWin.classList.add('active'); cellWin.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-            displayNomor.textContent = pemenangTerpilih.nomor;
-            displayNama.textContent = `${pemenangTerpilih.nama} ${pemenangTerpilih.kecamatan ? '• ' + pemenangTerpilih.kecamatan : ''}`;
+            displayNomor.textContent = pemenangTerpilih.nomor; displayNama.textContent = `${pemenangTerpilih.nama} ${pemenangTerpilih.kecamatan ? '• ' + pemenangTerpilih.kecamatan : ''}`;
             resolve();
           }
         }
@@ -916,41 +841,21 @@
       confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 }, colors: ['#D98327', '#ECE8AF', '#4A943E', '#186049'] });
 
       const detailHadiah = document.getElementById('inputHadiah').value.trim() || cfg.defaultHadiah;
-      const labelHadiah = detailHadiah.toLowerCase().includes(cfg.kategori.toLowerCase())
-        ? detailHadiah
-        : `${cfg.kategori} - ${detailHadiah}`;
+      const labelHadiah = detailHadiah.toLowerCase().includes(cfg.kategori.toLowerCase()) ? detailHadiah : `${cfg.kategori} - ${detailHadiah}`;
+      const dataBaru = { waktu: new Date().toISOString().replace('T', ' ').slice(0, 19), kategori: cfg.kategori, nomor: pemenangTerpilih.nomor, nama: pemenangTerpilih.nama, kecamatan: pemenangTerpilih.kecamatan || '-', hadiah: labelHadiah };
+      semuaPemenang.push(dataBaru); pemenangTerpilih.hadiah = labelHadiah; renderSemua();
 
-      const dataBaru = {
-        waktu: new Date().toISOString().replace('T', ' ').slice(0, 19),
-        kategori: cfg.kategori,
-        nomor: pemenangTerpilih.nomor,
-        nama: pemenangTerpilih.nama,
-        kecamatan: pemenangTerpilih.kecamatan || '-',
-        hadiah: labelHadiah
-      };
-      semuaPemenang.push(dataBaru);
-      pemenangTerpilih.hadiah = labelHadiah;
-      renderSemua();
-
-      document.getElementById('winNomor').textContent = dataBaru.nomor;
-      document.getElementById('winNama').textContent = dataBaru.nama;
+      document.getElementById('winNomor').textContent = dataBaru.nomor; document.getElementById('winNama').textContent = dataBaru.nama;
       document.getElementById('winKecamatan').textContent = dataBaru.kecamatan ? `Kecamatan ${dataBaru.kecamatan}` : '';
-      document.getElementById('winKategori').textContent = cfg.kategori;
-      document.getElementById('winHadiah').textContent = labelHadiah;
+      document.getElementById('winKategori').textContent = cfg.kategori; document.getElementById('winHadiah').textContent = labelHadiah;
       const statusEl = document.getElementById('winSyncStatus');
       document.getElementById('modalPemenang').classList.remove('hidden'); document.getElementById('modalPemenang').classList.add('flex');
 
       if (gasUrl) {
         try {
-          const res = await fetch(gasUrl, {
-            method: 'POST', redirect: 'follow',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'simpanPemenang', ...dataBaru })
-          });
+          const res = await fetch(gasUrl, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'simpanPemenang', ...dataBaru }) });
           const result = await res.json();
-          statusEl.textContent = result.status === 'success'
-            ? '✓ Tersimpan di Pemenang_Doorprize & kolom Hadiah (G)'
-            : '⚠ ' + result.message;
+          statusEl.textContent = result.status === 'success' ? '✓ Tersimpan di Pemenang_Doorprize & kolom Hadiah (G)' : '⚠ ' + result.message;
         } catch (err) { statusEl.textContent = '⚠ Gagal kirim ke Sheets'; }
       } else {
         localStorage.setItem('sprint_pemenang_lokal', JSON.stringify(semuaPemenang));
@@ -967,13 +872,11 @@
 
     async function konfirmasiReset() {
       if (!confirm('Hapus seluruh riwayat pemenang & kosongkan kolom Hadiah di Spreadsheet?')) return;
-      semuaPemenang = [];
-      semuaPeserta.forEach(p => p.hadiah = '');
+      semuaPemenang = []; semuaPeserta.forEach(p => p.hadiah = '');
       if (gasUrl) {
         try { await fetch(gasUrl, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'resetPemenang' }) }); } catch (e) {}
       } else {
-        localStorage.removeItem('sprint_pemenang_lokal');
-        localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+        localStorage.removeItem('sprint_pemenang_lokal'); localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
       }
       renderSemua();
     }
