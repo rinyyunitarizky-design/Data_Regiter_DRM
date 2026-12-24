@@ -68,7 +68,7 @@
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- ==================== MODE TAMU (SCAN BARCODE ONLY) ==================== -->
+  <!-- ==================== MODE TAMU (SCAN BARCODE ONLY - TANPA INFO BAYAR) ==================== -->
   <div id="guest-only-shell" class="hidden w-full min-h-screen bg-gradient-to-br from-[#186049] via-[#4A943E] to-[#D98327] p-4 sm:p-6 flex items-center justify-center">
     <div class="w-full max-w-lg space-y-4">
       <div class="digital-card overflow-hidden border-2 border-[#ECE8AF]">
@@ -133,15 +133,18 @@
     </div>
   </div>
 
-  <!-- ==================== MODE PANITIA ==================== -->
+  <!-- ==================== MODE PANITIA / ADMIN ==================== -->
   <aside id="admin-sidebar" class="w-full lg:w-80 bg-white border-b lg:border-b-0 lg:border-r border-[#4A943E]/30 shadow-sm flex flex-col z-20 shrink-0">
     <div class="p-5 bg-gradient-to-br from-[#186049] to-[#4A943E] text-white">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-[#ECE8AF]/25 flex items-center justify-center text-2xl border border-[#ECE8AF]/50">🎁</div>
-        <div>
-          <h1 class="font-extrabold text-base leading-tight tracking-wide">MESIN SPRINT</h1>
-          <p class="text-[11px] text-[#ECE8AF] font-semibold tracking-widest uppercase">Doorprize & QR Sync</p>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-[#ECE8AF]/25 flex items-center justify-center text-2xl border border-[#ECE8AF]/50">🎁</div>
+          <div>
+            <h1 class="font-extrabold text-base leading-tight tracking-wide">MESIN SPRINT</h1>
+            <p class="text-[11px] text-[#ECE8AF] font-semibold tracking-widest uppercase">Doorprize & QR Sync</p>
+          </div>
         </div>
+        <button id="btnAdminLock" onclick="toggleAdminAuth()" class="text-[10px] font-extrabold px-2.5 py-1.5 rounded-xl bg-[#ECE8AF] text-[#186049] hover:bg-white">🔒 Admin</button>
       </div>
     </div>
 
@@ -152,6 +155,7 @@
           <span id="syncBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#D98327]/20 text-[#b4691b]">Menunggu</span>
         </div>
         <p class="text-[11px] text-slate-700">Tab aktif: <strong id="namaTabAktif">Belum tersambung</strong></p>
+        <p class="text-[11px] text-slate-700">Akses Admin: <strong id="adminAuthStatus">Terkunci 🔒</strong></p>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="sinkronPenuh()" class="text-xs font-bold bg-[#186049] hover:bg-[#4A943E] text-white py-2 rounded-xl">↻ Sinkron</button>
           <button onclick="bukaModalQRForm()" class="text-xs font-bold bg-[#D98327] hover:bg-[#b4691b] text-white py-2 rounded-xl">📱 QR Daftar</button>
@@ -174,6 +178,16 @@
 
       <div class="space-y-2">
         <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 px-1">Menu Utama</p>
+        <button onclick="gantiHalaman('sprint')" id="nav-sprint" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between active">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">🚀</span>
+            <div>
+              <div class="font-extrabold text-sm">Mesin Sprint</div>
+              <div class="text-[11px] opacity-80">PIN Admin 1212</div>
+            </div>
+          </div>
+          <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]">PIN</span>
+        </button>
         <button onclick="gantiHalaman('registrasi')" id="nav-registrasi" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="text-xl">📝</span>
@@ -183,6 +197,30 @@
             </div>
           </div>
           <span id="badgeTotalReg" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0</span>
+        </button>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#186049] px-1">Menu Khusus Admin</p>
+        <button onclick="bukaMenuAdmin('kehadiran31')" id="nav-kehadiran31" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">🗓️</span>
+            <div>
+              <div class="font-extrabold text-sm">Kehadiran 31 Jan 2027</div>
+              <div class="text-[11px] opacity-80">Digital & Scan QR</div>
+            </div>
+          </div>
+          <span id="badgeHadir31" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0</span>
+        </button>
+        <button onclick="bukaMenuAdmin('daurah2027')" id="nav-daurah2027" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">🎟️</span>
+            <div>
+              <div class="font-extrabold text-sm">Tiket Daurah 2027</div>
+              <div class="text-[11px] opacity-80">Rp 25.000 • Lunas/Belum</div>
+            </div>
+          </div>
+          <span id="badgeDaurahLunas" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#D98327]/25 text-[#186049]">0</span>
         </button>
       </div>
 
@@ -224,6 +262,30 @@
   </aside>
 
   <main id="admin-main" class="flex-1 p-4 lg:p-6 max-w-6xl mx-auto w-full space-y-5">
+    <!-- TABEL TOTAL KEHADIRAN & TOTAL PENDAFTARAN -->
+    <div class="digital-card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-[#186049] text-[#ECE8AF]">
+              <th class="py-2.5 px-4 font-extrabold">Total Pendaftaran</th>
+              <th class="py-2.5 px-4 font-extrabold">Total Kehadiran (31 Jan 2027)</th>
+              <th class="py-2.5 px-4 font-extrabold">Belum Hadir</th>
+              <th class="py-2.5 px-4 font-extrabold">Pemenang Sprint</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 font-bold">
+            <tr class="bg-[#f6f9f4]">
+              <td id="tblTotalPendaftaran" class="py-3 px-4 text-base text-slate-900">0</td>
+              <td id="tblTotalKehadiran" class="py-3 px-4 text-base text-[#186049]">0</td>
+              <td id="tblBelumHadir" class="py-3 px-4 text-base text-[#b4691b]">0</td>
+              <td id="tblTotalPemenang" class="py-3 px-4 text-base text-[#4A943E]">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="digital-card p-4">
         <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Log Total Peserta</p>
@@ -247,6 +309,7 @@
       </div>
     </div>
 
+    <!-- VIEW SPRINT -->
     <section id="view-sprint" class="space-y-4">
       <div class="machine-display rounded-3xl p-6 lg:p-8 text-center text-white relative overflow-hidden">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#ECE8AF]/70 text-[#ECE8AF] text-xs font-extrabold tracking-widest uppercase mb-3">
@@ -254,7 +317,7 @@
           MESIN SPRINT DOORPRIZE
         </div>
         <div id="displayNomor" class="text-6xl lg:text-8xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-[#ECE8AF] to-[#D98327] my-1">SIAP!</div>
-        <div id="displayNama" class="text-sm lg:text-xl font-bold text-[#ECE8AF] min-h-[30px]">Tekan MULAI SPRINT (7 Detik) untuk mengacak seluruh nomor peserta</div>
+        <div id="displayNama" class="text-sm lg:text-xl font-bold text-[#ECE8AF] min-h-[30px]">Masukkan PIN saat menekan MULAI SPRINT</div>
         <div class="w-full max-w-lg mx-auto h-2.5 bg-white/15 rounded-full overflow-hidden mt-4">
           <div id="progressBar" class="h-full bg-gradient-to-r from-[#4A943E] via-[#ECE8AF] to-[#D98327] w-0"></div>
         </div>
@@ -268,8 +331,8 @@
           <input id="inputHadiah" type="text" value="Hadiah Hiburan" class="w-full text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#D98327]" />
         </div>
         <button id="btnMulai" onclick="mulaiSprint()" class="w-full md:w-auto px-8 py-3.5 rounded-2xl font-extrabold text-white text-sm lg:text-base bg-gradient-to-r from-[#D98327] to-[#b4691b] hover:brightness-110 shadow-lg shadow-[#D98327]/30 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50">
-          <span>🚀</span>
-          <span>MULAI SPRINT (7 DETIK)</span>
+          <span id="sprintLockIcon">🔐</span>
+          <span id="sprintBtnText">MULAI SPRINT (PIN 1212)</span>
         </button>
       </div>
 
@@ -282,6 +345,7 @@
       </div>
     </section>
 
+    <!-- VIEW REGISTRASI (TANPA STATUS BAYAR / CASH / KREDIT) -->
     <section id="view-registrasi" class="hidden space-y-5">
       <div class="digital-card overflow-hidden">
         <div class="bg-gradient-to-r from-[#186049] to-[#4A943E] p-5 text-white">
@@ -332,13 +396,101 @@
           <div class="flex flex-wrap gap-2">
             <button onclick="saveExcel()" class="text-xs font-bold bg-[#4A943E] text-white px-3 py-2 rounded-xl">📊 Excel</button>
             <button onclick="savePDF()" class="text-xs font-bold bg-[#D98327] text-white px-3 py-2 rounded-xl">📄 PDF</button>
-            <input id="cariPeserta" oninput="renderKartuPeserta()" type="text" placeholder="Cari nama / nomor / kecamatan / hadiah..." class="text-xs px-3.5 py-2 rounded-xl border border-slate-300 w-64" />
+            <input id="cariPeserta" oninput="renderKartuPeserta()" type="text" placeholder="Cari nama / nomor / HP / hadiah..." class="text-xs px-3.5 py-2 rounded-xl border border-slate-300 w-64" />
           </div>
         </div>
         <div id="gridKartuPeserta" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
       </div>
     </section>
+
+    <!-- VIEW KHUSUS ADMIN: KEHADIRAN 31 JANUARI 2027 -->
+    <section id="view-kehadiran31" class="hidden space-y-4">
+      <div class="digital-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#186049]">🗓️ Status Kehadiran Digital — 31 Januari 2027</h2>
+            <p class="text-xs text-slate-500">Khusus admin: pantau & tandai kehadiran digital peserta saat pendaftaran atau scan QR.</p>
+          </div>
+          <div class="flex gap-2">
+            <input id="inputScanNomor" type="text" placeholder="Nomor QR (mis. 001)" class="text-xs px-3 py-2 rounded-xl border border-slate-300 w-40" />
+            <button onclick="prosesScanQRKehadiran()" class="text-xs font-bold bg-[#186049] text-white px-4 py-2 rounded-xl">✓ Catat Hadir QR</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#186049] text-[#ECE8AF]">
+                <th class="py-2.5 px-3">No</th>
+                <th class="py-2.5 px-3">Nama</th>
+                <th class="py-2.5 px-3">Kecamatan</th>
+                <th class="py-2.5 px-3">No HP</th>
+                <th class="py-2.5 px-3">Status 31 Jan 2027</th>
+                <th class="py-2.5 px-3">Aksi Admin</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyKehadiran31" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW KHUSUS ADMIN: TIKET DAURAH RAMADHAN MUSLIMAH 2027 -->
+    <section id="view-daurah2027" class="hidden space-y-4">
+      <div class="digital-card p-5 space-y-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-[#186049]">🎟️ Daurah Ramadhan Muslimah 2027 — Tiket Rp 25.000</h2>
+          <p class="text-xs text-slate-500">Khusus admin: rekap Lunas / Belum Lunas & metode Cash / Kredit (tidak tampil di form/tiket peserta).</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-2xl bg-[#f6f9f4] border border-[#4A943E]/30">
+            <p class="text-[10px] font-extrabold text-slate-500 uppercase">Total Pendaftar</p>
+            <p id="daurahTotal" class="text-xl font-extrabold text-slate-900">0</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#4A943E]/15 border border-[#4A943E]/40">
+            <p class="text-[10px] font-extrabold text-[#186049] uppercase">Lunas</p>
+            <p id="daurahLunas" class="text-xl font-extrabold text-[#186049]">0</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#D98327]/15 border border-[#D98327]/40">
+            <p class="text-[10px] font-extrabold text-[#b4691b] uppercase">Belum Lunas</p>
+            <p id="daurahBelum" class="text-xl font-extrabold text-[#b4691b]">0</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#ECE8AF]/60 border border-[#186049]/30">
+            <p class="text-[10px] font-extrabold text-[#186049] uppercase">Estimasi Masuk</p>
+            <p id="daurahNominal" class="text-lg font-extrabold text-[#186049]">Rp 0</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#186049] text-[#ECE8AF]">
+                <th class="py-2.5 px-3">No</th>
+                <th class="py-2.5 px-3">Nama</th>
+                <th class="py-2.5 px-3">No HP</th>
+                <th class="py-2.5 px-3">Status Bayar</th>
+                <th class="py-2.5 px-3">Metode</th>
+                <th class="py-2.5 px-3">Simpan</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyDaurah2027" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- MODAL PIN ADMIN (DEFAULT 1212) -->
+  <div id="modalAdminAuth" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <form onsubmit="verifikasiAdmin(event)" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 border-2 border-[#186049]">
+      <h3 class="text-lg font-extrabold text-[#186049]">🔐 Verifikasi PIN Admin</h3>
+      <p class="text-xs text-slate-600">Masukkan PIN keamanan admin untuk menjalankan Mesin Sprint atau membuka menu khusus admin.</p>
+      <input id="inputAdminPassword" type="password" required placeholder="Masukkan PIN admin" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#D98327]" />
+      <p id="adminAuthError" class="text-xs font-bold text-[#b4691b]"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="tutupModalAdminAuth()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Batal</button>
+        <button id="btnVerifyAdmin" type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-[#186049] text-white">Verifikasi</button>
+      </div>
+    </form>
+  </div>
 
   <!-- MODAL QR -->
   <div id="modalQR" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
@@ -394,8 +546,11 @@
   </div>
 
   <script>
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbz-ca4YEtGHznrSkZ0XiYIukABoXHGckRkpVrE2o-hFh8C3pzodkc8U-22-c5I--JW0dw/exec";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxuechIPZkLP8icBnbooUKnIEwsqTT6rQokZ-SxVmPNnS8GaGbHGO9wJrOJXCLw-3oUAw/exec";
+    const FALLBACK_ADMIN_PIN = "1212";
+    const HARGA_TIKET_DAURAH = 25000;
     const QUEUE_KEY = "sprint_sync_queue_v1";
+    const ADMIN_PASS_KEY = "sprint_admin_pass_session";
     const DURASI_ACAK_MS = 7000;
     const KONFIG_SESI = {
       hiburan1: { kategori: 'Hadiah Hiburan Sesi 1', max: 10, defaultHadiah: 'Hadiah Hiburan' },
@@ -404,6 +559,9 @@
     };
 
     let gasUrl = localStorage.getItem('sprint_gas_url') || (DEFAULT_GAS_URL !== 'URL_APPS_SCRIPT_ANDA' ? DEFAULT_GAS_URL : '');
+    let adminPassword = sessionStorage.getItem(ADMIN_PASS_KEY) || '';
+    let adminTerverifikasi = false;
+    let pendingAdminCallback = null;
     let halamanAktif = 'sprint';
     let sesiAktif = 'hiburan1';
     let semuaPeserta = [];
@@ -418,10 +576,89 @@
       let d = String(v || '').replace(/\D/g, '');
       if (!d) return '';
       if (d.startsWith('62')) d = '0' + d.slice(2);
+      if (!d.startsWith('0')) d = '0' + d;
       return d;
     };
     const getQueue = () => JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
     const setQueue = q => localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+
+    function updateAdminLockUI() {
+      const statusEl = document.getElementById('adminAuthStatus');
+      const lockBtn = document.getElementById('btnAdminLock');
+      const iconEl = document.getElementById('sprintLockIcon');
+      const textEl = document.getElementById('sprintBtnText');
+      if (statusEl) statusEl.textContent = adminTerverifikasi ? 'Terbuka ✓' : 'Terkunci 🔒';
+      if (lockBtn) lockBtn.textContent = adminTerverifikasi ? '🔓 Keluar' : '🔒 Admin';
+      if (iconEl) iconEl.textContent = adminTerverifikasi ? '🚀' : '🔐';
+      if (textEl) textEl.textContent = adminTerverifikasi ? 'MULAI SPRINT (7 DETIK)' : 'MULAI SPRINT (PIN 1212)';
+    }
+
+    function mintaPinAdmin(cb) {
+      pendingAdminCallback = cb || null;
+      document.getElementById('inputAdminPassword').value = '';
+      document.getElementById('adminAuthError').textContent = '';
+      document.getElementById('modalAdminAuth').classList.remove('hidden');
+      document.getElementById('modalAdminAuth').classList.add('flex');
+    }
+    function tutupModalAdminAuth() {
+      pendingAdminCallback = null;
+      document.getElementById('modalAdminAuth').classList.add('hidden');
+      document.getElementById('modalAdminAuth').classList.remove('flex');
+    }
+    function toggleAdminAuth() {
+      if (adminTerverifikasi) {
+        adminTerverifikasi = false;
+        adminPassword = '';
+        sessionStorage.removeItem(ADMIN_PASS_KEY);
+        if (halamanAktif === 'kehadiran31' || halamanAktif === 'daurah2027') gantiHalaman('sprint');
+        updateAdminLockUI();
+        return;
+      }
+      mintaPinAdmin(null);
+    }
+
+    async function verifikasiAdmin(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('inputAdminPassword').value.trim();
+      const errEl = document.getElementById('adminAuthError');
+      const btn = document.getElementById('btnVerifyAdmin');
+      btn.disabled = true;
+      errEl.textContent = 'Memverifikasi PIN...';
+
+      let ok = false;
+      if (gasUrl) {
+        try {
+          const res = await fetch(`${gasUrl}?action=verifyAdmin&password=${encodeURIComponent(pwd)}&t=${Date.now()}`, { redirect: 'follow' });
+          const data = await res.json();
+          ok = data.status === 'success';
+        } catch (err) {
+          ok = pwd === FALLBACK_ADMIN_PIN;
+        }
+      } else {
+        ok = pwd === FALLBACK_ADMIN_PIN;
+      }
+
+      btn.disabled = false;
+      if (!ok) {
+        errEl.textContent = 'PIN salah. ';
+        return;
+      }
+      adminTerverifikasi = true;
+      adminPassword = pwd;
+      sessionStorage.setItem(ADMIN_PASS_KEY, pwd);
+      updateAdminLockUI();
+      const cb = pendingAdminCallback;
+      tutupModalAdminAuth();
+      if (typeof cb === 'function') cb();
+    }
+
+    function bukaMenuAdmin(menu) {
+      if (!adminTerverifikasi) {
+        mintaPinAdmin(() => gantiHalaman(menu));
+        return;
+      }
+      gantiHalaman(menu);
+    }
 
     function isModeTamu() {
       const params = new URLSearchParams(window.location.search);
@@ -449,6 +686,7 @@
       } else {
         document.title = 'MESIN SPRINT DOORPRIZE';
         setWaktuInput('regWaktu');
+        updateAdminLockUI();
         if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
         sinkronPenuh();
       }
@@ -512,7 +750,12 @@
       if (!gasUrl) {
         badge.textContent = `Lokal (${qCount} antre)`;
         badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]';
-        semuaPeserta = (JSON.parse(localStorage.getItem('sprint_peserta_lokal') || '[]')).map(p => ({ ...p, nomor: normNo(p.nomor), noHp: normHp(p.noHp) }));
+        semuaPeserta = (JSON.parse(localStorage.getItem('sprint_peserta_lokal') || '[]')).map(p => ({
+          ...p, nomor: normNo(p.nomor), noHp: normHp(p.noHp),
+          hadir31Jan: Boolean(p.hadir31Jan),
+          statusBayar: p.statusBayar || 'Belum Lunas',
+          metodeBayar: p.metodeBayar || 'Cash'
+        }));
         semuaPemenang = (JSON.parse(localStorage.getItem('sprint_pemenang_lokal') || '[]')).map(w => ({ ...w, nomor: normNo(w.nomor) }));
         renderSemua();
         return;
@@ -526,7 +769,12 @@
         const res = await fetch(`${gasUrl}?action=getData&t=${Date.now()}`, { redirect: 'follow' });
         const data = await res.json();
         if (data.status === 'success') {
-          semuaPeserta = (data.peserta || []).map(p => ({ ...p, nomor: normNo(p.nomor), noHp: normHp(p.noHp) }));
+          semuaPeserta = (data.peserta || []).map(p => ({
+            ...p, nomor: normNo(p.nomor), noHp: normHp(p.noHp),
+            hadir31Jan: Boolean(p.hadir31Jan),
+            statusBayar: p.statusBayar || 'Belum Lunas',
+            metodeBayar: p.metodeBayar || 'Cash'
+          }));
           semuaPemenang = (data.pemenang || []).map(w => ({ ...w, nomor: normNo(w.nomor) }));
           localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
           localStorage.setItem('sprint_pemenang_lokal', JSON.stringify(semuaPemenang));
@@ -577,17 +825,63 @@
     async function verifikasiQRKeSheet() {
       const out = document.getElementById('qrVerifyResult');
       if (!gasUrl || !nomorQRTerpilih) { out.textContent = 'Atur URL Apps Script terlebih dahulu.'; return; }
-      out.textContent = 'Memverifikasi data peserta...';
+      out.textContent = 'Memverifikasi & mencatat kehadiran 31 Jan 2027...';
       try {
-        const res = await fetch(`${gasUrl}?action=verifyQR&nomor=${encodeURIComponent(nomorQRTerpilih)}&t=${Date.now()}`, { redirect: 'follow' });
+        const res = await fetch(`${gasUrl}?action=verifyQR&nomor=${encodeURIComponent(nomorQRTerpilih)}&markAttendance=1&t=${Date.now()}`, { redirect: 'follow' });
         const data = await res.json();
         if (data.status === 'success') {
+          if (Array.isArray(data.semuaPeserta)) {
+            semuaPeserta = data.semuaPeserta.map(p => ({ ...p, nomor: normNo(p.nomor), noHp: normHp(p.noHp) }));
+            localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+            renderSemua();
+          }
           const winInfo = data.pemenang ? ` | Menang: ${data.pemenang.kategori}` : '';
-          out.textContent = `✓ Terverifikasi: ${data.peserta.nama}${winInfo}`;
+          out.textContent = `✓ Hadir 31 Jan 2027 tercatat: ${data.peserta.nama}${winInfo}`;
         } else {
           out.textContent = '✕ Nomor peserta belum terdaftar.';
         }
       } catch (e) { out.textContent = '⚠ Gagal memverifikasi.'; }
+    }
+
+    async function prosesScanQRKehadiran() {
+      const raw = document.getElementById('inputScanNomor').value.trim();
+      const target = normNo(raw);
+      if (!target) return;
+      const p = semuaPeserta.find(item => normNo(item.nomor) === target);
+      if (p) p.hadir31Jan = true;
+      localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+      renderSemua();
+      if (gasUrl && adminPassword) {
+        try {
+          const res = await postGas({ action: 'updateAdminPeserta', adminPassword, nomor: target, hadir31Jan: true });
+          if (res.status === 'success' && Array.isArray(res.peserta)) {
+            semuaPeserta = res.peserta.map(item => ({ ...item, nomor: normNo(item.nomor), noHp: normHp(item.noHp) }));
+            localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+            renderSemua();
+          }
+        } catch (e) {}
+      }
+      document.getElementById('inputScanNomor').value = '';
+    }
+
+    async function simpanBarisDaurah(nomor) {
+      const n = normNo(nomor);
+      const statusBayar = document.getElementById(`selStatus-${n}`)?.value || 'Belum Lunas';
+      const metodeBayar = document.getElementById(`selMetode-${n}`)?.value || 'Cash';
+      const p = semuaPeserta.find(item => normNo(item.nomor) === n);
+      if (p) { p.statusBayar = statusBayar; p.metodeBayar = metodeBayar; }
+      localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+      renderSemua();
+      if (gasUrl && adminPassword) {
+        try {
+          const res = await postGas({ action: 'updateAdminPeserta', adminPassword, nomor: n, statusBayar, metodeBayar });
+          if (res.status === 'success' && Array.isArray(res.peserta)) {
+            semuaPeserta = res.peserta.map(item => ({ ...item, nomor: normNo(item.nomor), noHp: normHp(item.noHp) }));
+            localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+            renderSemua();
+          }
+        } catch (e) {}
+      }
     }
 
     function tutupModalQR() { document.getElementById('modalQR').classList.add('hidden'); document.getElementById('modalQR').classList.remove('flex'); }
@@ -624,11 +918,10 @@
       const aoa = [headers, ...rows.map(r => headers.map(h => String(r[h] ?? '')))];
       const wsPeserta = XLSX.utils.aoa_to_sheet(aoa);
       for (let r = 1; r < aoa.length; r++) {
-        const addr = XLSX.utils.encode_cell({ r, c: 5 });
-        if (wsPeserta[addr]) {
-          wsPeserta[addr].t = 's';
-          wsPeserta[addr].z = '@';
-        }
+        const addrNo = XLSX.utils.encode_cell({ r, c: 0 });
+        const addrHp = XLSX.utils.encode_cell({ r, c: 5 });
+        if (wsPeserta[addrNo]) { wsPeserta[addrNo].t = 's'; wsPeserta[addrNo].z = '@'; }
+        if (wsPeserta[addrHp]) { wsPeserta[addrHp].t = 's'; wsPeserta[addrHp].z = '@'; }
       }
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, wsPeserta, 'Data_Peserta');
@@ -650,8 +943,12 @@
       doc.setFontSize(9); doc.setTextColor(90, 90, 90);
       doc.text(`Total Peserta: ${semuaPeserta.length} | Total Pemenang: ${semuaPemenang.length} | Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 21);
       const headers = [['Nomor Peserta', 'Waktu Kedatangan', 'Nama Lengkap', 'Alamat', 'Kecamatan', 'Nomor HP', 'Hadiah']];
+      const body = rows.map(r => [
+        String(r['Nomor Peserta']), String(r['Waktu Kedatangan']), String(r['Nama Lengkap']),
+        String(r['Alamat']), String(r['Kecamatan']), String(r['Nomor HP']), String(r['Hadiah'])
+      ]);
       doc.autoTable({
-        head: headers, body: rows.map(r => headers[0].map(h => r[h])), startY: 26,
+        head: headers, body, startY: 26,
         styles: { fontSize: 8, cellPadding: 2 },
         headStyles: { fillColor: [24, 96, 73], textColor: [236, 232, 175] },
         alternateRowStyles: { fillColor: [246, 249, 244] }
@@ -716,8 +1013,11 @@
       halamanAktif = hal;
       document.getElementById('view-sprint').classList.toggle('hidden', hal !== 'sprint');
       document.getElementById('view-registrasi').classList.toggle('hidden', hal !== 'registrasi');
+      document.getElementById('view-kehadiran31').classList.toggle('hidden', hal !== 'kehadiran31');
+      document.getElementById('view-daurah2027').classList.toggle('hidden', hal !== 'daurah2027');
       if (hal === 'registrasi') setWaktuInput('regWaktu');
       renderNavigasi();
+      renderAdminTables();
     }
     function pilihSesi(sesi) {
       sesiAktif = sesi; const cfg = KONFIG_SESI[sesi];
@@ -726,7 +1026,9 @@
       gantiHalaman('sprint'); renderSemua();
     }
     function renderNavigasi() {
-      document.getElementById('nav-registrasi').classList.toggle('active', halamanAktif === 'registrasi');
+      ['sprint', 'registrasi', 'kehadiran31', 'daurah2027'].forEach(k => {
+        document.getElementById(`nav-${k}`)?.classList.toggle('active', halamanAktif === k);
+      });
       Object.keys(KONFIG_SESI).forEach(k => {
         const cfg = KONFIG_SESI[k];
         const count = semuaPemenang.filter(p => p.kategori === cfg.kategori).length;
@@ -740,8 +1042,7 @@
       const isGuest = source === 'guest';
       const btn = document.getElementById(isGuest ? 'btnGuestSubmit' : 'btnSimpanReg');
       const statusEl = document.getElementById(isGuest ? 'guestStatus' : 'regStatus');
-      const rawHp = document.getElementById(isGuest ? 'guestHp' : 'regHp').value.trim();
-      const noHp = normHp(rawHp);
+      const noHp = normHp(document.getElementById(isGuest ? 'guestHp' : 'regHp').value.trim());
       const payload = {
         action: 'tambahPeserta',
         waktuKedatangan: document.getElementById(isGuest ? 'guestWaktu' : 'regWaktu').value.replace('T', ' '),
@@ -749,7 +1050,10 @@
         kecamatan: document.getElementById(isGuest ? 'guestKecamatan' : 'regKecamatan').value,
         noHp,
         alamat: document.getElementById(isGuest ? 'guestAlamat' : 'regAlamat').value.trim(),
-        hadiah: ''
+        hadiah: '',
+        hadir31Jan: true,
+        statusBayar: 'Belum Lunas',
+        metodeBayar: 'Cash'
       };
       btn.disabled = true;
       statusEl.textContent = 'Menyimpan pendaftaran...';
@@ -770,7 +1074,11 @@
         }
       } catch (err) {
         const noBaru = String(semuaPeserta.length + 1).padStart(3, '0');
-        const pBaru = { nomor: noBaru, waktu: payload.waktuKedatangan, nama: payload.nama, kecamatan: payload.kecamatan, noHp, alamat: payload.alamat, hadiah: '' };
+        const pBaru = {
+          nomor: noBaru, waktu: payload.waktuKedatangan, nama: payload.nama,
+          kecamatan: payload.kecamatan, noHp, alamat: payload.alamat, hadiah: '',
+          hadir31Jan: true, statusBayar: 'Belum Lunas', metodeBayar: 'Cash'
+        };
         semuaPeserta.push(pBaru);
         localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
         const q = getQueue(); q.push(payload); setQueue(q);
@@ -842,12 +1150,100 @@
       }).join('');
     }
 
+    function renderAdminTables() {
+      const hadirCount = semuaPeserta.filter(p => p.hadir31Jan).length;
+      const lunasCount = semuaPeserta.filter(p => String(p.statusBayar || '').toLowerCase() === 'lunas').length;
+      const belumLunasCount = semuaPeserta.length - lunasCount;
+      document.getElementById('badgeHadir31').textContent = hadirCount;
+      document.getElementById('badgeDaurahLunas').textContent = lunasCount;
+      document.getElementById('daurahTotal').textContent = semuaPeserta.length;
+      document.getElementById('daurahLunas').textContent = lunasCount;
+      document.getElementById('daurahBelum').textContent = belumLunasCount;
+      document.getElementById('daurahNominal').textContent = `Rp ${(lunasCount * HARGA_TIKET_DAURAH).toLocaleString('id-ID')}`;
+
+      const tbodyH = document.getElementById('tbodyKehadiran31');
+      tbodyH.innerHTML = semuaPeserta.map(p => {
+        const n = normNo(p.nomor);
+        return `
+          <tr>
+            <td class="py-2.5 px-3 font-extrabold">#${n}</td>
+            <td class="py-2.5 px-3 font-bold">${p.nama}</td>
+            <td class="py-2.5 px-3">${p.kecamatan || '-'}</td>
+            <td class="py-2.5 px-3 font-mono">${normHp(p.noHp) || '-'}</td>
+            <td class="py-2.5 px-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${p.hadir31Jan ? 'bg-[#4A943E]/20 text-[#186049]' : 'bg-slate-100 text-slate-500'}">
+                ${p.hadir31Jan ? 'Hadir Digital' : 'Belum Hadir'}
+              </span>
+            </td>
+            <td class="py-2.5 px-3">
+              <button onclick="prosesScanQRKehadiranSet('${n}', ${!p.hadir31Jan})" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#186049] text-white">
+                ${p.hadir31Jan ? 'Batalkan' : 'Tandai Hadir'}
+              </button>
+            </td>
+          </tr>`;
+      }).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate-400 italic">Belum ada peserta.</td></tr>';
+
+      const tbodyD = document.getElementById('tbodyDaurah2027');
+      tbodyD.innerHTML = semuaPeserta.map(p => {
+        const n = normNo(p.nomor);
+        const st = p.statusBayar === 'Lunas' ? 'Lunas' : 'Belum Lunas';
+        const mt = p.metodeBayar === 'Kredit' ? 'Kredit' : 'Cash';
+        return `
+          <tr>
+            <td class="py-2.5 px-3 font-extrabold">#${n}</td>
+            <td class="py-2.5 px-3 font-bold">${p.nama}</td>
+            <td class="py-2.5 px-3 font-mono">${normHp(p.noHp) || '-'}</td>
+            <td class="py-2.5 px-3">
+              <select id="selStatus-${n}" class="text-xs px-2 py-1 rounded-lg border border-slate-300 bg-white">
+                <option value="Belum Lunas" ${st === 'Belum Lunas' ? 'selected' : ''}>Belum Lunas</option>
+                <option value="Lunas" ${st === 'Lunas' ? 'selected' : ''}>Lunas</option>
+              </select>
+            </td>
+            <td class="py-2.5 px-3">
+              <select id="selMetode-${n}" class="text-xs px-2 py-1 rounded-lg border border-slate-300 bg-white">
+                <option value="Cash" ${mt === 'Cash' ? 'selected' : ''}>Cash</option>
+                <option value="Kredit" ${mt === 'Kredit' ? 'selected' : ''}>Kredit</option>
+              </select>
+            </td>
+            <td class="py-2.5 px-3">
+              <button onclick="simpanBarisDaurah('${n}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#D98327] text-white">Simpan</button>
+            </td>
+          </tr>`;
+      }).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate-400 italic">Belum ada peserta.</td></tr>';
+    }
+
+    async function prosesScanQRKehadiranSet(nomor, hadir) {
+      const n = normNo(nomor);
+      const p = semuaPeserta.find(item => normNo(item.nomor) === n);
+      if (p) p.hadir31Jan = hadir;
+      localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+      renderSemua();
+      if (gasUrl && adminPassword) {
+        try {
+          const res = await postGas({ action: 'updateAdminPeserta', adminPassword, nomor: n, hadir31Jan: hadir });
+          if (res.status === 'success' && Array.isArray(res.peserta)) {
+            semuaPeserta = res.peserta.map(item => ({ ...item, nomor: normNo(item.nomor), noHp: normHp(item.noHp) }));
+            localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+            renderSemua();
+          }
+        } catch (e) {}
+      }
+    }
+
     function renderSemua() {
       renderNavigasi();
       const tersedia = getPesertaTersedia();
+      const hadirCount = semuaPeserta.filter(p => p.hadir31Jan).length;
+      const belumHadir = Math.max(0, semuaPeserta.length - hadirCount);
       const c1 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.hiburan1.kategori).length;
       const c2 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.hiburan2.kategori).length;
       const c3 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.utama.kategori).length;
+
+      document.getElementById('tblTotalPendaftaran').textContent = semuaPeserta.length;
+      document.getElementById('tblTotalKehadiran').textContent = hadirCount;
+      document.getElementById('tblBelumHadir').textContent = belumHadir;
+      document.getElementById('tblTotalPemenang').textContent = semuaPemenang.length;
+
       document.getElementById('badgeTotalReg').textContent = semuaPeserta.length;
       document.getElementById('statTotalPeserta').textContent = semuaPeserta.length;
       document.getElementById('logRincianPeserta').textContent = `Belum menang: ${tersedia.length} • Menang: ${semuaPemenang.length}`;
@@ -872,10 +1268,15 @@
         ? '<p class="text-slate-400 italic text-center py-3">Belum ada pemenang di kategori ini.</p>'
         : pemenangSesi.map((p, i) => `<div class="p-2.5 rounded-xl bg-[#ECE8AF]/45 border border-[#D98327]/50"><div class="font-extrabold text-[#186049]">${i + 1}. #${normNo(p.nomor)} • ${p.nama}</div><div class="text-[11px] text-slate-600 truncate">🎁 ${p.hadiah}</div></div>`).join('');
       renderKartuPeserta();
+      renderAdminTables();
     }
 
     async function mulaiSprint() {
       if (sedangBerjalan) return;
+      if (!adminTerverifikasi || !adminPassword) {
+        mintaPinAdmin(() => mulaiSprint());
+        return;
+      }
       const cfg = KONFIG_SESI[sesiAktif];
       if (semuaPemenang.filter(p => p.kategori === cfg.kategori).length >= cfg.max) { alert(`Kuota ${cfg.kategori} sudah penuh!`); return; }
       const tersedia = getPesertaTersedia();
@@ -931,10 +1332,16 @@
       const statusEl = document.getElementById('winSyncStatus');
       document.getElementById('modalPemenang').classList.remove('hidden'); document.getElementById('modalPemenang').classList.add('flex');
 
-      const winPayload = { action: 'simpanPemenang', ...dataBaru };
+      const winPayload = { action: 'simpanPemenang', adminPassword, ...dataBaru };
       if (gasUrl) {
         try {
           const result = await postGas(winPayload);
+          if (result.status === 'unauthorized') {
+            adminTerverifikasi = false;
+            sessionStorage.removeItem(ADMIN_PASS_KEY);
+            updateAdminLockUI();
+            throw new Error('PIN admin habis, verifikasi ulang');
+          }
           if (result.status === 'success') {
             if (result.peserta) semuaPeserta = result.peserta.map(p => ({ ...p, nomor: normNo(p.nomor), noHp: normHp(p.noHp) }));
             if (result.pemenang) semuaPemenang = result.pemenang.map(w => ({ ...w, nomor: normNo(w.nomor) }));
@@ -947,7 +1354,7 @@
           }
         } catch (err) {
           const q = getQueue(); q.push(winPayload); setQueue(q);
-          statusEl.textContent = '⚠ Masuk antrean sync (klik ↻ Sinkron)';
+          statusEl.textContent = `⚠ ${err.message}`;
         }
       } else {
         localStorage.setItem('sprint_pemenang_lokal', JSON.stringify(semuaPemenang));
@@ -963,11 +1370,24 @@
     function simpanSettingGas() { gasUrl = document.getElementById('inputGasUrl').value.trim(); localStorage.setItem('sprint_gas_url', gasUrl); tutupModalSetting(); sinkronPenuh(); }
 
     async function konfirmasiReset() {
+      if (!adminTerverifikasi || !adminPassword) {
+        mintaPinAdmin(() => konfirmasiReset());
+        return;
+      }
       if (!confirm('Hapus seluruh riwayat pemenang & kosongkan kolom Hadiah?')) return;
       semuaPemenang = []; semuaPeserta.forEach(p => p.hadiah = '');
       setQueue([]);
       if (gasUrl) {
-        try { await postGas({ action: 'resetPemenang' }); } catch (e) {}
+        try {
+          const res = await postGas({ action: 'resetPemenang', adminPassword });
+          if (res.status === 'unauthorized') {
+            adminTerverifikasi = false;
+            sessionStorage.removeItem(ADMIN_PASS_KEY);
+            updateAdminLockUI();
+            alert('PIN admin tidak valid.');
+            return;
+          }
+        } catch (e) {}
       } else {
         localStorage.removeItem('sprint_pemenang_lokal'); localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
       }
