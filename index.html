@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
@@ -54,9 +53,6 @@
       color: var(--cream-light) !important;
       border-color: var(--amber-ochre) !important;
     }
-    .ticket-merah { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
-    .ticket-kuning { background: #fef08a; border-color: #eab308; color: #713f12; }
-    .ticket-putih { background: #ffffff; border-color: #94a3b8; color: #1e293b; }
     @keyframes popZoom {
       0% { transform: scale(0.3); opacity: 0; }
       55% { transform: scale(1.12); opacity: 1; }
@@ -128,7 +124,7 @@
           <div id="ticketNama" class="text-base font-extrabold text-[#186049]">-</div>
           <div id="ticketKec" class="text-xs text-slate-700">-</div>
           <div id="guestQrBox" class="flex justify-center p-3 bg-white rounded-2xl border border-[#186049]/30 mx-auto w-fit"></div>
-          <p class="text-[11px] font-semibold text-[#186049]">Simpan atau tunjukkan QR tiket ini kepada panitia saat registrasi ulang.</p>
+          <p class="text-[11px] font-semibold text-[#186049]">Simpan atau tunjukkan nomor tiket ini kepada panitia pada 31 Januari 2027.</p>
           <button onclick="resetFormTamu()" class="mt-2 px-4 py-2 rounded-xl bg-[#186049] text-white text-xs font-bold hover:bg-[#4A943E]">
             Daftarkan Peserta Lain
           </button>
@@ -137,35 +133,36 @@
     </div>
   </div>
 
-  <!-- ==================== SIDEBAR ==================== -->
+  <!-- ==================== SIDEBAR PANITIA ==================== -->
   <aside id="admin-sidebar" class="w-full lg:w-80 bg-white border-b lg:border-b-0 lg:border-r border-[#4A943E]/30 shadow-sm flex flex-col z-20 shrink-0">
     <div class="p-5 bg-gradient-to-br from-[#186049] to-[#4A943E] text-white">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-[#ECE8AF]/25 flex items-center justify-center text-2xl border border-[#ECE8AF]/50">🎁</div>
-          <div>
-            <h1 class="font-extrabold text-base leading-tight tracking-wide">MESIN SPRINT</h1>
-            <p class="text-[11px] text-[#ECE8AF] font-semibold tracking-widest uppercase">Doorprize & Sync</p>
-          </div>
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[#ECE8AF]/25 flex items-center justify-center text-2xl border border-[#ECE8AF]/50">🎁</div>
+        <div>
+          <h1 class="font-extrabold text-base leading-tight tracking-wide">MESIN SPRINT</h1>
+          <p class="text-[11px] text-[#ECE8AF] font-semibold tracking-widest uppercase">Doorprize & Sync</p>
         </div>
-        <span id="badgeRoleMode" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-black/25 text-[#ECE8AF] border border-[#ECE8AF]/40">🔒 PJ / UMUM</span>
       </div>
     </div>
 
     <div class="p-4 flex-1 overflow-y-auto space-y-4">
-      <div class="p-3.5 rounded-2xl bg-[#186049]/10 border border-[#186049]/30 space-y-2">
+      <!-- Panel PIN PJ Tiket & PJ Sprint -->
+      <div class="p-3.5 rounded-2xl bg-[#f6f9f4] border border-[#186049]/25 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-[#186049]">Akses Keamanan Admin</span>
-          <span id="statusAdminText" class="text-[10px] font-bold text-slate-600">Terkunci</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#186049]">Akses PIN Peran</span>
+          <button onclick="bukaModalAturPin()" class="text-[10px] font-bold text-[#D98327] hover:underline">Ubah PIN</button>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button id="btnAdminTiket" onclick="bukaModalPin('tiket')" class="text-[11px] font-bold bg-[#D98327] hover:bg-[#b4691b] text-white py-2 rounded-xl">🎟️ PJ Tiket</button>
-          <button id="btnAdminSprint" onclick="bukaModalPin('sprint')" class="text-[11px] font-bold bg-[#186049] hover:bg-[#4A943E] text-white py-2 rounded-xl">🔑 Admin Sprint</button>
+          <button id="btnPinTiket" onclick="bukaModalPin('tiket')" class="text-[11px] font-extrabold py-1.5 px-2 rounded-xl bg-amber-100 text-[#b4691b] border border-amber-300 hover:brightness-95 truncate">
+            🔒 PJ Tiket
+          </button>
+          <button id="btnPinSprint" onclick="bukaModalPin('sprint')" class="text-[11px] font-extrabold py-1.5 px-2 rounded-xl bg-amber-100 text-[#b4691b] border border-amber-300 hover:brightness-95 truncate">
+            🔒 PJ Sprint
+          </button>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="bukaModalScanPeserta()" class="text-[11px] font-bold bg-[#4A943E] hover:bg-[#186049] text-white py-2 rounded-xl">📷 Scan Hadir</button>
-          <button id="btnKeluarAdmin" onclick="keluarModeAdmin()" class="hidden text-[11px] font-bold bg-slate-700 hover:bg-slate-900 text-white py-2 rounded-xl">🚪 Kunci Admin</button>
-        </div>
+        <button id="btnLogoutPin" onclick="keluarSemuaPin()" class="hidden w-full text-[10px] font-bold py-1 rounded-lg bg-slate-200 text-slate-700 hover:bg-slate-300">
+          Kunci Kembali Sesi PIN
+        </button>
       </div>
 
       <div class="p-3.5 rounded-2xl bg-[#ECE8AF]/45 border border-[#4A943E]/40 space-y-2">
@@ -182,7 +179,7 @@
           <span>Auto-Sync (10 dtk)</span>
           <input id="toggleAutoSync" type="checkbox" onchange="aturAutoSync()" class="accent-[#186049]" />
         </label>
-        <button onclick="mintaAksesAdmin('sprint', () => bukaModalSetting())" class="w-full text-[11px] font-bold bg-white border border-[#186049]/35 text-[#186049] hover:bg-[#ECE8AF]/50 py-1.5 rounded-xl">⚙️ Atur URL Apps Script</button>
+        <button onclick="bukaModalSetting()" class="w-full text-[11px] font-bold bg-white border border-[#186049]/35 text-[#186049] hover:bg-[#ECE8AF]/50 py-1.5 rounded-xl">⚙️ Atur URL Apps Script</button>
       </div>
 
       <div class="p-3.5 rounded-2xl bg-white border border-[#4A943E]/35 space-y-2">
@@ -200,8 +197,8 @@
           <div class="flex items-center gap-3">
             <span class="text-xl">🚀</span>
             <div>
-              <div class="font-extrabold text-sm">Mesin Sprint <span id="lockSprintIcon" class="text-xs">🔒</span></div>
-              <div class="text-[11px] opacity-80">001–110 • Hanya Hadir</div>
+              <div class="font-extrabold text-sm">Mesin Sprint</div>
+              <div class="text-[11px] opacity-80">Acak 10 Detik • Siap Jalan</div>
             </div>
           </div>
           <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]">10s</span>
@@ -210,8 +207,8 @@
           <div class="flex items-center gap-3">
             <span class="text-xl">📝</span>
             <div>
-              <div class="font-extrabold text-sm">Registrasi & Penjualan</div>
-              <div class="text-[11px] opacity-80">Hadir = Lunas Otomatis</div>
+              <div class="font-extrabold text-sm">Registrasi & Log</div>
+              <div class="text-[11px] opacity-80">Data 7 Kolom & Tiket</div>
             </div>
           </div>
           <span id="badgeTotalReg" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0</span>
@@ -221,25 +218,25 @@
             <span class="text-xl">🗓️</span>
             <div>
               <div class="font-extrabold text-sm">Kehadiran 31 Jan 2027</div>
-              <div class="text-[11px] opacity-80">Scan Barcode & Lunas</div>
+              <div class="text-[11px] opacity-80">Edit Langsung Hadir</div>
             </div>
           </div>
           <span id="badgeHadir31" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0</span>
         </button>
-        <button onclick="gantiHalaman('kontrol-tiket')" id="nav-kontrol-tiket" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
+        <button onclick="gantiHalaman('daurah2027')" id="nav-daurah2027" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="text-xl">🎟️</span>
             <div>
-              <div class="font-extrabold text-sm">Kontrol Tiket</div>
-              <div class="text-[11px] opacity-80">11 PJ • Ubah = PJ Tiket</div>
+              <div class="font-extrabold text-sm">Tiket Daurah 2027</div>
+              <div class="text-[11px] opacity-80">Rp 25.000 • Lunas/Belum</div>
             </div>
           </div>
-          <span id="badgeTiketLunas" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#D98327]/25 text-[#186049]">0</span>
+          <span id="badgeDaurahLunas" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#D98327]/25 text-[#186049]">0</span>
         </button>
       </div>
 
       <div class="space-y-2">
-        <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 px-1">Kategori Hadiah Sprint (Admin)</p>
+        <p class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 px-1">Kategori Hadiah Sprint</p>
         <button onclick="pilihSesi('hiburan1')" id="btn-hiburan1" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
           <div>
             <div class="font-extrabold text-sm">Hadiah Hiburan Sesi 1</div>
@@ -282,10 +279,9 @@
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="bg-[#186049] text-[#ECE8AF]">
-              <th class="py-2.5 px-4 font-extrabold">Total Mendaftar</th>
-              <th class="py-2.5 px-4 font-extrabold">Total Hadir (Eligible Sprint)</th>
-              <th class="py-2.5 px-4 font-extrabold">Tiket Lunas</th>
-              <th class="py-2.5 px-4 font-extrabold">Tiket Belum Lunas</th>
+              <th class="py-2.5 px-4 font-extrabold">Total Pendaftaran</th>
+              <th class="py-2.5 px-4 font-extrabold">Total Kehadiran (31 Jan 2027)</th>
+              <th class="py-2.5 px-4 font-extrabold">Belum Hadir</th>
               <th class="py-2.5 px-4 font-extrabold">Pemenang Sprint</th>
             </tr>
           </thead>
@@ -293,8 +289,7 @@
             <tr class="bg-[#f6f9f4]">
               <td id="tblTotalPendaftaran" class="py-3 px-4 text-base text-slate-900">0</td>
               <td id="tblTotalKehadiran" class="py-3 px-4 text-base text-[#186049]">0</td>
-              <td id="tblTiketLunas" class="py-3 px-4 text-base text-yellow-700">0</td>
-              <td id="tblTiketBelumLunas" class="py-3 px-4 text-base text-red-700">0</td>
+              <td id="tblBelumHadir" class="py-3 px-4 text-base text-[#b4691b]">0</td>
               <td id="tblTotalPemenang" class="py-3 px-4 text-base text-[#4A943E]">0</td>
             </tr>
           </tbody>
@@ -304,7 +299,7 @@
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="digital-card p-4">
-        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Hadir Siap Sprint</p>
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Log Total Peserta</p>
         <p id="statTotalPeserta" class="text-2xl font-extrabold text-slate-900 mt-0.5">0</p>
         <p id="logRincianPeserta" class="text-[10px] text-slate-500 mt-1">Belum menang: 0</p>
       </div>
@@ -327,21 +322,13 @@
 
     <!-- VIEW SPRINT -->
     <section id="view-sprint" class="space-y-4">
-      <div id="bannerNonAdminSprint" class="digital-card p-4 bg-[#ECE8AF]/65 border-2 border-[#D98327] flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p class="text-xs font-extrabold text-[#186049]">🔒 Mesin Sprint Doorprize Terkunci</p>
-          <p class="text-[11px] text-slate-700">Hanya Admin Sprint Doorprize yang dapat mengacak nomor <strong>001–110</strong> (filter otomatis hanya tiket <strong>Hadir</strong>).</p>
-        </div>
-        <button onclick="bukaModalPin('sprint')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#186049] text-white hover:bg-[#4A943E]">🔑 Masuk Admin Sprint</button>
-      </div>
-
       <div class="machine-display rounded-3xl p-6 lg:p-8 text-center text-white relative overflow-hidden">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#ECE8AF]/70 text-[#ECE8AF] text-xs font-extrabold tracking-widest uppercase mb-3">
           <span class="w-2 h-2 rounded-full bg-[#D98327] animate-pulse"></span>
-          MESIN SPRINT DOORPRIZE • 001–110 • HANYA HADIR
+          MESIN SPRINT DOORPRIZE
         </div>
         <div id="displayNomor" class="text-6xl lg:text-8xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-[#ECE8AF] to-[#D98327] my-1">SIAP!</div>
-        <div id="displayNama" class="text-sm lg:text-xl font-bold text-[#ECE8AF] min-h-[30px]">Masuk Mode Admin Sprint untuk menjalankan MULAI SPRINT (10 Detik)</div>
+        <div id="displayNama" class="text-sm lg:text-xl font-bold text-[#ECE8AF] min-h-[30px]">Tekan MULAI SPRINT (10 Detik) untuk mengacak nomor peserta</div>
         <div class="w-full max-w-lg mx-auto h-2.5 bg-white/15 rounded-full overflow-hidden mt-4">
           <div id="progressBar" class="h-full bg-gradient-to-r from-[#4A943E] via-[#ECE8AF] to-[#D98327] w-0"></div>
         </div>
@@ -352,49 +339,30 @@
           <label class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">
             Label Hadiah Berikutnya (<span id="labelSesiAktif" class="text-[#186049]">Hadiah Hiburan Sesi 1</span>):
           </label>
-          <input id="inputHadiah" type="text" readonly value="Hadiah hiburan 1" class="w-full text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50" />
+          <input id="inputHadiah" type="text" value="Hadiah hiburan 1" class="w-full text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#D98327]" />
         </div>
         <button id="btnMulai" onclick="mulaiSprint()" class="w-full md:w-auto px-8 py-3.5 rounded-2xl font-extrabold text-white text-sm lg:text-base bg-gradient-to-r from-[#D98327] to-[#b4691b] hover:brightness-110 shadow-lg shadow-[#D98327]/30 active:scale-95 transition flex items-center justify-center gap-2">
-          <span>🔒</span><span>MULAI SPRINT (10 DETIK)</span>
+          <span>🚀</span><span>MULAI SPRINT (10 DETIK)</span>
         </button>
       </div>
 
       <div class="digital-card p-5">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Nomor Peserta 001–110 (Kuning = Hadir & Siap Diacak)</h2>
-          <span id="infoSisa" class="text-xs font-extrabold text-[#186049]">Tersedia: 0 nomor hadir</span>
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Nomor Peserta Terdaftar (Sinkron Spreadsheet)</h2>
+          <span id="infoSisa" class="text-xs font-extrabold text-[#186049]">Tersedia: 0 nomor</span>
         </div>
-        <div id="gridPeserta" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-11 gap-2 max-h-[380px] overflow-y-auto p-1"></div>
+        <div id="gridPeserta" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2 max-h-[360px] overflow-y-auto p-1"></div>
       </div>
     </section>
 
-    <!-- VIEW REGISTRASI & PENJUALAN -->
+    <!-- VIEW REGISTRASI -->
     <section id="view-registrasi" class="hidden space-y-5">
       <div class="digital-card overflow-hidden">
         <div class="bg-gradient-to-r from-[#186049] to-[#4A943E] p-5 text-white">
-          <h2 class="text-lg font-extrabold">📝 Form Registrasi Tiket & Penjualan</h2>
-          <p class="text-xs text-[#ECE8AF] mt-0.5">Peserta yang sudah dicentang/scan Hadir otomatis berstatus <strong>Lunas</strong>. Mengubah status bayar wajib akses PJ/Admin Tiket.</p>
+          <h2 class="text-lg font-extrabold">📝 Form Registrasi Peserta</h2>
+          <p class="text-xs text-[#ECE8AF] mt-0.5">Tersimpan langsung ke rekap 7 kolom (Nomor Peserta, Waktu Kedatangan, Nama Lengkap, Alamat, Kecamatan, Nomor HP, Hadiah).</p>
         </div>
-        <form id="formRegistrasi" onsubmit="simpanRegistrasi(event, 'admin')" class="p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Tiket (001–110) *</label>
-            <input id="regNomor" type="text" required oninput="updatePreviewPjReg()" placeholder="Otomatis / cth: 001" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono" />
-            <p id="regPjPreview" class="text-[11px] font-bold text-[#186049] mt-1">PJ Tiket: -</p>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Status Pembayaran *</label>
-            <select id="regStatusBayar" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold">
-              <option value="Belum Lunas">Belum Lunas (Putih)</option>
-              <option value="Lunas">Lunas (Kuning)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran *</label>
-            <select id="regMetodeBayar" class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white font-bold">
-              <option value="Cash">Cash</option>
-              <option value="Transfer">Transfer</option>
-            </select>
-          </div>
+        <form id="formRegistrasi" onsubmit="simpanRegistrasi(event, 'admin')" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Waktu Kedatangan</label>
             <input id="regWaktu" type="datetime-local" required class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#f6f9f4]" />
@@ -423,52 +391,37 @@
           </div>
           <div class="md:col-span-2">
             <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap *</label>
-            <input id="regAlamat" type="text" required placeholder="Jalan, Kelurahan, RT/RW..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300" />
+            <textarea id="regAlamat" rows="2" required placeholder="Jalan, Kelurahan, RT/RW..." class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-300"></textarea>
           </div>
-          <div class="md:col-span-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
             <span id="regStatus" class="text-xs font-bold text-slate-500"></span>
-            <button id="btnSimpanReg" type="submit" class="px-6 py-3 rounded-xl font-extrabold text-sm text-white bg-[#186049] hover:bg-[#4A943E]">+ Simpan Registrasi & Status Tiket</button>
+            <button id="btnSimpanReg" type="submit" class="px-6 py-3 rounded-xl font-extrabold text-sm text-white bg-[#186049] hover:bg-[#4A943E]">+ Simpan & Daftarkan Peserta</button>
           </div>
         </form>
       </div>
 
       <div class="digital-card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-extrabold text-slate-800">Log Registrasi, PJ Tiket & Pembayaran (<span id="countKartuPeserta">0</span>)</h3>
+          <h3 class="text-sm font-extrabold text-slate-800">Log Peserta & Status Hadiah (<span id="countKartuPeserta">0</span>)</h3>
           <div class="flex flex-wrap gap-2">
-            <select id="filterPjReg" onchange="renderKartuPeserta()" class="text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
-              <option value="">Semua PJ Tiket</option>
-            </select>
-            <input id="cariPeserta" oninput="renderKartuPeserta()" type="text" placeholder="Cari nama / nomor / PJ / status..." class="text-xs px-3.5 py-2 rounded-xl border border-slate-300 w-56" />
+            <button onclick="saveExcel()" class="text-xs font-bold bg-[#4A943E] text-white px-3 py-2 rounded-xl">📊 Excel</button>
+            <button onclick="savePDF()" class="text-xs font-bold bg-[#D98327] text-white px-3 py-2 rounded-xl">📄 PDF</button>
+            <input id="cariPeserta" oninput="renderKartuPeserta()" type="text" placeholder="Cari nama / nomor / HP / hadiah..." class="text-xs px-3.5 py-2 rounded-xl border border-slate-300 w-64" />
           </div>
         </div>
         <div id="gridKartuPeserta" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
-    <!-- VIEW KEHADIRAN 31 JANUARI 2027 -->
+    <!-- VIEW KEHADIRAN 31 JANUARI 2027 (EDIT LANGSUNG) -->
     <section id="view-kehadiran31" class="hidden space-y-4">
       <div class="digital-card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold text-[#186049]">🗓️ Status Kehadiran Digital — 31 Januari 2027</h2>
-            <p class="text-xs text-slate-500">Setiap peserta yang <strong>Hadir</strong> otomatis tercatat <strong>Lunas (Kuning)</strong> & langsung terbaca oleh Mesin Sprint.</p>
+            <p class="text-xs text-slate-500">Ubah langsung pada kolom kehadiran apabila peserta hadir atau lupa membawa tiket (memerlukan PIN PJ Tiket).</p>
           </div>
-          <div class="flex gap-2 flex-wrap">
-            <button onclick="bukaModalScanPeserta()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#186049] text-white hover:bg-[#4A943E]">📷 Scan Barcode Peserta</button>
-            <input id="cariKehadiran31" oninput="renderAdminTables()" type="text" placeholder="Cari nama / nomor / HP..." class="text-xs px-3.5 py-2 rounded-xl border border-slate-300 w-56" />
-          </div>
-        </div>
-
-        <div id="checklistScanBox" class="hidden p-4 rounded-2xl bg-[#ECE8AF]/65 border-2 border-[#186049] flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-full bg-[#186049] text-[#ECE8AF] flex items-center justify-center font-extrabold text-base">✓</span>
-            <div>
-              <p id="checklistScanTitle" class="text-sm font-extrabold text-[#186049]">Checklist Kehadiran Tercatat</p>
-              <p id="checklistScanMeta" class="text-xs text-slate-700">-</p>
-            </div>
-          </div>
-          <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-[#4A943E] text-white">HADIR & LUNAS</span>
+          <input id="cariKehadiran31" oninput="renderAdminTables()" type="text" placeholder="Cari nama / nomor / HP..." class="text-xs px-3.5 py-2 rounded-xl border border-slate-300 w-64" />
         </div>
 
         <p id="notifKehadiran31" class="text-xs font-bold text-[#186049]"></p>
@@ -479,10 +432,10 @@
               <tr class="bg-[#186049] text-[#ECE8AF]">
                 <th class="py-2.5 px-3">No</th>
                 <th class="py-2.5 px-3">Nama</th>
-                <th class="py-2.5 px-3">PJ Tiket</th>
-                <th class="py-2.5 px-3">Status Bayar</th>
-                <th class="py-2.5 px-3">Waktu Kedatangan</th>
-                <th class="py-2.5 px-3">Checklist Hadir</th>
+                <th class="py-2.5 px-3">Kecamatan</th>
+                <th class="py-2.5 px-3">No HP</th>
+                <th class="py-2.5 px-3">Status 31 Jan 2027</th>
+                <th class="py-2.5 px-3">Edit Langsung</th>
               </tr>
             </thead>
             <tbody id="tbodyKehadiran31" class="divide-y divide-slate-100"></tbody>
@@ -491,90 +444,84 @@
       </div>
     </section>
 
-    <!-- VIEW KONTROL TIKET -->
-    <section id="view-kontrol-tiket" class="hidden space-y-4">
+    <!-- VIEW TIKET DAURAH RAMADHAN MUSLIMAH 2027 -->
+    <section id="view-daurah2027" class="hidden space-y-4">
       <div class="digital-card p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-extrabold text-[#186049]">🎟️ Kontrol Tiket & Pembagian 11 PJ (001–110)</h2>
-            <p class="text-xs text-slate-500">Merah = Belum Terjual • Kuning = Lunas • Putih = Belum Lunas. Perubahan status Lunas khusus <strong>PJ / Admin Tiket</strong>.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <select id="filterPjKontrol" onchange="renderKontrolTiket()" class="text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
-              <option value="">Semua PJ (11 Panitia)</option>
-            </select>
-            <select id="filterWarnaKontrol" onchange="renderKontrolTiket()" class="text-xs px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
-              <option value="">Semua Warna</option>
-              <option value="merah">Merah (Belum Terjual)</option>
-              <option value="kuning">Kuning (Lunas)</option>
-              <option value="putih">Putih (Belum Lunas)</option>
-            </select>
-          </div>
+        <div>
+          <h2 class="text-lg font-extrabold text-[#186049]">🎟️ Daurah Ramadhan Muslimah 2027 — Tiket Rp 25.000</h2>
+          <p class="text-xs text-slate-500">Rekap Lunas / Belum Lunas & metode Cash / Kredit (memerlukan PIN PJ Tiket).</p>
         </div>
-
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="p-3.5 rounded-2xl bg-red-50 border border-red-300">
-            <p class="text-[10px] font-extrabold text-red-700 uppercase">Merah • Belum Terjual</p>
-            <p id="kontrolMerah" class="text-xl font-extrabold text-red-800">0</p>
+          <div class="p-3.5 rounded-2xl bg-[#f6f9f4] border border-[#4A943E]/30">
+            <p class="text-[10px] font-extrabold text-slate-500 uppercase">Total Pendaftar</p>
+            <p id="daurahTotal" class="text-xl font-extrabold text-slate-900">0</p>
           </div>
-          <div class="p-3.5 rounded-2xl bg-yellow-100 border border-yellow-400">
-            <p class="text-[10px] font-extrabold text-yellow-800 uppercase">Kuning • Sudah Lunas</p>
-            <p id="kontrolKuning" class="text-xl font-extrabold text-yellow-900">0</p>
+          <div class="p-3.5 rounded-2xl bg-[#4A943E]/15 border border-[#4A943E]/40">
+            <p class="text-[10px] font-extrabold text-[#186049] uppercase">Lunas</p>
+            <p id="daurahLunas" class="text-xl font-extrabold text-[#186049]">0</p>
           </div>
-          <div class="p-3.5 rounded-2xl bg-white border border-slate-300">
-            <p class="text-[10px] font-extrabold text-slate-600 uppercase">Putih • Belum Lunas</p>
-            <p id="kontrolPutih" class="text-xl font-extrabold text-slate-900">0</p>
+          <div class="p-3.5 rounded-2xl bg-[#D98327]/15 border border-[#D98327]/40">
+            <p class="text-[10px] font-extrabold text-[#b4691b] uppercase">Belum Lunas</p>
+            <p id="daurahBelum" class="text-xl font-extrabold text-[#b4691b]">0</p>
           </div>
           <div class="p-3.5 rounded-2xl bg-[#ECE8AF]/60 border border-[#186049]/30">
-            <p class="text-[10px] font-extrabold text-[#186049] uppercase">Estimasi Lunas (Rp 25rb)</p>
-            <p id="kontrolNominal" class="text-lg font-extrabold text-[#186049]">Rp 0</p>
+            <p class="text-[10px] font-extrabold text-[#186049] uppercase">Estimasi Masuk</p>
+            <p id="daurahNominal" class="text-lg font-extrabold text-[#186049]">Rp 0</p>
           </div>
         </div>
-
-        <div id="gridKontrolTiket" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#186049] text-[#ECE8AF]">
+                <th class="py-2.5 px-3">No</th>
+                <th class="py-2.5 px-3">Nama</th>
+                <th class="py-2.5 px-3">No HP</th>
+                <th class="py-2.5 px-3">Status Bayar</th>
+                <th class="py-2.5 px-3">Metode</th>
+                <th class="py-2.5 px-3">Simpan</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyDaurah2027" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- MODAL PIN -->
+  <!-- MODAL LOGIN PIN (PJ TIKET / PJ SPRINT) -->
   <div id="modalPin" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+    <form onsubmit="verifikasiPinPeran(event)" class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
       <div class="text-center">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-[#186049]/15 text-[#186049] flex items-center justify-center text-2xl mb-2">🔐</div>
-        <h3 id="modalPinTitle" class="text-lg font-extrabold text-slate-900">Verifikasi PIN</h3>
-        <p id="modalPinDesc" class="text-xs text-slate-500 mt-1">Masukkan PIN sesuai hak akses Anda.</p>
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-[#ECE8AF] text-[#186049] flex items-center justify-center text-2xl mb-2">🔐</div>
+        <h3 id="pinModalTitle" class="text-lg font-extrabold text-slate-900">Verifikasi PIN</h3>
+        <p id="pinModalDesc" class="text-xs text-slate-500 mt-0.5">Masukkan PIN peran untuk melanjutkan.</p>
       </div>
-      <form onsubmit="verifikasiPinAdmin(event)" class="space-y-3">
-        <input id="inputPinAdmin" type="password" inputmode="numeric" autocomplete="off" required placeholder="••••" class="w-full text-center text-lg font-extrabold tracking-widest px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#186049]" />
-        <p id="pinErrorMsg" class="text-xs font-bold text-red-600 text-center min-h-[18px]"></p>
-        <div class="flex gap-2">
-          <button type="button" onclick="tutupModalPin()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-[#186049] text-white hover:bg-[#4A943E]">Verifikasi</button>
-        </div>
-      </form>
-    </div>
+      <input id="inputPinPeran" type="password" inputmode="numeric" maxlength="10" required placeholder="Masukkan PIN..." class="w-full text-center text-lg font-extrabold tracking-widest px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:border-[#186049]" />
+      <p id="pinErrorMsg" class="text-xs font-bold text-red-600 text-center min-h-[16px]"></p>
+      <div class="flex gap-2">
+        <button type="button" onclick="tutupModalPin()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Batal</button>
+        <button type="submit" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-[#186049] text-white hover:bg-[#4A943E]">Masuk</button>
+      </div>
+    </form>
   </div>
 
-  <!-- MODAL SCAN BARCODE PESERTA -->
-  <div id="modalScanPeserta" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-[#186049]">📷 Scan Barcode / QR Peserta</h3>
-        <button onclick="tutupModalScanPeserta()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100">Tutup</button>
+  <!-- MODAL UBAH PIN PERAN -->
+  <div id="modalAturPin" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <form onsubmit="simpanPengaturanPinUI(event)" class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-3.5">
+      <h3 class="text-lg font-extrabold text-slate-900">⚙️ Pengaturan PIN Peran</h3>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">PIN PJ Tiket</label>
+        <input id="cfgPinTiket" type="text" inputmode="numeric" required class="w-full text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300" />
       </div>
-      <div id="qrScannerReader" class="w-full rounded-2xl overflow-hidden border border-[#186049]/30 bg-slate-900 min-h-[240px]"></div>
-      <div id="scanChecklistCard" class="hidden p-3.5 rounded-2xl bg-[#ECE8AF]/75 border-2 border-[#4A943E] space-y-1">
-        <div class="flex items-center gap-2 font-extrabold text-sm text-[#186049]">
-          <input type="checkbox" checked disabled class="w-4 h-4 accent-[#186049]" />
-          <span id="scanCardNama">Checklist Hadir & Lunas</span>
-        </div>
-        <p id="scanCardDetail" class="text-xs text-slate-700 pl-6">-</p>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">PIN PJ / Admin Sprint</label>
+        <input id="cfgPinSprint" type="text" inputmode="numeric" required class="w-full text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300" />
       </div>
-      <form onsubmit="prosesScanManual(event)" class="flex gap-2">
-        <input id="inputScanManual" type="text" placeholder="Atau ketik No Tiket (cth: 001)" class="flex-1 text-xs px-3 py-2.5 rounded-xl border border-slate-300 font-mono" />
-        <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-[#D98327] text-white">Catat Hadir</button>
-      </form>
-    </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="tutupModalAturPin()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Batal</button>
+        <button type="submit" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-[#D98327] text-white">Simpan PIN</button>
+      </div>
+    </form>
   </div>
 
   <!-- MODAL QR PENDAFTARAN -->
@@ -629,26 +576,12 @@
   </div>
 
   <script>
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxiUANt9sPdWqFyZQsTBD0BYoWBXcJqAKv6uRBRzJ_Fa-DwIMlpZbr9wUkP9PKo2Zurkg/exec";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxDJmTd7g4RaO2iliahH9m-Aei5cG1XLqH4fh9wfofat80dB8SZC5OJq-ASHtfCfmcGlg/exec";
     const HARGA_TIKET_DAURAH = 25000;
-    const TOTAL_TIKET = 110;
     const QUEUE_KEY = "sprint_sync_queue_v1";
+    const PIN_CONFIG_KEY = "sprint_role_pins_v1";
+    const DEFAULT_PINS = { tiket: "1112", sprint: "1212" };
     const DURASI_ACAK_MS = 10000;
-
-    const PJ_RANGES = [
-      { min: 1, max: 10, pj: 'Riny' },
-      { min: 11, max: 20, pj: 'Herni' },
-      { min: 21, max: 30, pj: 'Lilianti' },
-      { min: 31, max: 40, pj: 'Anita' },
-      { min: 41, max: 50, pj: 'Nurida' },
-      { min: 51, max: 60, pj: 'Yudid' },
-      { min: 61, max: 70, pj: 'Ince Mawar' },
-      { min: 71, max: 80, pj: 'Siti Hajar' },
-      { min: 81, max: 90, pj: 'Indrisari' },
-      { min: 91, max: 100, pj: 'Arlina' },
-      { min: 101, max: 110, pj: 'Nurwati' }
-    ];
-
     const KONFIG_SESI = {
       hiburan1: { kategori: 'Hadiah Hiburan Sesi 1', max: 10, prefix: 'Hadiah hiburan' },
       hiburan2: { kategori: 'Hadiah Hiburan Sesi 2', max: 10, prefix: 'Hadiah hiburan' },
@@ -656,18 +589,6 @@
     };
 
     let gasUrl = localStorage.getItem('sprint_gas_url') || (DEFAULT_GAS_URL !== 'URL_APPS_SCRIPT_ANDA' ? DEFAULT_GAS_URL : '');
-
-    let authTiket = sessionStorage.getItem('auth_tiket_v1') === '1';
-    let authSprint = sessionStorage.getItem('auth_sprint_v1') === '1';
-    let pinTiketSession = sessionStorage.getItem('pin_tiket_val') || '';
-    let pinSprintSession = sessionStorage.getItem('pin_sprint_val') || '';
-    let targetRolePin = 'sprint';
-    let pendingAdminCallback = null;
-
-    let html5QrScanner = null;
-    let lastScannedCode = '';
-    let lastScannedAt = 0;
-
     let halamanAktif = 'sprint';
     let sesiAktif = 'hiburan1';
     let semuaPeserta = [];
@@ -677,6 +598,12 @@
     let autoSyncTimer = null;
     let voiceQueue = Promise.resolve();
 
+    // Status PIN per peran (tersinkron di sessionStorage per tab)
+    let authTiket = sessionStorage.getItem('auth_tiket_v1') === '1';
+    let authSprint = sessionStorage.getItem('auth_sprint_v1') === '1';
+    let targetPinRole = 'tiket';
+    let pendingPinCallback = null;
+
     const normNo = v => String(v || '').replace(/\D/g, '').padStart(3, '0');
     const normHp = v => {
       let d = String(v || '').replace(/\D/g, '');
@@ -685,219 +612,141 @@
       if (!d.startsWith('0')) d = '0' + d;
       return d;
     };
-    const getPjByNomor = nomor => {
-      const num = parseInt(normNo(nomor), 10);
-      const found = PJ_RANGES.find(r => num >= r.min && num <= r.max);
-      return found ? found.pj : 'Panitia Umum';
-    };
-    const formatWaktuNow = () => {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      return `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-    };
     const getQueue = () => JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
     const setQueue = q => localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
 
-    function isiDropdownPj() {
-      const opts = PJ_RANGES.map(r => `<option value="${r.pj}">${r.pj} (${String(r.min).padStart(3,'0')}–${String(r.max).padStart(3,'0')})</option>`).join('');
-      const fReg = document.getElementById('filterPjReg');
-      const fKon = document.getElementById('filterPjKontrol');
-      if (fReg) fReg.innerHTML = `<option value="">Semua PJ Tiket</option>${opts}`;
-      if (fKon) fKon.innerHTML = `<option value="">Semua PJ (11 Panitia)</option>${opts}`;
-    }
-
-    function updatePreviewPjReg() {
-      const val = document.getElementById('regNomor')?.value || '';
-      const el = document.getElementById('regPjPreview');
-      if (!el) return;
-      el.textContent = `PJ Tiket: ${val.trim() ? getPjByNomor(val) : '-'}`;
-    }
-
-    function getWarnaTiket(peserta) {
-      if (!peserta || !String(peserta.nama || '').trim()) return 'merah';
-      return String(peserta.statusBayar || '').toLowerCase() === 'lunas' ? 'kuning' : 'putih';
-    }
-
-    function getRingkasanGlobal() {
-      const totalMendaftar = semuaPeserta.filter(p => String(p.nama || '').trim()).length;
-      const totalHadir = semuaPeserta.filter(p => Boolean(p.hadir31Jan) && String(p.nama || '').trim()).length;
-      const totalLunas = semuaPeserta.filter(p => String(p.statusBayar || '').toLowerCase() === 'lunas' && String(p.nama || '').trim()).length;
-      const totalBelumLunas = Math.max(0, totalMendaftar - totalLunas);
-      return { totalMendaftar, totalHadir, totalLunas, totalBelumLunas };
-    }
-
-    function syncAdminUI() {
-      const badge = document.getElementById('badgeRoleMode');
-      const statusText = document.getElementById('statusAdminText');
-      const btnKeluar = document.getElementById('btnKeluarAdmin');
-      const banner = document.getElementById('bannerNonAdminSprint');
-      const lockIcon = document.getElementById('lockSprintIcon');
-      const btnMulai = document.getElementById('btnMulai');
-
-      const labelAktif = authSprint && authTiket
-        ? '🔓 SPRINT + TIKET'
-        : authSprint ? '🔓 ADMIN SPRINT'
-        : authTiket ? '🔓 PJ TIKET'
-        : '🔒 PJ / UMUM';
-
-      if (badge) {
-        badge.textContent = labelAktif;
-        badge.className = (authSprint || authTiket)
-          ? 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]'
-          : 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-black/25 text-[#ECE8AF] border border-[#ECE8AF]/40';
-      }
-      if (statusText) statusText.textContent = (authSprint || authTiket) ? 'Aktif' : 'Terkunci';
-      if (btnKeluar) btnKeluar.classList.toggle('hidden', !(authSprint || authTiket));
-      if (banner) banner.classList.toggle('hidden', authSprint);
-      if (lockIcon) lockIcon.textContent = authSprint ? '' : '🔒';
-      if (btnMulai) {
-        btnMulai.innerHTML = authSprint
-          ? '<span>🚀</span><span>MULAI SPRINT (10 DETIK)</span>'
-          : '<span>🔒</span><span>MULAI SPRINT (ADMIN)</span>';
+    function getRolePins() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PIN_CONFIG_KEY) || '{}');
+        return {
+          tiket: String(saved.tiket || DEFAULT_PINS.tiket).trim(),
+          sprint: String(saved.sprint || DEFAULT_PINS.sprint).trim()
+        };
+      } catch (_) {
+        return { ...DEFAULT_PINS };
       }
     }
 
-    function bukaModalPin(role = 'sprint', cb = null) {
-      targetRolePin = role;
-      pendingAdminCallback = typeof cb === 'function' ? cb : null;
-      document.getElementById('modalPinTitle').textContent = role === 'tiket' ? 'Verifikasi PIN PJ Tiket' : 'Verifikasi PIN Admin Sprint';
-      document.getElementById('modalPinDesc').textContent = role === 'tiket'
-        ? 'Masukkan PIN PJ/Admin Tiket untuk mengubah status pembayaran.'
-        : 'Masukkan PIN Admin Sprint untuk mengoperasikan Mesin Sprint.';
-      document.getElementById('inputPinAdmin').value = '';
+    function syncPinUI() {
+      const btnTiket = document.getElementById('btnPinTiket');
+      const btnSprint = document.getElementById('btnPinSprint');
+      const btnLogout = document.getElementById('btnLogoutPin');
+      if (btnTiket) {
+        btnTiket.textContent = authTiket ? '🔓 PJ Tiket' : '🔒 PJ Tiket';
+        btnTiket.className = authTiket
+          ? 'text-[11px] font-extrabold py-1.5 px-2 rounded-xl bg-emerald-100 text-[#186049] border border-emerald-300 hover:brightness-95 truncate'
+          : 'text-[11px] font-extrabold py-1.5 px-2 rounded-xl bg-amber-100 text-[#b4691b] border border-amber-300 hover:brightness-95 truncate';
+      }
+      if (btnSprint) {
+        btnSprint.textContent = authSprint ? '🔓 PJ Sprint' : '🔒 PJ Sprint';
+        btnSprint.className = authSprint
+          ? 'text-[11px] font-extrabold py-1.5 px-2 rounded-xl bg-emerald-100 text-[#186049] border border-emerald-300 hover:brightness-95 truncate'
+          : 'text-[11px] font-extrabold py-1.5 px-2 rounded-xl bg-amber-100 text-[#b4691b] border border-amber-300 hover:brightness-95 truncate';
+      }
+      if (btnLogout) {
+        btnLogout.classList.toggle('hidden', !(authTiket || authSprint));
+      }
+    }
+
+    function bukaModalPin(role, callback = null) {
+      targetPinRole = role;
+      pendingPinCallback = callback;
+      const isTiket = role === 'tiket';
+      document.getElementById('pinModalTitle').textContent = isTiket ? '🔐 PIN PJ Tiket' : '🔐 PIN PJ / Admin Sprint';
+      document.getElementById('pinModalDesc').textContent = isTiket
+        ? 'Masukkan PIN PJ Tiket untuk mengubah kehadiran & status tiket.'
+        : 'Masukkan PIN PJ Sprint untuk menjalankan undian, reset, atau atur URL.';
+      document.getElementById('inputPinPeran').value = '';
       document.getElementById('pinErrorMsg').textContent = '';
-      document.getElementById('modalPin').classList.remove('hidden');
-      document.getElementById('modalPin').classList.add('flex');
-      setTimeout(() => document.getElementById('inputPinAdmin').focus(), 80);
+      const m = document.getElementById('modalPin');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      setTimeout(() => document.getElementById('inputPinPeran').focus(), 50);
     }
 
     function tutupModalPin() {
-      pendingAdminCallback = null;
-      document.getElementById('modalPin').classList.add('hidden');
-      document.getElementById('modalPin').classList.remove('flex');
+      const m = document.getElementById('modalPin');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      pendingPinCallback = null;
     }
 
-    function keluarModeAdmin() {
-      authTiket = false; authSprint = false;
-      pinTiketSession = ''; pinSprintSession = '';
+    function verifikasiPinPeran(e) {
+      e.preventDefault();
+      const inputPin = document.getElementById('inputPinPeran').value.trim();
+      const pins = getRolePins();
+      const expected = targetPinRole === 'tiket' ? pins.tiket : pins.sprint;
+      if (inputPin !== expected) {
+        document.getElementById('pinErrorMsg').textContent = 'PIN tidak sesuai. Coba lagi.';
+        return;
+      }
+      if (targetPinRole === 'tiket') {
+        authTiket = true;
+        sessionStorage.setItem('auth_tiket_v1', '1');
+      } else {
+        authSprint = true;
+        sessionStorage.setItem('auth_sprint_v1', '1');
+      }
+      const cb = pendingPinCallback;
+      tutupModalPin();
+      syncPinUI();
+      if (cb) cb();
+    }
+
+    function keluarSemuaPin() {
+      authTiket = false;
+      authSprint = false;
       sessionStorage.removeItem('auth_tiket_v1');
       sessionStorage.removeItem('auth_sprint_v1');
-      sessionStorage.removeItem('pin_tiket_val');
-      sessionStorage.removeItem('pin_sprint_val');
-      syncAdminUI();
-      renderNavigasi();
+      syncPinUI();
     }
 
-    function mintaAksesAdmin(role, cb) {
-      if (role === 'tiket' && authTiket) { cb(); return; }
-      if (role === 'sprint' && authSprint) { cb(); return; }
-      bukaModalPin(role, cb);
+    function requireRolePin(role, callback) {
+      if (role === 'tiket' && authTiket) return callback();
+      if (role === 'sprint' && authSprint) return callback();
+      bukaModalPin(role, callback);
     }
 
-    function jsonpVerifyPin_(url, role, pin, timeoutMs = 7000) {
-      return new Promise((resolve, reject) => {
-        const cbName = 'cbPin_' + Date.now() + '_' + Math.floor(Math.random() * 1e5);
-        const script = document.createElement('script');
-        const timer = setTimeout(() => {
-          cleanup();
-          reject(new Error('JSONP timeout'));
-        }, timeoutMs);
-
-        function cleanup() {
-          clearTimeout(timer);
-          if (script.parentNode) script.parentNode.removeChild(script);
-          delete window[cbName];
-        }
-
-        window[cbName] = (data) => {
-          cleanup();
-          resolve(data);
-        };
-
-        const q = new URLSearchParams({
-          action: 'verifyRolePin',
-          role,
-          pin,
-          callback: cbName,
-          t: Date.now()
-        });
-        script.src = `${url}?${q.toString()}`;
-        script.onerror = () => {
-          cleanup();
-          reject(new Error('JSONP load error'));
-        };
-        document.body.appendChild(script);
+    function bukaModalAturPin() {
+      requireRolePin('sprint', () => {
+        const pins = getRolePins();
+        document.getElementById('cfgPinTiket').value = pins.tiket;
+        document.getElementById('cfgPinSprint').value = pins.sprint;
+        const m = document.getElementById('modalAturPin');
+        m.classList.remove('hidden'); m.classList.add('flex');
       });
     }
 
-    async function verifikasiPinAdmin(e) {
+    function tutupModalAturPin() {
+      const m = document.getElementById('modalAturPin');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function simpanPengaturanPinUI(e) {
       e.preventDefault();
-      const pin = document.getElementById('inputPinAdmin').value.trim();
-      const errEl = document.getElementById('pinErrorMsg');
-      errEl.textContent = 'Memeriksa PIN...';
-
-      const cleanUrl = String(gasUrl || '').trim();
-      if (!cleanUrl || cleanUrl === 'URL_APPS_SCRIPT_ANDA') {
-        errEl.textContent = 'URL Apps Script belum diatur.';
-        return;
-      }
-
-      let valid = false;
-      try {
-        const res = await postGas({ action: 'verifyRolePin', role: targetRolePin, pin }, 6500);
-        valid = Boolean(res && res.valid === true);
-      } catch (errPost) {
-        try {
-          const q = new URLSearchParams({ action: 'verifyRolePin', role: targetRolePin, pin, t: Date.now() });
-          const resGet = await fetch(`${cleanUrl}?${q.toString()}`, { redirect: 'follow' });
-          const dataGet = await resGet.json();
-          valid = Boolean(dataGet && dataGet.valid === true);
-        } catch (errGet) {
-          try {
-            const dataJp = await jsonpVerifyPin_(cleanUrl, targetRolePin, pin, 7000);
-            valid = Boolean(dataJp && dataJp.valid === true);
-          } catch (errJp) {
-            errEl.textContent = 'Gagal menghubungi Apps Script. Cek akses "Anyone" & URL /exec.';
-            return;
-          }
-        }
-      }
-
-      if (!valid) {
-        errEl.textContent = 'PIN ditolak server. Periksa kembali PIN & deployment Code.gs.';
-        return;
-      }
-
-      if (targetRolePin === 'tiket') {
-        authTiket = true;
-        pinTiketSession = pin;
-        sessionStorage.setItem('auth_tiket_v1', '1');
-        sessionStorage.setItem('pin_tiket_val', pin);
-      } else {
-        authSprint = true;
-        pinSprintSession = pin;
-        sessionStorage.setItem('auth_sprint_v1', '1');
-        sessionStorage.setItem('pin_sprint_val', pin);
-      }
-
-      const cb = pendingAdminCallback;
-      tutupModalPin();
-      syncAdminUI();
-      renderNavigasi();
-      if (cb) cb();
+      const tiket = document.getElementById('cfgPinTiket').value.trim();
+      const sprint = document.getElementById('cfgPinSprint').value.trim();
+      if (!tiket || !sprint) return;
+      localStorage.setItem(PIN_CONFIG_KEY, JSON.stringify({ tiket, sprint }));
+      tutupModalAturPin();
+      alert('PIN PJ Tiket & PJ Sprint berhasil diperbarui.');
     }
 
     function getLabelHadiahOtomatis(sesiKey = sesiAktif) {
       const cfg = KONFIG_SESI[sesiKey];
       const count = semuaPemenang.filter(p => p.kategori === cfg.kategori).length;
-      return `${cfg.prefix} ${Math.min(count + 1, cfg.max)}`;
+      const urutan = Math.min(count + 1, cfg.max);
+      return `${cfg.prefix} ${urutan}`;
     }
 
     function sinkronInputHadiahOtomatis() {
       const cfg = KONFIG_SESI[sesiAktif];
       const count = semuaPemenang.filter(p => p.kategori === cfg.kategori).length;
       const inp = document.getElementById('inputHadiah');
-      if (inp) inp.value = count >= cfg.max ? `${cfg.prefix} ${cfg.max} (Kuota penuh)` : `${cfg.prefix} ${count + 1}`;
+      if (!inp) return;
+      if (count >= cfg.max) {
+        inp.value = `${cfg.prefix} ${cfg.max} (Kuota penuh)`;
+      } else {
+        inp.value = `${cfg.prefix} ${count + 1}`;
+      }
     }
 
     function isModeTamu() {
@@ -926,8 +775,7 @@
       } else {
         document.title = 'MESIN SPRINT DOORPRIZE';
         setWaktuInput('regWaktu');
-        isiDropdownPj();
-        syncAdminUI();
+        syncPinUI();
         if ('speechSynthesis' in window) {
           window.speechSynthesis.getVoices();
           window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
@@ -962,17 +810,23 @@
       if (!gasUrl) throw new Error('URL Apps Script belum diatur');
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const pins = getRolePins();
+      const enriched = {
+        ...payload,
+        roleAuth: {
+          tiketVerified: authTiket,
+          sprintVerified: authSprint,
+          tiketPin: authTiket ? pins.tiket : undefined,
+          sprintPin: authSprint ? pins.sprint : undefined
+        }
+      };
       try {
         const res = await fetch(gasUrl, {
           method: 'POST',
           redirect: 'follow',
           signal: controller.signal,
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            ...payload,
-            adminPin: payload.adminPin || pinSprintSession || undefined,
-            tiketPin: payload.tiketPin || pinTiketSession || undefined
-          })
+          body: JSON.stringify(enriched)
         });
         const text = await res.text();
         return JSON.parse(text);
@@ -995,28 +849,20 @@
       setQueue(sisa);
     }
 
-    function normalisasiPeserta(p) {
-      const hadir = Boolean(p.hadir31Jan);
-      return {
-        ...p,
-        nomor: normNo(p.nomor),
-        noHp: normHp(p.noHp),
-        pjTiket: p.pjTiket || getPjByNomor(p.nomor),
-        hadir31Jan: hadir,
-        statusBayar: hadir ? 'Lunas' : (p.statusBayar === 'Lunas' ? 'Lunas' : 'Belum Lunas'),
-        metodeBayar: p.metodeBayar === 'Transfer' ? 'Transfer' : 'Cash'
-      };
-    }
-
     async function sinkronPenuh() {
       const badge = document.getElementById('syncBadge');
       const tabInfo = document.getElementById('namaTabAktif');
       const qCount = getQueue().length;
 
-      if (!gasUrl || gasUrl === 'URL_APPS_SCRIPT_ANDA') {
+      if (!gasUrl) {
         badge.textContent = `Lokal (${qCount} antre)`;
         badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]';
-        semuaPeserta = (JSON.parse(localStorage.getItem('sprint_peserta_lokal') || '[]')).map(normalisasiPeserta);
+        semuaPeserta = (JSON.parse(localStorage.getItem('sprint_peserta_lokal') || '[]')).map(p => ({
+          ...p, nomor: normNo(p.nomor), noHp: normHp(p.noHp),
+          hadir31Jan: Boolean(p.hadir31Jan),
+          statusBayar: p.statusBayar || 'Belum Lunas',
+          metodeBayar: p.metodeBayar || 'Cash'
+        }));
         semuaPemenang = (JSON.parse(localStorage.getItem('sprint_pemenang_lokal') || '[]')).map(w => ({ ...w, nomor: normNo(w.nomor) }));
         renderSemua();
         return;
@@ -1033,7 +879,12 @@
         clearTimeout(t);
         const data = await res.json();
         if (data.status === 'success') {
-          semuaPeserta = (data.peserta || []).map(normalisasiPeserta);
+          semuaPeserta = (data.peserta || []).map(p => ({
+            ...p, nomor: normNo(p.nomor), noHp: normHp(p.noHp),
+            hadir31Jan: Boolean(p.hadir31Jan),
+            statusBayar: p.statusBayar || 'Belum Lunas',
+            metodeBayar: p.metodeBayar || 'Cash'
+          }));
           semuaPemenang = (data.pemenang || []).map(w => ({ ...w, nomor: normNo(w.nomor) }));
           localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
           localStorage.setItem('sprint_pemenang_lokal', JSON.stringify(semuaPemenang));
@@ -1051,143 +902,6 @@
       renderSemua();
     }
 
-    function ekstrakNomorDariBarcode(rawText) {
-      const s = String(rawText || '').trim();
-      const match = s.match(/NO:(\d+)/i);
-      return normNo(match ? match[1] : s);
-    }
-
-    async function bukaModalScanPeserta() {
-      document.getElementById('scanChecklistCard').classList.add('hidden');
-      document.getElementById('inputScanManual').value = '';
-      document.getElementById('modalScanPeserta').classList.remove('hidden');
-      document.getElementById('modalScanPeserta').classList.add('flex');
-      if (!window.Html5Qrcode) return;
-      try {
-        if (!html5QrScanner) html5QrScanner = new Html5Qrcode('qrScannerReader');
-        await html5QrScanner.start(
-          { facingMode: 'environment' },
-          { fps: 10, qrbox: { width: 220, height: 220 } },
-          (decodedText) => {
-            const now = Date.now();
-            if (decodedText === lastScannedCode && now - lastScannedAt < 2500) return;
-            lastScannedCode = decodedText;
-            lastScannedAt = now;
-            setStatusKehadiran31(ekstrakNomorDariBarcode(decodedText), true, 'Scan Barcode');
-          },
-          () => {}
-        );
-      } catch (err) {
-        document.getElementById('qrScannerReader').innerHTML = '<p class="text-xs text-[#ECE8AF] p-6 text-center">Kamera tidak tersedia/diizinkan. Gunakan input nomor tiket di bawah.</p>';
-      }
-    }
-
-    async function tutupModalScanPeserta() {
-      if (html5QrScanner && html5QrScanner.isScanning) {
-        try { await html5QrScanner.stop(); } catch (e) {}
-      }
-      document.getElementById('modalScanPeserta').classList.add('hidden');
-      document.getElementById('modalScanPeserta').classList.remove('flex');
-    }
-
-    function prosesScanManual(e) {
-      e.preventDefault();
-      const raw = document.getElementById('inputScanManual').value;
-      if (!raw.trim()) return;
-      setStatusKehadiran31(ekstrakNomorDariBarcode(raw), true, 'Scan Barcode');
-      document.getElementById('inputScanManual').value = '';
-    }
-
-    async function setStatusKehadiran31(nomor, hadir, sumberLabel = 'Checklist') {
-      const n = normNo(nomor);
-      const target = semuaPeserta.find(item => normNo(item.nomor) === n);
-      if (!target) {
-        const notif = document.getElementById('notifKehadiran31');
-        if (notif) notif.textContent = `Nomor tiket #${n} tidak ditemukan.`;
-        return;
-      }
-      const waktuCatat = hadir ? formatWaktuNow() : (target.waktuKedatangan || target.waktu || '-');
-      target.hadir31Jan = Boolean(hadir);
-      if (hadir) {
-        target.waktuKedatangan = waktuCatat;
-        target.statusBayar = 'Lunas';
-      }
-      localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
-      renderSemua();
-
-      const notif = document.getElementById('notifKehadiran31');
-      if (notif) notif.textContent = `✓ #${n} (${target.nama}) • ${hadir ? 'Hadir & Otomatis Lunas' : 'Belum Hadir'} • Waktu: ${waktuCatat} (${sumberLabel}).`;
-
-      const checklistBox = document.getElementById('checklistScanBox');
-      if (checklistBox && hadir) {
-        checklistBox.classList.remove('hidden');
-        document.getElementById('checklistScanTitle').textContent = `✓ Checklist Hadir & Lunas: #${n} — ${target.nama}`;
-        document.getElementById('checklistScanMeta').textContent = `PJ: ${getPjByNomor(n)} • Status: Lunas (${target.metodeBayar}) • Waktu: ${waktuCatat}`;
-      }
-
-      const scanCard = document.getElementById('scanChecklistCard');
-      if (scanCard && hadir) {
-        scanCard.classList.remove('hidden');
-        document.getElementById('scanCardNama').textContent = `✓ #${n} — ${target.nama} (HADIR & LUNAS)`;
-        document.getElementById('scanCardDetail').textContent = `Waktu kedatangan tercatat: ${waktuCatat}`;
-      }
-
-      const payload = {
-        action: 'scanQRHadir',
-        nomor: n,
-        hadir31Jan: Boolean(hadir),
-        statusBayar: target.statusBayar,
-        waktuKedatangan: waktuCatat,
-        sumber: sumberLabel
-      };
-      if (gasUrl) {
-        try {
-          const res = await postGas(payload, 6000);
-          if (res.status === 'success' && Array.isArray(res.peserta)) {
-            semuaPeserta = res.peserta.map(normalisasiPeserta);
-            localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
-            renderSemua();
-          }
-        } catch (e) {
-          const q = getQueue(); q.push(payload); setQueue(q);
-        }
-      }
-    }
-
-    function updatePembayaranTiket(nomor, statusBayar, metodeBayar) {
-      mintaAksesAdmin('tiket', async () => {
-        const n = normNo(nomor);
-        const pj = getPjByNomor(n);
-        let p = semuaPeserta.find(item => normNo(item.nomor) === n);
-        if (!p) {
-          p = {
-            nomor: n, pjTiket: pj, nama: '', alamat: '', kecamatan: '', noHp: '',
-            waktu: formatWaktuNow(), waktuKedatangan: '', hadiah: '', hadir31Jan: false,
-            statusBayar: statusBayar || 'Belum Lunas', metodeBayar: metodeBayar || 'Cash'
-          };
-          semuaPeserta.push(p);
-        } else {
-          if (statusBayar) p.statusBayar = statusBayar;
-          if (metodeBayar) p.metodeBayar = metodeBayar;
-          p.pjTiket = pj;
-        }
-        localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
-        renderSemua();
-
-        const payload = {
-          action: 'updateAdminPeserta',
-          nomor: n,
-          pjTiket: pj,
-          statusBayar: p.statusBayar,
-          metodeBayar: p.metodeBayar,
-          tiketPin: pinTiketSession
-        };
-        if (gasUrl) {
-          try { await postGas(payload, 6000); } catch (e) { const q = getQueue(); q.push(payload); setQueue(q); }
-        }
-      });
-    }
-
     function bukaModalQRForm() {
       const link = getLinkRegistrasiTamu();
       document.getElementById('qrModalTitle').textContent = '📱 QR Barcode Registrasi Peserta';
@@ -1196,6 +910,53 @@
       const box = document.getElementById('qrBox'); box.innerHTML = '';
       new QRCode(box, { text: link, width: 200, height: 200, colorDark: '#186049', colorLight: '#ffffff' });
       document.getElementById('modalQR').classList.remove('hidden'); document.getElementById('modalQR').classList.add('flex');
+    }
+
+    async function setStatusKehadiran31(nomor, hadir, sumberLabel = 'Edit Langsung') {
+      requireRolePin('tiket', async () => {
+        const n = normNo(nomor);
+        const target = semuaPeserta.find(item => normNo(item.nomor) === n);
+        if (!target) {
+          document.getElementById('notifKehadiran31').textContent = `Nomor tiket #${n} tidak ditemukan.`;
+          return;
+        }
+        target.hadir31Jan = Boolean(hadir);
+        localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+        renderSemua();
+
+        const labelStatus = hadir ? 'Hadir' : 'Belum Hadir';
+        const notif = document.getElementById('notifKehadiran31');
+        if (notif) notif.textContent = `✓ #${n} (${target.nama}) diperbarui menjadi ${labelStatus} (${sumberLabel}).`;
+
+        const payload = { action: 'scanQRHadir', nomor: n, hadir31Jan: Boolean(hadir), sumber: sumberLabel };
+        if (gasUrl) {
+          try {
+            const res = await postGas(payload, 6000);
+            if (res.status === 'success' && Array.isArray(res.peserta)) {
+              semuaPeserta = res.peserta.map(item => ({ ...item, nomor: normNo(item.nomor), noHp: normHp(item.noHp) }));
+              localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+              renderSemua();
+            }
+          } catch (e) {
+            const q = getQueue(); q.push(payload); setQueue(q);
+          }
+        }
+      });
+    }
+
+    async function simpanBarisDaurah(nomor) {
+      requireRolePin('tiket', async () => {
+        const n = normNo(nomor);
+        const statusBayar = document.getElementById(`selStatus-${n}`)?.value || 'Belum Lunas';
+        const metodeBayar = document.getElementById(`selMetode-${n}`)?.value || 'Cash';
+        const p = semuaPeserta.find(item => normNo(item.nomor) === n);
+        if (p) { p.statusBayar = statusBayar; p.metodeBayar = metodeBayar; }
+        localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+        renderSemua();
+        if (gasUrl) {
+          postGas({ action: 'updateAdminPeserta', nomor: n, statusBayar, metodeBayar }, 6000).catch(() => {});
+        }
+      });
     }
 
     function tutupModalQR() { document.getElementById('modalQR').classList.add('hidden'); document.getElementById('modalQR').classList.remove('flex'); }
@@ -1215,12 +976,12 @@
         const win = winMap.get(n);
         return {
           'Nomor Peserta': n,
-          'Waktu Kedatangan': p.waktuKedatangan || p.waktu || '-',
+          'Waktu Kedatangan': p.waktu || '-',
           'Nama Lengkap': p.nama || '-',
           'Alamat': p.alamat || '-',
           'Kecamatan': p.kecamatan || '-',
           'Nomor HP': normHp(p.noHp) || '-',
-          'Hadiah': p.hadiah || (win ? `${win.kategori} - ${win.hadiah}` : `${p.statusBayar} (${p.metodeBayar}) • PJ: ${getPjByNomor(n)}`)
+          'Hadiah': p.hadiah || (win ? `${win.kategori} - ${win.hadiah}` : '-')
         };
       });
     }
@@ -1230,46 +991,43 @@
       if (rows.length === 0) { alert('Belum ada data peserta untuk di-export.'); return; }
       const headers = ['Nomor Peserta', 'Waktu Kedatangan', 'Nama Lengkap', 'Alamat', 'Kecamatan', 'Nomor HP', 'Hadiah'];
       const aoa = [headers, ...rows.map(r => headers.map(h => String(r[h] ?? '')))];
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'Data_Peserta');
-      const kontrolRows = [];
-      for (let i = 1; i <= TOTAL_TIKET; i++) {
-        const n = normNo(i);
-        const p = semuaPeserta.find(x => normNo(x.nomor) === n);
-        kontrolRows.push({
-          'Nomor Tiket': n, 'PJ Tiket': getPjByNomor(n),
-          'Nama Peserta': p?.nama || '-', 'Status Hadir': p?.hadir31Jan ? 'Hadir' : 'Belum Hadir',
-          'Status Bayar': p?.statusBayar || 'Belum Terjual', 'Metode': p?.metodeBayar || '-',
-          'Warna Tiket': getWarnaTiket(p).toUpperCase()
-        });
+      const wsPeserta = XLSX.utils.aoa_to_sheet(aoa);
+      for (let r = 1; r < aoa.length; r++) {
+        const addrNo = XLSX.utils.encode_cell({ r, c: 0 });
+        const addrHp = XLSX.utils.encode_cell({ r, c: 5 });
+        if (wsPeserta[addrNo]) { wsPeserta[addrNo].t = 's'; wsPeserta[addrNo].z = '@'; }
+        if (wsPeserta[addrHp]) { wsPeserta[addrHp].t = 's'; wsPeserta[addrHp].z = '@'; }
       }
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(kontrolRows), 'Kontrol_Tiket_PJ');
-      XLSX.writeFile(wb, `Doorprize_Kontrol_Tiket_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, wsPeserta, 'Data_Peserta');
+      const winRows = semuaPemenang.map(w => ({
+        'Waktu Menang': w.waktu || '-', 'Kategori Hadiah': w.kategori || '-', 'Nomor Peserta': normNo(w.nomor),
+        'Nama Lengkap': w.nama || '-', 'Kecamatan': w.kecamatan || '-', 'Hadiah': w.hadiah || '-'
+      }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(winRows), 'Pemenang_Doorprize');
+      XLSX.writeFile(wb, `Doorprize_Peserta_Pemenang_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }
 
     function savePDF() {
       const rows = getRows7Kolom();
       if (rows.length === 0) { alert('Belum ada data peserta untuk disimpan ke PDF.'); return; }
-      const r = getRingkasanGlobal();
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-
       doc.setFontSize(14); doc.setTextColor(24, 96, 73);
-      doc.text('REKAP REGISTRASI, KONTROL TIKET & PEMENANG MESIN SPRINT DOORPRIZE', 14, 14);
-
-      doc.setFontSize(9); doc.setTextColor(30, 41, 59);
-      doc.text(`Total Peserta Mendaftar : ${r.totalMendaftar}`, 14, 21);
-      doc.text(`Total Peserta Hadir      : ${r.totalHadir}`, 78, 21);
-      doc.text(`Total Tiket Lunas        : ${r.totalLunas}`, 142, 21);
-      doc.text(`Total Tiket Belum Lunas  : ${r.totalBelumLunas}`, 202, 21);
-      doc.text(`Tanggal Cetak            : ${formatWaktuNow()}`, 14, 26);
-
+      doc.text('REKAP REGISTRASI & PEMENANG MESIN SPRINT DOORPRIZE', 14, 15);
+      doc.setFontSize(9); doc.setTextColor(90, 90, 90);
+      doc.text(`Total Peserta: ${semuaPeserta.length} | Total Pemenang: ${semuaPemenang.length} | Dicetak: ${new Date().toLocaleString('id-ID')}`, 14, 21);
       const headers = [['Nomor Peserta', 'Waktu Kedatangan', 'Nama Lengkap', 'Alamat', 'Kecamatan', 'Nomor HP', 'Hadiah']];
-      const body = rows.map(item => [
-        String(item['Nomor Peserta']), String(item['Waktu Kedatangan']), String(item['Nama Lengkap']),
-        String(item['Alamat']), String(item['Kecamatan']), String(item['Nomor HP']), String(item['Hadiah'])
+      const body = rows.map(r => [
+        String(r['Nomor Peserta']), String(r['Waktu Kedatangan']), String(r['Nama Lengkap']),
+        String(r['Alamat']), String(r['Kecamatan']), String(r['Nomor HP']), String(r['Hadiah'])
       ]);
-      doc.autoTable({ head: headers, body, startY: 31, styles: { fontSize: 8 } });
+      doc.autoTable({
+        head: headers, body, startY: 26,
+        styles: { fontSize: 8, cellPadding: 2 },
+        headStyles: { fillColor: [24, 96, 73], textColor: [236, 232, 175] },
+        alternateRowStyles: { fillColor: [246, 249, 244] }
+      });
       doc.save(`Doorprize_Rekap_${new Date().toISOString().slice(0, 10)}.pdf`);
     }
 
@@ -1311,12 +1069,22 @@
       });
     }
 
+    function pilihSuaraWanitaMuslimah() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const idVoices = voices.filter(v => /id(-|_|$)/i.test(v.lang));
+      const wanitaPrefer = idVoices.find(v => /female|woman|gadis|siti|damayanti|ayu|arini|nisa|muslimah|google bahasa indonesia/i.test(v.name));
+      return wanitaPrefer || idVoices[0] || voices.find(v => /female|woman|zira|samantha|aria/i.test(v.name)) || null;
+    }
+
     function sulihSuaraHitungan(angka, kata) {
       voiceQueue = voiceQueue.then(() => new Promise((resolve) => {
         playChimeHitungan(angka);
         if (!('speechSynthesis' in window)) { setTimeout(resolve, 950); return; }
         const utter = new SpeechSynthesisUtterance(kata);
         utter.lang = 'id-ID'; utter.rate = 0.9; utter.pitch = 1.24; utter.volume = 1.0;
+        const v = pilihSuaraWanitaMuslimah();
+        if (v) utter.voice = v;
         let doneFlag = false;
         const finish = () => { if (!doneFlag) { doneFlag = true; resolve(); } };
         utter.onend = () => setTimeout(finish, 140);
@@ -1332,28 +1100,19 @@
       document.getElementById('view-sprint').classList.toggle('hidden', hal !== 'sprint');
       document.getElementById('view-registrasi').classList.toggle('hidden', hal !== 'registrasi');
       document.getElementById('view-kehadiran31').classList.toggle('hidden', hal !== 'kehadiran31');
-      document.getElementById('view-kontrol-tiket').classList.toggle('hidden', hal !== 'kontrol-tiket');
-      if (hal === 'registrasi') {
-        setWaktuInput('regWaktu');
-        const maxNum = semuaPeserta.reduce((m, item) => Math.max(m, parseInt(item.nomor, 10) || 0), 0);
-        const inpNo = document.getElementById('regNomor');
-        if (inpNo && !inpNo.value) inpNo.value = String(Math.min(maxNum + 1, TOTAL_TIKET)).padStart(3, '0');
-        updatePreviewPjReg();
-      }
+      document.getElementById('view-daurah2027').classList.toggle('hidden', hal !== 'daurah2027');
+      if (hal === 'registrasi') setWaktuInput('regWaktu');
       renderNavigasi();
       renderAdminTables();
-      renderKontrolTiket();
     }
     function pilihSesi(sesi) {
-      mintaAksesAdmin('sprint', () => {
-        sesiAktif = sesi; const cfg = KONFIG_SESI[sesi];
-        document.getElementById('labelSesiAktif').textContent = cfg.kategori;
-        sinkronInputHadiahOtomatis();
-        gantiHalaman('sprint'); renderSemua();
-      });
+      sesiAktif = sesi; const cfg = KONFIG_SESI[sesi];
+      document.getElementById('labelSesiAktif').textContent = cfg.kategori;
+      sinkronInputHadiahOtomatis();
+      gantiHalaman('sprint'); renderSemua();
     }
     function renderNavigasi() {
-      ['sprint', 'registrasi', 'kehadiran31', 'kontrol-tiket'].forEach(k => {
+      ['sprint', 'registrasi', 'kehadiran31', 'daurah2027'].forEach(k => {
         document.getElementById(`nav-${k}`)?.classList.toggle('active', halamanAktif === k);
       });
       Object.keys(KONFIG_SESI).forEach(k => {
@@ -1372,19 +1131,8 @@
       const noHp = normHp(document.getElementById(isGuest ? 'guestHp' : 'regHp').value.trim());
       const waktuInput = document.getElementById(isGuest ? 'guestWaktu' : 'regWaktu').value.replace('T', ' ');
 
-      const maxNum = semuaPeserta.reduce((m, item) => Math.max(m, parseInt(item.nomor, 10) || 0), 0);
-      const nomorTarget = isGuest
-        ? String(maxNum + 1).padStart(3, '0')
-        : normNo(document.getElementById('regNomor').value || (maxNum + 1));
-
-      const statusBayar = isGuest ? 'Belum Lunas' : (document.getElementById('regStatusBayar').value || 'Belum Lunas');
-      const metodeBayar = isGuest ? 'Cash' : (document.getElementById('regMetodeBayar').value || 'Cash');
-      const pjTiket = getPjByNomor(nomorTarget);
-
       const payload = {
         action: 'tambahPeserta',
-        nomor: nomorTarget,
-        pjTiket,
         waktuKedatangan: waktuInput,
         nama: document.getElementById(isGuest ? 'guestNama' : 'regNama').value.trim(),
         kecamatan: document.getElementById(isGuest ? 'guestKecamatan' : 'regKecamatan').value,
@@ -1392,28 +1140,26 @@
         alamat: document.getElementById(isGuest ? 'guestAlamat' : 'regAlamat').value.trim(),
         hadiah: '',
         hadir31Jan: false,
-        statusBayar,
-        metodeBayar
+        statusBayar: 'Belum Lunas',
+        metodeBayar: 'Cash'
       };
 
-      const pesertaOptimis = normalisasiPeserta({
-        nomor: nomorTarget, pjTiket, waktu: payload.waktuKedatangan, waktuKedatangan: payload.waktuKedatangan,
-        nama: payload.nama, kecamatan: payload.kecamatan, noHp, alamat: payload.alamat, hadiah: '',
-        hadir31Jan: false, statusBayar, metodeBayar
-      });
+      const maxNum = semuaPeserta.reduce((m, item) => Math.max(m, parseInt(item.nomor, 10) || 0), 0);
+      const nomorOptimis = String(maxNum + 1).padStart(3, '0');
+      const pesertaOptimis = {
+        nomor: nomorOptimis, waktu: payload.waktuKedatangan, nama: payload.nama,
+        kecamatan: payload.kecamatan, noHp, alamat: payload.alamat, hadiah: '',
+        hadir31Jan: false, statusBayar: 'Belum Lunas', metodeBayar: 'Cash'
+      };
 
-      const idxAda = semuaPeserta.findIndex(x => normNo(x.nomor) === nomorTarget);
-      if (idxAda >= 0) semuaPeserta[idxAda] = pesertaOptimis;
-      else semuaPeserta.push(pesertaOptimis);
-
+      semuaPeserta.push(pesertaOptimis);
       localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
       if (!isGuest) {
         renderSemua();
         document.getElementById('formRegistrasi').reset();
         setWaktuInput('regWaktu');
-        document.getElementById('regNomor').value = String(Math.min(parseInt(nomorTarget, 10) + 1, TOTAL_TIKET)).padStart(3, '0');
-        updatePreviewPjReg();
-        statusEl.textContent = `✓ Tersimpan (#${nomorTarget} • PJ: ${pjTiket} • ${statusBayar}/${metodeBayar})`;
+        statusEl.textContent = `✓ Tersimpan (#${nomorOptimis}) — mengirim ke Sheet...`;
+        statusEl.className = 'text-xs font-bold text-[#186049]';
       } else {
         tampilkanTiketTamu(pesertaOptimis, true);
       }
@@ -1423,12 +1169,14 @@
         try {
           const result = await postGas(payload, 8000);
           if (result.status === 'success' && Array.isArray(result.semuaPeserta)) {
-            semuaPeserta = result.semuaPeserta.map(normalisasiPeserta);
+            semuaPeserta = result.semuaPeserta.map(p => ({ ...p, nomor: normNo(p.nomor), noHp: normHp(p.noHp) }));
             localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
             renderSemua();
+            if (!isGuest) statusEl.textContent = `✓ Tersinkron ke Spreadsheet (#${result.peserta?.nomor || nomorOptimis})`;
           }
         } catch (err) {
           const q = getQueue(); q.push(payload); setQueue(q);
+          if (!isGuest) statusEl.textContent = `⚡ Disimpan cepat (antre sync)`;
         }
       }
       btn.disabled = false;
@@ -1438,117 +1186,64 @@
       const n = normNo(p.nomor);
       const hp = normHp(p.noHp);
       document.getElementById('formGuest').classList.add('hidden');
-      document.getElementById('ticketSyncBadge').textContent = synced ? '✓ Tiket Terdaftar' : '⚡ Mode Cepat';
+      document.getElementById('guestStatus').textContent = '';
+      const badge = document.getElementById('ticketSyncBadge');
+      badge.textContent = synced ? '✓ Tiket Terdaftar' : '⚡ Mode Cepat';
+      badge.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#186049] text-[#ECE8AF]';
       document.getElementById('ticketNomor').textContent = n;
       document.getElementById('ticketNama').textContent = p.nama;
-      document.getElementById('ticketKec').textContent = `Kecamatan ${p.kecamatan} • PJ: ${getPjByNomor(n)}`;
+      document.getElementById('ticketKec').textContent = `Kecamatan ${p.kecamatan}`;
+      const payload = `DOORPRIZE|NO:${n}|NAMA:${p.nama}|KEC:${p.kecamatan}|HP:${hp}`;
       const qrBox = document.getElementById('guestQrBox'); qrBox.innerHTML = '';
-      new QRCode(qrBox, { text: `DOORPRIZE|NO:${n}|NAMA:${p.nama}|KEC:${p.kecamatan}|HP:${hp}`, width: 155, height: 155, colorDark: '#186049', colorLight: '#ffffff' });
+      new QRCode(qrBox, { text: payload, width: 155, height: 155, colorDark: '#186049', colorLight: '#ffffff' });
       document.getElementById('guestTicketCard').classList.remove('hidden');
     }
 
     function getPesertaTersedia() {
       const nomorMenang = new Set(semuaPemenang.map(p => normNo(p.nomor)));
-      return semuaPeserta.filter(p => {
-        const num = parseInt(normNo(p.nomor), 10);
-        return num >= 1 && num <= TOTAL_TIKET &&
-          String(p.nama || '').trim() &&
-          Boolean(p.hadir31Jan) &&
-          !nomorMenang.has(normNo(p.nomor));
-      });
+      return semuaPeserta.filter(p => !nomorMenang.has(normNo(p.nomor)));
     }
 
     function renderKartuPeserta() {
-      const q = (document.getElementById('cariPeserta')?.value || '').toLowerCase();
-      const pjFilter = document.getElementById('filterPjReg')?.value || '';
-      const filtered = semuaPeserta.filter(p => {
-        const pj = getPjByNomor(p.nomor);
-        if (pjFilter && pj !== pjFilter) return false;
-        return !q || (p.nama || '').toLowerCase().includes(q) || normNo(p.nomor).includes(q) ||
-          pj.toLowerCase().includes(q) || (p.statusBayar || '').toLowerCase().includes(q) ||
-          (p.metodeBayar || '').toLowerCase().includes(q);
-      });
+      const q = (document.getElementById('cariPeserta').value || '').toLowerCase();
+      const filtered = semuaPeserta.filter(p =>
+        (p.nama || '').toLowerCase().includes(q) || normNo(p.nomor).includes(q) ||
+        (p.kecamatan || '').toLowerCase().includes(q) || (p.hadiah || '').toLowerCase().includes(q) ||
+        normHp(p.noHp).includes(q)
+      );
       document.getElementById('countKartuPeserta').textContent = semuaPeserta.length;
       const container = document.getElementById('gridKartuPeserta');
       const winMap = new Map(semuaPemenang.map(p => [normNo(p.nomor), p]));
       if (filtered.length === 0) { container.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-xs italic">Belum ada data peserta.</div>'; return; }
       container.innerHTML = filtered.map(p => {
         const n = normNo(p.nomor);
-        const pj = getPjByNomor(n);
-        const warna = getWarnaTiket(p);
+        const hp = normHp(p.noHp);
         const win = winMap.get(n);
         const labelHadiah = p.hadiah || (win ? `${win.kategori} - ${win.hadiah}` : 'Belum mendapat hadiah');
+        const sudahMenang = Boolean(win || p.hadiah);
         return `
-          <div class="rounded-2xl border-2 p-4 shadow-sm flex flex-col gap-2 ticket-${warna}">
+          <div class="rounded-2xl border ${sudahMenang ? 'border-[#D98327] bg-[#ECE8AF]/35' : 'border-[#4A943E]/40 bg-white'} p-4 shadow-sm flex flex-col gap-2">
             <div class="flex items-start justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#186049] text-[#ECE8AF]">#${n} • PJ: ${pj}</span>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-black/10">${p.hadir31Jan ? '✓ Hadir & Lunas' : 'Belum Hadir'}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${sudahMenang ? 'bg-[#186049] text-[#ECE8AF]' : 'bg-[#D98327] text-white'}">#${n}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.hadir31Jan ? 'bg-[#4A943E]/20 text-[#186049]' : 'bg-slate-100 text-slate-500'}">${p.hadir31Jan ? 'Hadir 31 Jan' : 'Belum Hadir'}</span>
             </div>
-            <div><div class="font-extrabold text-sm text-slate-900">${p.nama || 'Belum Terjual'}</div><div class="text-[11px] opacity-80">📍 ${p.alamat || '-'} • ${p.kecamatan || '-'}</div></div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button onclick="updatePembayaranTiket('${n}', '${p.statusBayar === 'Lunas' ? 'Belum Lunas' : 'Lunas'}', null)" class="text-[11px] font-bold px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 hover:bg-slate-50">
-                ${p.statusBayar === 'Lunas' ? '🔒 Lunas' : '🔒 Belum Lunas'}
-              </button>
-              <button onclick="updatePembayaranTiket('${n}', null, '${p.metodeBayar === 'Transfer' ? 'Cash' : 'Transfer'}')" class="text-[11px] font-bold px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 hover:bg-slate-50">
-                ${p.metodeBayar}
-              </button>
-            </div>
-            <div class="text-[11px] font-bold">🎁 ${labelHadiah}</div>
+            <div><div class="font-extrabold text-sm text-slate-900">${p.nama}</div><div class="text-[11px] text-slate-500">📍 ${p.alamat || '-'} • ${p.kecamatan || '-'}</div></div>
+            <div class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold ${sudahMenang ? 'bg-[#ECE8AF] text-[#186049]' : 'bg-slate-100 text-slate-500'}">🎁 ${labelHadiah}</div>
+            <div class="pt-1 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500"><span>📞 ${hp || '-'}</span><span>${(p.waktu || '').slice(0, 16)}</span></div>
           </div>`;
       }).join('');
     }
 
-    function renderKontrolTiket() {
-      const pjFilter = document.getElementById('filterPjKontrol')?.value || '';
-      const warnaFilter = document.getElementById('filterWarnaKontrol')?.value || '';
-      const mapPeserta = new Map(semuaPeserta.map(p => [normNo(p.nomor), p]));
-
-      let merah = 0, kuning = 0, putih = 0;
-      const cards = [];
-
-      for (let i = 1; i <= TOTAL_TIKET; i++) {
-        const n = normNo(i);
-        const pj = getPjByNomor(n);
-        const p = mapPeserta.get(n);
-        const warna = getWarnaTiket(p);
-        if (warna === 'merah') merah++;
-        else if (warna === 'kuning') kuning++;
-        else putih++;
-
-        if (pjFilter && pj !== pjFilter) continue;
-        if (warnaFilter && warna !== warnaFilter) continue;
-
-        const nextStatus = p?.statusBayar === 'Lunas' ? 'Belum Lunas' : 'Lunas';
-        cards.push(`
-          <div class="rounded-xl border-2 p-3 ticket-${warna} flex flex-col gap-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold">#${n}</span>
-              <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-black/10">${warna}</span>
-            </div>
-            <div class="text-[11px] font-extrabold truncate">${p?.nama || 'Belum Terjual'}</div>
-            <div class="text-[10px] font-semibold opacity-85 truncate">PJ: ${pj}</div>
-            <div class="text-[10px] opacity-80">${p ? `${p.statusBayar} • ${p.metodeBayar}` : 'Kosong'}</div>
-            <button onclick="updatePembayaranTiket('${n}', '${nextStatus}', null)" class="mt-0.5 w-full py-1 rounded-lg text-[10px] font-extrabold bg-[#186049] text-white hover:bg-[#4A943E]">
-              🔒 ${p?.statusBayar === 'Lunas' ? 'Set Belum Lunas' : 'Set Lunas'}
-            </button>
-          </div>
-        `);
-      }
-
-      document.getElementById('kontrolMerah').textContent = merah;
-      document.getElementById('kontrolKuning').textContent = kuning;
-      document.getElementById('kontrolPutih').textContent = putih;
-      document.getElementById('kontrolNominal').textContent = `Rp ${(kuning * HARGA_TIKET_DAURAH).toLocaleString('id-ID')}`;
-      document.getElementById('badgeTiketLunas').textContent = kuning;
-
-      const grid = document.getElementById('gridKontrolTiket');
-      if (grid) grid.innerHTML = cards.join('') || '<div class="col-span-full text-center text-xs text-slate-400 py-6">Tidak ada tiket sesuai filter.</div>';
-    }
-
     function renderAdminTables() {
-      const r = getRingkasanGlobal();
-      document.getElementById('badgeHadir31').textContent = r.totalHadir;
-      document.getElementById('badgeTiketLunas').textContent = r.totalLunas;
+      const hadirCount = semuaPeserta.filter(p => p.hadir31Jan).length;
+      const lunasCount = semuaPeserta.filter(p => String(p.statusBayar || '').toLowerCase() === 'lunas').length;
+      const belumLunasCount = semuaPeserta.length - lunasCount;
+      document.getElementById('badgeHadir31').textContent = hadirCount;
+      document.getElementById('badgeDaurahLunas').textContent = lunasCount;
+      document.getElementById('daurahTotal').textContent = semuaPeserta.length;
+      document.getElementById('daurahLunas').textContent = lunasCount;
+      document.getElementById('daurahBelum').textContent = belumLunasCount;
+      document.getElementById('daurahNominal').textContent = `Rp ${(lunasCount * HARGA_TIKET_DAURAH).toLocaleString('id-ID')}`;
 
       const qH = (document.getElementById('cariKehadiran31')?.value || '').toLowerCase();
       const pesertaHadirFiltered = semuaPeserta.filter(p =>
@@ -1558,73 +1253,87 @@
       const tbodyH = document.getElementById('tbodyKehadiran31');
       tbodyH.innerHTML = pesertaHadirFiltered.map(p => {
         const n = normNo(p.nomor);
-        const waktuCatat = p.waktuKedatangan || p.waktu || '-';
-        const isLunas = String(p.statusBayar || '').toLowerCase() === 'lunas';
         return `
           <tr>
             <td class="py-2.5 px-3 font-extrabold">#${n}</td>
-            <td class="py-2.5 px-3 font-bold">${p.nama || '-'}</td>
-            <td class="py-2.5 px-3">${getPjByNomor(n)}</td>
+            <td class="py-2.5 px-3 font-bold">${p.nama}</td>
+            <td class="py-2.5 px-3">${p.kecamatan || '-'}</td>
+            <td class="py-2.5 px-3 font-mono">${normHp(p.noHp) || '-'}</td>
             <td class="py-2.5 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isLunas ? 'bg-yellow-200 text-yellow-900' : 'bg-slate-200 text-slate-800'}">
-                ${isLunas ? 'Lunas' : 'Belum Lunas'} (${p.metodeBayar || 'Cash'})
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${p.hadir31Jan ? 'bg-[#4A943E]/20 text-[#186049]' : 'bg-slate-100 text-slate-500'}">
+                ${p.hadir31Jan ? 'Hadir' : 'Belum Hadir'}
               </span>
             </td>
-            <td class="py-2.5 px-3 font-mono text-[11px]">${waktuCatat}</td>
             <td class="py-2.5 px-3">
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${p.hadir31Jan ? 'bg-[#4A943E]/20 text-[#186049]' : 'bg-slate-100 text-slate-500'}">
-                <input type="checkbox" ${p.hadir31Jan ? 'checked' : ''} onchange="setStatusKehadiran31('${n}', this.checked, 'Checklist')" class="accent-[#186049]" />
-                <span>${p.hadir31Jan ? 'Hadir' : 'Belum Hadir'}</span>
-              </label>
+              <select onchange="setStatusKehadiran31('${n}', this.value === '1', 'Edit Kolom')" class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-bold">
+                <option value="0" ${!p.hadir31Jan ? 'selected' : ''}>Belum Hadir</option>
+                <option value="1" ${p.hadir31Jan ? 'selected' : ''}>Hadir</option>
+              </select>
+            </td>
+          </tr>`;
+      }).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate-400 italic">Belum ada peserta.</td></tr>';
+
+      const tbodyD = document.getElementById('tbodyDaurah2027');
+      tbodyD.innerHTML = semuaPeserta.map(p => {
+        const n = normNo(p.nomor);
+        const st = p.statusBayar === 'Lunas' ? 'Lunas' : 'Belum Lunas';
+        const mt = p.metodeBayar === 'Kredit' ? 'Kredit' : 'Cash';
+        return `
+          <tr>
+            <td class="py-2.5 px-3 font-extrabold">#${n}</td>
+            <td class="py-2.5 px-3 font-bold">${p.nama}</td>
+            <td class="py-2.5 px-3 font-mono">${normHp(p.noHp) || '-'}</td>
+            <td class="py-2.5 px-3">
+              <select id="selStatus-${n}" class="text-xs px-2 py-1 rounded-lg border border-slate-300 bg-white">
+                <option value="Belum Lunas" ${st === 'Belum Lunas' ? 'selected' : ''}>Belum Lunas</option>
+                <option value="Lunas" ${st === 'Lunas' ? 'selected' : ''}>Lunas</option>
+              </select>
+            </td>
+            <td class="py-2.5 px-3">
+              <select id="selMetode-${n}" class="text-xs px-2 py-1 rounded-lg border border-slate-300 bg-white">
+                <option value="Cash" ${mt === 'Cash' ? 'selected' : ''}>Cash</option>
+                <option value="Kredit" ${mt === 'Kredit' ? 'selected' : ''}>Kredit</option>
+              </select>
+            </td>
+            <td class="py-2.5 px-3">
+              <button onclick="simpanBarisDaurah('${n}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#D98327] text-white">Simpan</button>
             </td>
           </tr>`;
       }).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate-400 italic">Belum ada peserta.</td></tr>';
     }
 
     function renderSemua() {
-      syncAdminUI();
       renderNavigasi();
       sinkronInputHadiahOtomatis();
       const tersedia = getPesertaTersedia();
-      const r = getRingkasanGlobal();
+      const hadirCount = semuaPeserta.filter(p => p.hadir31Jan).length;
+      const belumHadir = Math.max(0, semuaPeserta.length - hadirCount);
       const c1 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.hiburan1.kategori).length;
       const c2 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.hiburan2.kategori).length;
       const c3 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.utama.kategori).length;
 
-      document.getElementById('tblTotalPendaftaran').textContent = r.totalMendaftar;
-      document.getElementById('tblTotalKehadiran').textContent = r.totalHadir;
-      document.getElementById('tblTiketLunas').textContent = r.totalLunas;
-      document.getElementById('tblTiketBelumLunas').textContent = r.totalBelumLunas;
+      document.getElementById('tblTotalPendaftaran').textContent = semuaPeserta.length;
+      document.getElementById('tblTotalKehadiran').textContent = hadirCount;
+      document.getElementById('tblBelumHadir').textContent = belumHadir;
       document.getElementById('tblTotalPemenang').textContent = semuaPemenang.length;
 
-      document.getElementById('badgeTotalReg').textContent = r.totalMendaftar;
-      document.getElementById('statTotalPeserta').textContent = r.totalHadir;
-      document.getElementById('logRincianPeserta').textContent = `Siap sprint: ${tersedia.length} • Menang: ${semuaPemenang.length}`;
+      document.getElementById('badgeTotalReg').textContent = semuaPeserta.length;
+      document.getElementById('statTotalPeserta').textContent = semuaPeserta.length;
+      document.getElementById('logRincianPeserta').textContent = `Belum menang: ${tersedia.length} • Menang: ${semuaPemenang.length}`;
       document.getElementById('statSesi1').textContent = c1; document.getElementById('statSesi2').textContent = c2; document.getElementById('statUtama').textContent = c3;
-      document.getElementById('infoSisa').textContent = `Tersedia: ${tersedia.length} nomor hadir`;
+      document.getElementById('infoSisa').textContent = `Tersedia: ${tersedia.length} nomor`;
 
-      const mapPeserta = new Map(semuaPeserta.map(p => [normNo(p.nomor), p]));
-      const nomorMenang = new Set(semuaPemenang.map(p => normNo(p.nomor)));
-      const cells = [];
-      for (let i = 1; i <= TOTAL_TIKET; i++) {
-        const n = normNo(i);
-        const p = mapPeserta.get(n);
-        const isWin = nomorMenang.has(n);
-        const isHadir = Boolean(p && p.hadir31Jan && String(p.nama || '').trim());
-        const cls = isWin
-          ? 'winner'
-          : isHadir
-            ? 'bg-yellow-200 border-yellow-500 text-slate-900'
-            : 'bg-slate-100 text-slate-400 opacity-70';
-        const title = isWin
-          ? `${p?.nama || ''} (Pemenang)`
-          : isHadir
-            ? `${p.nama} (Hadir & Siap Sprint)`
-            : 'Belum Hadir / Kosong';
-        cells.push(`<div id="cell-${n}" title="${title}" class="grid-cell rounded-xl border py-2 text-center text-xs font-extrabold ${cls}">${n}</div>`);
+      const grid = document.getElementById('gridPeserta');
+      if (semuaPeserta.length === 0) {
+        grid.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-xs italic">Belum ada peserta terdaftar.</div>';
+      } else {
+        const nomorMenang = new Set(semuaPemenang.map(p => normNo(p.nomor)));
+        grid.innerHTML = semuaPeserta.map((p, idx) => {
+          const n = normNo(p.nomor);
+          const isWin = nomorMenang.has(n) || Boolean(p.hadiah);
+          return `<div id="cell-${idx}" title="${p.nama} - ${p.hadiah || 'Belum menang'}" class="grid-cell rounded-xl border border-slate-200 py-2 text-center text-xs font-extrabold ${isWin ? 'winner' : 'bg-[#f6f9f4] text-slate-700'}">${n}</div>`;
+        }).join('');
       }
-      document.getElementById('gridPeserta').innerHTML = cells.join('');
-
       const cfgAktif = KONFIG_SESI[sesiAktif];
       const list = document.getElementById('daftarPemenang');
       const pemenangSesi = semuaPemenang.filter(p => p.kategori === cfgAktif.kategori);
@@ -1633,108 +1342,107 @@
         : pemenangSesi.map((p, i) => `<div class="p-2.5 rounded-xl bg-[#ECE8AF]/45 border border-[#D98327]/50"><div class="font-extrabold text-[#186049]">${i + 1}. #${normNo(p.nomor)} • ${p.nama}</div><div class="text-[11px] text-slate-600 truncate">🎁 ${p.hadiah}</div></div>`).join('');
       renderKartuPeserta();
       renderAdminTables();
-      renderKontrolTiket();
     }
 
     async function mulaiSprint() {
-      if (!authSprint) {
-        bukaModalPin('sprint', () => mulaiSprint());
-        return;
-      }
       if (sedangBerjalan) return;
-      const cfg = KONFIG_SESI[sesiAktif];
-      if (semuaPemenang.filter(p => p.kategori === cfg.kategori).length >= cfg.max) { alert(`Kuota ${cfg.kategori} (${cfg.prefix} 1–${cfg.max}) sudah penuh!`); return; }
-      const tersedia = getPesertaTersedia();
-      if (tersedia.length === 0) { alert('Tidak ada peserta berstatus Hadir (001–110) yang tersedia untuk diacak.'); return; }
-      sedangBerjalan = true; document.getElementById('btnMulai').disabled = true;
+      requireRolePin('sprint', async () => {
+        const cfg = KONFIG_SESI[sesiAktif];
+        if (semuaPemenang.filter(p => p.kategori === cfg.kategori).length >= cfg.max) { alert(`Kuota ${cfg.kategori} (${cfg.prefix} 1–${cfg.max}) sudah penuh!`); return; }
+        const tersedia = getPesertaTersedia();
+        if (tersedia.length === 0) { alert('Belum ada peserta tersedia.'); return; }
+        sedangBerjalan = true; document.getElementById('btnMulai').disabled = true;
 
-      const overlay = document.getElementById('overlayCountdown'); const numEl = document.getElementById('countdownNumber'); const capEl = document.getElementById('countdownCaption');
-      overlay.classList.remove('hidden'); overlay.classList.add('flex');
-      for (const h of [{ angka: 1, kata: 'Satu' }, { angka: 2, kata: 'Dua' }, { angka: 3, kata: 'Tiga' }]) {
-        numEl.textContent = h.angka; capEl.textContent = h.kata;
-        numEl.classList.remove('animate-pop'); void numEl.offsetWidth; numEl.classList.add('animate-pop');
-        await sulihSuaraHitungan(h.angka, h.kata);
-      }
-      overlay.classList.add('hidden'); overlay.classList.remove('flex');
-
-      const displayNomor = document.getElementById('displayNomor'); const displayNama = document.getElementById('displayNama'); const progressBar = document.getElementById('progressBar');
-      const startTime = performance.now(); let lastCell = null;
-      const pemenangTerpilih = tersedia[Math.floor(Math.random() * tersedia.length)];
-      const nomorWin = normNo(pemenangTerpilih.nomor);
-
-      await new Promise((resolve) => {
-        function langkah() {
-          const progress = Math.min((performance.now() - startTime) / DURASI_ACAK_MS, 1);
-          progressBar.style.width = `${progress * 100}%`;
-          if (lastCell) lastCell.classList.remove('active');
-          if (progress < 1) {
-            const acak = tersedia[Math.floor(Math.random() * tersedia.length)];
-            const nAcak = normNo(acak.nomor);
-            const cell = document.getElementById(`cell-${nAcak}`);
-            if (cell) { cell.classList.add('active'); lastCell = cell; }
-            displayNomor.textContent = nAcak; displayNama.textContent = `${acak.nama} ${acak.kecamatan ? '• ' + acak.kecamatan : ''}`;
-            playTick(500 + (1 - progress) * 400); setTimeout(langkah, 45 + Math.pow(progress, 2.5) * 260);
-          } else {
-            const cellWin = document.getElementById(`cell-${nomorWin}`);
-            if (cellWin) { cellWin.classList.add('active'); cellWin.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-            displayNomor.textContent = nomorWin; displayNama.textContent = `${pemenangTerpilih.nama} ${pemenangTerpilih.kecamatan ? '• ' + pemenangTerpilih.kecamatan : ''}`;
-            resolve();
-          }
+        const overlay = document.getElementById('overlayCountdown'); const numEl = document.getElementById('countdownNumber'); const capEl = document.getElementById('countdownCaption');
+        overlay.classList.remove('hidden'); overlay.classList.add('flex');
+        for (const h of [{ angka: 1, kata: 'Satu' }, { angka: 2, kata: 'Dua' }, { angka: 3, kata: 'Tiga' }]) {
+          numEl.textContent = h.angka; capEl.textContent = h.kata;
+          numEl.classList.remove('animate-pop'); void numEl.offsetWidth; numEl.classList.add('animate-pop');
+          await sulihSuaraHitungan(h.angka, h.kata);
         }
-        langkah();
-      });
+        overlay.classList.add('hidden'); overlay.classList.remove('flex');
 
-      playFanfare();
-      confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 }, colors: ['#D98327', '#ECE8AF', '#4A943E', '#186049'] });
+        const displayNomor = document.getElementById('displayNomor'); const displayNama = document.getElementById('displayNama'); const progressBar = document.getElementById('progressBar');
+        const startTime = performance.now(); let lastCell = null;
+        const pemenangTerpilih = tersedia[Math.floor(Math.random() * tersedia.length)];
+        const nomorWin = normNo(pemenangTerpilih.nomor);
 
-      const labelHadiah = getLabelHadiahOtomatis(sesiAktif);
-      const dataBaru = { waktu: formatWaktuNow(), kategori: cfg.kategori, nomor: nomorWin, nama: pemenangTerpilih.nama, kecamatan: pemenangTerpilih.kecamatan || '-', hadiah: labelHadiah };
-      semuaPemenang.push(dataBaru); pemenangTerpilih.hadiah = labelHadiah; renderSemua();
-
-      document.getElementById('winNomor').textContent = dataBaru.nomor; document.getElementById('winNama').textContent = dataBaru.nama;
-      document.getElementById('winKecamatan').textContent = dataBaru.kecamatan ? `Kecamatan ${dataBaru.kecamatan}` : '';
-      document.getElementById('winKategori').textContent = cfg.kategori; document.getElementById('winHadiah').textContent = labelHadiah;
-      const statusEl = document.getElementById('winSyncStatus');
-      document.getElementById('modalPemenang').classList.remove('hidden'); document.getElementById('modalPemenang').classList.add('flex');
-
-      const winPayload = { action: 'simpanPemenang', ...dataBaru, adminPin: pinSprintSession };
-      if (gasUrl) {
-        postGas(winPayload, 8000).then(result => {
-          if (result.status === 'success') {
-            if (result.peserta) semuaPeserta = result.peserta.map(normalisasiPeserta);
-            if (result.pemenang) semuaPemenang = result.pemenang.map(w => ({ ...w, nomor: normNo(w.nomor) }));
-            localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
-            localStorage.setItem('sprint_pemenang_lokal', JSON.stringify(semuaPemenang));
-            renderSemua();
-            statusEl.textContent = '✓ Tersimpan & tersinkronisasi';
-          } else {
-            statusEl.textContent = result.message || 'Otorisasi ditolak oleh server.';
+        await new Promise((resolve) => {
+          function langkah() {
+            const progress = Math.min((performance.now() - startTime) / DURASI_ACAK_MS, 1);
+            progressBar.style.width = `${progress * 100}%`;
+            if (lastCell) lastCell.classList.remove('active');
+            if (progress < 1) {
+              const acak = tersedia[Math.floor(Math.random() * tersedia.length)];
+              const cell = document.getElementById(`cell-${semuaPeserta.findIndex(p => normNo(p.nomor) === normNo(acak.nomor))}`);
+              if (cell) { cell.classList.add('active'); lastCell = cell; }
+              displayNomor.textContent = normNo(acak.nomor); displayNama.textContent = `${acak.nama} ${acak.kecamatan ? '• ' + acak.kecamatan : ''}`;
+              playTick(500 + (1 - progress) * 400); setTimeout(langkah, 45 + Math.pow(progress, 2.5) * 260);
+            } else {
+              const cellWin = document.getElementById(`cell-${semuaPeserta.findIndex(p => normNo(p.nomor) === nomorWin)}`);
+              if (cellWin) { cellWin.classList.add('active'); cellWin.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+              displayNomor.textContent = nomorWin; displayNama.textContent = `${pemenangTerpilih.nama} ${pemenangTerpilih.kecamatan ? '• ' + pemenangTerpilih.kecamatan : ''}`;
+              resolve();
+            }
           }
-        }).catch(() => {
-          const q = getQueue(); q.push(winPayload); setQueue(q);
-          statusEl.textContent = '⚡ Disimpan lokal (antre sync)';
+          langkah();
         });
-      } else {
-        localStorage.setItem('sprint_pemenang_lokal', JSON.stringify(semuaPemenang));
-        localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
-        statusEl.textContent = 'Mode Lokal (URL Apps Script belum diatur)';
-      }
-      sedangBerjalan = false; document.getElementById('btnMulai').disabled = false;
+
+        playFanfare();
+        confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 }, colors: ['#D98327', '#ECE8AF', '#4A943E', '#186049'] });
+
+        const labelHadiah = getLabelHadiahOtomatis(sesiAktif);
+        const dataBaru = { waktu: new Date().toISOString().replace('T', ' ').slice(0, 19), kategori: cfg.kategori, nomor: nomorWin, nama: pemenangTerpilih.nama, kecamatan: pemenangTerpilih.kecamatan || '-', hadiah: labelHadiah };
+        semuaPemenang.push(dataBaru); pemenangTerpilih.hadiah = labelHadiah; renderSemua();
+
+        document.getElementById('winNomor').textContent = dataBaru.nomor; document.getElementById('winNama').textContent = dataBaru.nama;
+        document.getElementById('winKecamatan').textContent = dataBaru.kecamatan ? `Kecamatan ${dataBaru.kecamatan}` : '';
+        document.getElementById('winKategori').textContent = cfg.kategori; document.getElementById('winHadiah').textContent = labelHadiah;
+        const statusEl = document.getElementById('winSyncStatus');
+        document.getElementById('modalPemenang').classList.remove('hidden'); document.getElementById('modalPemenang').classList.add('flex');
+
+        const winPayload = { action: 'simpanPemenang', ...dataBaru };
+        if (gasUrl) {
+          postGas(winPayload, 8000).then(result => {
+            if (result.status === 'success') {
+              if (result.peserta) semuaPeserta = result.peserta.map(p => ({ ...p, nomor: normNo(p.nomor), noHp: normHp(p.noHp) }));
+              if (result.pemenang) semuaPemenang = result.pemenang.map(w => ({ ...w, nomor: normNo(w.nomor) }));
+              localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+              localStorage.setItem('sprint_pemenang_lokal', JSON.stringify(semuaPemenang));
+              renderSemua();
+              statusEl.textContent = '✓ Tersimpan & tersinkronisasi';
+            }
+          }).catch(() => {
+            const q = getQueue(); q.push(winPayload); setQueue(q);
+            statusEl.textContent = '⚡ Disimpan lokal (antre sync)';
+          });
+        } else {
+          localStorage.setItem('sprint_pemenang_lokal', JSON.stringify(semuaPemenang));
+          localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+          statusEl.textContent = 'Mode Lokal (URL Apps Script belum diatur)';
+        }
+        sedangBerjalan = false; document.getElementById('btnMulai').disabled = false;
+      });
     }
 
     function tutupModalPemenang() { document.getElementById('modalPemenang').classList.add('hidden'); document.getElementById('modalPemenang').classList.remove('flex'); document.getElementById('progressBar').style.width = '0%'; }
-    function bukaModalSetting() { document.getElementById('inputGasUrl').value = gasUrl; document.getElementById('modalSetting').classList.remove('hidden'); document.getElementById('modalSetting').classList.add('flex'); }
+    function bukaModalSetting() {
+      requireRolePin('sprint', () => {
+        document.getElementById('inputGasUrl').value = gasUrl;
+        document.getElementById('modalSetting').classList.remove('hidden'); document.getElementById('modalSetting').classList.add('flex');
+      });
+    }
     function tutupModalSetting() { document.getElementById('modalSetting').classList.add('hidden'); document.getElementById('modalSetting').classList.remove('flex'); }
     function simpanSettingGas() { gasUrl = document.getElementById('inputGasUrl').value.trim(); localStorage.setItem('sprint_gas_url', gasUrl); tutupModalSetting(); sinkronPenuh(); }
 
     async function konfirmasiReset() {
-      mintaAksesAdmin('sprint', async () => {
+      requireRolePin('sprint', async () => {
         if (!confirm('Hapus seluruh riwayat pemenang & kosongkan kolom Hadiah?')) return;
         semuaPemenang = []; semuaPeserta.forEach(p => p.hadiah = '');
         setQueue([]);
         renderSemua();
         if (gasUrl) {
-          postGas({ action: 'resetPemenang', adminPin: pinSprintSession }, 8000).catch(() => {});
+          postGas({ action: 'resetPemenang' }, 8000).catch(() => {});
         } else {
           localStorage.removeItem('sprint_pemenang_lokal'); localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
         }
