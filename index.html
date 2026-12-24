@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
@@ -69,7 +68,7 @@
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- ==================== MODE TAMU (SCAN BARCODE ONLY) ==================== -->
+  <!-- ==================== MODE TAMU (DAFTAR ONLY) ==================== -->
   <div id="guest-only-shell" class="hidden w-full min-h-screen bg-gradient-to-br from-[#186049] via-[#4A943E] to-[#D98327] p-4 sm:p-6 flex items-center justify-center">
     <div class="w-full max-w-lg space-y-4">
       <div class="digital-card overflow-hidden border-2 border-[#ECE8AF]">
@@ -125,7 +124,7 @@
           <div id="ticketNama" class="text-base font-extrabold text-[#186049]">-</div>
           <div id="ticketKec" class="text-xs text-slate-700">-</div>
           <div id="guestQrBox" class="flex justify-center p-3 bg-white rounded-2xl border border-[#186049]/30 mx-auto w-fit"></div>
-          <p class="text-[11px] font-semibold text-[#186049]">Simpan atau tunjukkan QR ini kepada panitia saat verifikasi 31 Januari 2027.</p>
+          <p class="text-[11px] font-semibold text-[#186049]">Simpan atau tunjukkan nomor tiket ini kepada panitia pada 31 Januari 2027.</p>
           <button onclick="resetFormTamu()" class="mt-2 px-4 py-2 rounded-xl bg-[#186049] text-white text-xs font-bold hover:bg-[#4A943E]">
             Daftarkan Peserta Lain
           </button>
@@ -141,7 +140,7 @@
         <div class="w-11 h-11 rounded-2xl bg-[#ECE8AF]/25 flex items-center justify-center text-2xl border border-[#ECE8AF]/50">🎁</div>
         <div>
           <h1 class="font-extrabold text-base leading-tight tracking-wide">MESIN SPRINT</h1>
-          <p class="text-[11px] text-[#ECE8AF] font-semibold tracking-widest uppercase">Doorprize & QR Sync</p>
+          <p class="text-[11px] text-[#ECE8AF] font-semibold tracking-widest uppercase">Doorprize & Sync</p>
         </div>
       </div>
     </div>
@@ -158,7 +157,7 @@
           <button onclick="bukaModalQRForm()" class="text-xs font-bold bg-[#D98327] hover:bg-[#b4691b] text-white py-2 rounded-xl">📱 QR Daftar</button>
         </div>
         <label class="flex items-center justify-between text-[11px] font-bold text-[#186049] pt-1 cursor-pointer">
-          <span>Auto-Sync QR (10 dtk)</span>
+          <span>Auto-Sync (10 dtk)</span>
           <input id="toggleAutoSync" type="checkbox" onchange="aturAutoSync()" class="accent-[#186049]" />
         </label>
         <button onclick="bukaModalSetting()" class="w-full text-[11px] font-bold bg-white border border-[#186049]/35 text-[#186049] hover:bg-[#ECE8AF]/50 py-1.5 rounded-xl">⚙️ Atur URL Apps Script</button>
@@ -180,17 +179,17 @@
             <span class="text-xl">🚀</span>
             <div>
               <div class="font-extrabold text-sm">Mesin Sprint</div>
-              <div class="text-[11px] opacity-80">Acak 8 Detik • Siap Jalan</div>
+              <div class="text-[11px] opacity-80">Acak 10 Detik • Siap Jalan</div>
             </div>
           </div>
-          <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]">8s</span>
+          <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#ECE8AF] text-[#186049]">10s</span>
         </button>
         <button onclick="gantiHalaman('registrasi')" id="nav-registrasi" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="text-xl">📝</span>
             <div>
               <div class="font-extrabold text-sm">Registrasi & Log</div>
-              <div class="text-[11px] opacity-80">Data 7 Kolom & QR</div>
+              <div class="text-[11px] opacity-80">Data 7 Kolom & Tiket</div>
             </div>
           </div>
           <span id="badgeTotalReg" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0</span>
@@ -200,7 +199,7 @@
             <span class="text-xl">🗓️</span>
             <div>
               <div class="font-extrabold text-sm">Kehadiran 31 Jan 2027</div>
-              <div class="text-[11px] opacity-80">Scan QR & Edit Langsung</div>
+              <div class="text-[11px] opacity-80">Edit Langsung Hadir</div>
             </div>
           </div>
           <span id="badgeHadir31" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0</span>
@@ -222,21 +221,21 @@
         <button onclick="pilihSesi('hiburan1')" id="btn-hiburan1" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
           <div>
             <div class="font-extrabold text-sm">Hadiah Hiburan Sesi 1</div>
-            <div class="text-[11px] opacity-80">Target: 10 Pemenang</div>
+            <div class="text-[11px] opacity-80">Hadiah hiburan 1–10</div>
           </div>
           <span id="count-hiburan1" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0/10</span>
         </button>
         <button onclick="pilihSesi('hiburan2')" id="btn-hiburan2" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
           <div>
             <div class="font-extrabold text-sm">Hadiah Hiburan Sesi 2</div>
-            <div class="text-[11px] opacity-80">Target: 10 Pemenang</div>
+            <div class="text-[11px] opacity-80">Hadiah hiburan 1–10</div>
           </div>
           <span id="count-hiburan2" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECE8AF] text-[#186049]">0/10</span>
         </button>
         <button onclick="pilihSesi('utama')" id="btn-utama" class="menu-card digital-card w-full text-left p-3.5 flex items-center justify-between">
           <div>
             <div class="font-extrabold text-sm">🏆 Hadiah Utama</div>
-            <div class="text-[11px] opacity-80">Target: 3 Pemenang</div>
+            <div class="text-[11px] opacity-80">Hadiah utama 1–3</div>
           </div>
           <span id="count-utama" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#D98327]/25 text-[#186049]">0/3</span>
         </button>
@@ -256,7 +255,6 @@
 
   <!-- ==================== KONTEN UTAMA ==================== -->
   <main id="admin-main" class="flex-1 p-4 lg:p-6 max-w-6xl mx-auto w-full space-y-5">
-    <!-- TABEL TOTAL KEHADIRAN & TOTAL PENDAFTARAN -->
     <div class="digital-card overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
@@ -289,17 +287,17 @@
       <div class="digital-card p-4 border-b-4 border-b-[#4A943E]">
         <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#4A943E]">Hiburan Sesi 1</p>
         <p id="statSesi1" class="text-2xl font-extrabold text-[#4A943E] mt-0.5">0</p>
-        <p class="text-[10px] text-slate-500 mt-1">Penerima hadiah</p>
+        <p class="text-[10px] text-slate-500 mt-1">Hadiah hiburan 1–10</p>
       </div>
       <div class="digital-card p-4 border-b-4 border-b-[#D98327]">
         <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#D98327]">Hiburan Sesi 2</p>
         <p id="statSesi2" class="text-2xl font-extrabold text-[#D98327] mt-0.5">0</p>
-        <p class="text-[10px] text-slate-500 mt-1">Penerima hadiah</p>
+        <p class="text-[10px] text-slate-500 mt-1">Hadiah hiburan 1–10</p>
       </div>
       <div class="digital-card p-4 border-b-4 border-b-[#186049]">
         <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#186049]">Hadiah Utama</p>
         <p id="statUtama" class="text-2xl font-extrabold text-[#186049] mt-0.5">0</p>
-        <p class="text-[10px] text-slate-500 mt-1">Penerima hadiah</p>
+        <p class="text-[10px] text-slate-500 mt-1">Hadiah utama 1–3</p>
       </div>
     </div>
 
@@ -311,7 +309,7 @@
           MESIN SPRINT DOORPRIZE
         </div>
         <div id="displayNomor" class="text-6xl lg:text-8xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-[#ECE8AF] to-[#D98327] my-1">SIAP!</div>
-        <div id="displayNama" class="text-sm lg:text-xl font-bold text-[#ECE8AF] min-h-[30px]">Tekan MULAI SPRINT (8 Detik) untuk mengacak nomor peserta</div>
+        <div id="displayNama" class="text-sm lg:text-xl font-bold text-[#ECE8AF] min-h-[30px]">Tekan MULAI SPRINT (10 Detik) untuk mengacak nomor peserta</div>
         <div class="w-full max-w-lg mx-auto h-2.5 bg-white/15 rounded-full overflow-hidden mt-4">
           <div id="progressBar" class="h-full bg-gradient-to-r from-[#4A943E] via-[#ECE8AF] to-[#D98327] w-0"></div>
         </div>
@@ -320,12 +318,12 @@
       <div class="digital-card p-4 flex flex-col md:flex-row items-center justify-between gap-3">
         <div class="w-full md:w-1/2">
           <label class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 block mb-1">
-            Detail Hadiah (<span id="labelSesiAktif" class="text-[#186049]">Hadiah Hiburan Sesi 1</span>):
+            Label Hadiah Berikutnya (<span id="labelSesiAktif" class="text-[#186049]">Hadiah Hiburan Sesi 1</span>):
           </label>
-          <input id="inputHadiah" type="text" value="Hadiah Hiburan" class="w-full text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#D98327]" />
+          <input id="inputHadiah" type="text" value="Hadiah hiburan 1" class="w-full text-sm font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#D98327]" />
         </div>
         <button id="btnMulai" onclick="mulaiSprint()" class="w-full md:w-auto px-8 py-3.5 rounded-2xl font-extrabold text-white text-sm lg:text-base bg-gradient-to-r from-[#D98327] to-[#b4691b] hover:brightness-110 shadow-lg shadow-[#D98327]/30 active:scale-95 transition flex items-center justify-center gap-2">
-          <span>🚀</span><span>MULAI SPRINT (8 DETIK)</span>
+          <span>🚀</span><span>MULAI SPRINT (10 DETIK)</span>
         </button>
       </div>
 
@@ -385,7 +383,7 @@
 
       <div class="digital-card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-extrabold text-slate-800">Log Peserta, QR & Status Hadiah (<span id="countKartuPeserta">0</span>)</h3>
+          <h3 class="text-sm font-extrabold text-slate-800">Log Peserta & Status Hadiah (<span id="countKartuPeserta">0</span>)</h3>
           <div class="flex flex-wrap gap-2">
             <button onclick="saveExcel()" class="text-xs font-bold bg-[#4A943E] text-white px-3 py-2 rounded-xl">📊 Excel</button>
             <button onclick="savePDF()" class="text-xs font-bold bg-[#D98327] text-white px-3 py-2 rounded-xl">📄 PDF</button>
@@ -396,34 +394,18 @@
       </div>
     </section>
 
-    <!-- VIEW KEHADIRAN 31 JANUARI 2027 (SCAN QR + EDIT LANGSUNG) -->
+    <!-- VIEW KEHADIRAN 31 JANUARI 2027 (EDIT LANGSUNG) -->
     <section id="view-kehadiran31" class="hidden space-y-4">
       <div class="digital-card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold text-[#186049]">🗓️ Status Kehadiran Digital — 31 Januari 2027</h2>
-            <p class="text-xs text-slate-500">Terisi otomatis via <strong>Scan QR Tiket</strong>. Jika peserta lupa bawa tiket, ubah langsung di kolom kehadiran.</p>
+            <p class="text-xs text-slate-500">Ubah langsung pada kolom kehadiran apabila peserta hadir atau lupa membawa tiket.</p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="btnToggleCamera" onclick="toggleKameraScan()" class="text-xs font-bold bg-[#D98327] hover:bg-[#b4691b] text-white px-4 py-2 rounded-xl">📷 Scan QR Kamera</button>
-            <input id="inputScanNomor" type="text" placeholder="Nomor QR (mis. 001)" class="text-xs px-3 py-2 rounded-xl border border-slate-300 w-40" />
-            <button onclick="prosesScanQRKehadiran()" class="text-xs font-bold bg-[#186049] hover:bg-[#4A943E] text-white px-4 py-2 rounded-xl">✓ Catat Hadir</button>
-          </div>
+          <input id="cariKehadiran31" oninput="renderAdminTables()" type="text" placeholder="Cari nama / nomor / HP..." class="text-xs px-3.5 py-2 rounded-xl border border-slate-300 w-64" />
         </div>
 
-        <div id="panelKameraScan" class="hidden p-4 rounded-2xl bg-[#103b2e] text-white space-y-3 border-2 border-[#D98327]">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-[#ECE8AF]">Arahkan kamera ke QR Tiket peserta (31 Jan 2027)</span>
-            <button onclick="hentikanKameraScan()" class="text-xs font-bold px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25">Tutup Kamera</button>
-          </div>
-          <video id="videoScanner" class="w-full max-h-72 rounded-xl bg-black object-cover mx-auto" playsinline muted></video>
-          <p id="statusKameraScan" class="text-xs font-bold text-[#ECE8AF] text-center">Menyiapkan kamera...</p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <p id="notifKehadiran31" class="text-xs font-bold text-[#186049]"></p>
-          <input id="cariKehadiran31" oninput="renderAdminTables()" type="text" placeholder="Cari nama / nomor / HP..." class="text-xs px-3.5 py-2 rounded-xl border border-slate-300 w-60" />
-        </div>
+        <p id="notifKehadiran31" class="text-xs font-bold text-[#186049]"></p>
 
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs">
@@ -434,7 +416,7 @@
                 <th class="py-2.5 px-3">Kecamatan</th>
                 <th class="py-2.5 px-3">No HP</th>
                 <th class="py-2.5 px-3">Status 31 Jan 2027</th>
-                <th class="py-2.5 px-3">Edit Langsung (Lupa Tiket)</th>
+                <th class="py-2.5 px-3">Edit Langsung</th>
               </tr>
             </thead>
             <tbody id="tbodyKehadiran31" class="divide-y divide-slate-100"></tbody>
@@ -487,17 +469,15 @@
     </section>
   </main>
 
-  <!-- MODAL QR -->
+  <!-- MODAL QR PENDAFTARAN -->
   <div id="modalQR" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl space-y-4">
       <h3 id="qrModalTitle" class="text-lg font-extrabold text-slate-900">📱 QR Barcode Registrasi Peserta</h3>
       <p id="qrModalDesc" class="text-xs text-slate-600">Scan barcode mengarah khusus ke formulir registrasi.</p>
       <div id="qrBox" class="flex justify-center p-4 bg-[#ECE8AF]/40 rounded-2xl border border-[#4A943E]/40"></div>
       <input id="qrLinkText" type="text" readonly class="w-full text-[11px] px-3 py-2 rounded-xl bg-slate-100 border border-slate-200 text-center font-mono" />
-      <p id="qrVerifyResult" class="text-xs font-bold text-[#186049]"></p>
       <div class="flex gap-2 justify-center flex-wrap">
         <button onclick="salinLinkQR()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#186049] text-white">Salin</button>
-        <button id="btnVerifyQR" onclick="verifikasiQRKeSheet()" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-[#4A943E] text-white">Scan QR Hadir</button>
         <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#D98327] text-white">Cetak</button>
         <button onclick="tutupModalQR()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">Tutup</button>
       </div>
@@ -541,14 +521,14 @@
   </div>
 
   <script>
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbx7_AqcjPGTCtk_ni0_VZjjuBOhEMpAZX0dr3oNLJCe_cXAFMoAh5sbHx5X49NMA6mRGw/exec";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxDJmTd7g4RaO2iliahH9m-Aei5cG1XLqH4fh9wfofat80dB8SZC5OJq-ASHtfCfmcGlg/exec";
     const HARGA_TIKET_DAURAH = 25000;
     const QUEUE_KEY = "sprint_sync_queue_v1";
-    const DURASI_ACAK_MS = 8000;
+    const DURASI_ACAK_MS = 10000;
     const KONFIG_SESI = {
-      hiburan1: { kategori: 'Hadiah Hiburan Sesi 1', max: 10, defaultHadiah: 'Hadiah Hiburan' },
-      hiburan2: { kategori: 'Hadiah Hiburan Sesi 2', max: 10, defaultHadiah: 'Perlengkapan Rumah Tangga' },
-      utama:    { kategori: 'Hadiah Utama', max: 3, defaultHadiah: 'Hadiah Utama' }
+      hiburan1: { kategori: 'Hadiah Hiburan Sesi 1', max: 10, prefix: 'Hadiah hiburan' },
+      hiburan2: { kategori: 'Hadiah Hiburan Sesi 2', max: 10, prefix: 'Hadiah hiburan' },
+      utama:    { kategori: 'Hadiah Utama', max: 3, prefix: 'Hadiah utama' }
     };
 
     let gasUrl = localStorage.getItem('sprint_gas_url') || (DEFAULT_GAS_URL !== 'URL_APPS_SCRIPT_ANDA' ? DEFAULT_GAS_URL : '');
@@ -559,12 +539,7 @@
     let sedangBerjalan = false;
     let audioCtx = null;
     let autoSyncTimer = null;
-    let nomorQRTerpilih = '';
     let voiceQueue = Promise.resolve();
-    let cameraStream = null;
-    let scanRafId = null;
-    let lastScannedCode = '';
-    let lastScannedAt = 0;
 
     const normNo = v => String(v || '').replace(/\D/g, '').padStart(3, '0');
     const normHp = v => {
@@ -577,12 +552,23 @@
     const getQueue = () => JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
     const setQueue = q => localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
 
-    function ekstrakNomorDariQR(raw) {
-      const text = String(raw || '').trim();
-      const matchTag = text.match(/NO:(\d+)/i);
-      if (matchTag) return normNo(matchTag[1]);
-      const digits = text.replace(/\D/g, '');
-      return digits ? normNo(digits.slice(-3)) : '';
+    function getLabelHadiahOtomatis(sesiKey = sesiAktif) {
+      const cfg = KONFIG_SESI[sesiKey];
+      const count = semuaPemenang.filter(p => p.kategori === cfg.kategori).length;
+      const urutan = Math.min(count + 1, cfg.max);
+      return `${cfg.prefix} ${urutan}`;
+    }
+
+    function sinkronInputHadiahOtomatis() {
+      const cfg = KONFIG_SESI[sesiAktif];
+      const count = semuaPemenang.filter(p => p.kategori === cfg.kategori).length;
+      const inp = document.getElementById('inputHadiah');
+      if (!inp) return;
+      if (count >= cfg.max) {
+        inp.value = `${cfg.prefix} ${cfg.max} (Kuota penuh)`;
+      } else {
+        inp.value = `${cfg.prefix} ${count + 1}`;
+      }
     }
 
     function isModeTamu() {
@@ -605,7 +591,6 @@
       document.getElementById('admin-sidebar').classList.toggle('hidden', tamu);
       document.getElementById('admin-main').classList.toggle('hidden', tamu);
       if (tamu) {
-        hentikanKameraScan();
         document.title = 'Registrasi Peserta';
         setWaktuInput('guestWaktu');
         updateGuestConnPill(Boolean(gasUrl), gasUrl ? 'Sinkronisasi Aktif' : 'URL Apps Script belum diatur');
@@ -729,32 +714,12 @@
     }
 
     function bukaModalQRForm() {
-      nomorQRTerpilih = '';
-      document.getElementById('btnVerifyQR').classList.add('hidden');
-      document.getElementById('qrVerifyResult').textContent = '';
       const link = getLinkRegistrasiTamu();
       document.getElementById('qrModalTitle').textContent = '📱 QR Barcode Registrasi Peserta';
       document.getElementById('qrModalDesc').textContent = 'Scan barcode mengarah khusus ke formulir registrasi peserta.';
       document.getElementById('qrLinkText').value = link;
       const box = document.getElementById('qrBox'); box.innerHTML = '';
       new QRCode(box, { text: link, width: 200, height: 200, colorDark: '#186049', colorLight: '#ffffff' });
-      document.getElementById('modalQR').classList.remove('hidden'); document.getElementById('modalQR').classList.add('flex');
-    }
-
-    function bukaQRPeserta(nomor) {
-      const n = normNo(nomor);
-      const p = semuaPeserta.find(item => normNo(item.nomor) === n);
-      if (!p) return;
-      nomorQRTerpilih = n;
-      document.getElementById('btnVerifyQR').classList.remove('hidden');
-      document.getElementById('qrVerifyResult').textContent = '';
-      const hp = normHp(p.noHp);
-      const payloadQR = `DOORPRIZE|NO:${n}|NAMA:${p.nama}|KEC:${p.kecamatan || '-'}|HP:${hp || '-'}`;
-      document.getElementById('qrModalTitle').textContent = `🎟️ QR Tiket #${n} • ${p.nama}`;
-      document.getElementById('qrModalDesc').textContent = `Status 31 Jan 2027: ${p.hadir31Jan ? 'Hadir' : 'Belum Hadir'}`;
-      document.getElementById('qrLinkText').value = payloadQR;
-      const box = document.getElementById('qrBox'); box.innerHTML = '';
-      new QRCode(box, { text: payloadQR, width: 200, height: 200, colorDark: '#186049', colorLight: '#ffffff' });
       document.getElementById('modalQR').classList.remove('hidden'); document.getElementById('modalQR').classList.add('flex');
     }
 
@@ -788,87 +753,6 @@
       }
     }
 
-    async function verifikasiQRKeSheet() {
-      const out = document.getElementById('qrVerifyResult');
-      if (!nomorQRTerpilih) return;
-      await setStatusKehadiran31(nomorQRTerpilih, true, 'Scan QR Tiket');
-      document.getElementById('qrModalDesc').textContent = 'Status 31 Jan 2027: Hadir';
-      out.textContent = `✓ #${nomorQRTerpilih} tercatat Hadir pada 31 Januari 2027.`;
-    }
-
-    async function prosesScanQRKehadiran(kodeOverride = '') {
-      const raw = kodeOverride || document.getElementById('inputScanNomor').value.trim();
-      const target = ekstrakNomorDariQR(raw);
-      if (!target) return;
-      await setStatusKehadiran31(target, true, 'Scan QR Tiket');
-      if (!kodeOverride) document.getElementById('inputScanNomor').value = '';
-    }
-
-    async function toggleKameraScan() {
-      if (cameraStream) { hentikanKameraScan(); return; }
-      const panel = document.getElementById('panelKameraScan');
-      const statusEl = document.getElementById('statusKameraScan');
-      const video = document.getElementById('videoScanner');
-      panel.classList.remove('hidden');
-      statusEl.textContent = 'Mengaktifkan kamera...';
-
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusEl.textContent = 'Browser tidak mendukung akses kamera. Gunakan input nomor QR di samping.';
-        return;
-      }
-
-      try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-        video.srcObject = cameraStream;
-        await video.play();
-        document.getElementById('btnToggleCamera').textContent = '⏹ Hentikan Kamera';
-        statusEl.textContent = 'Kamera aktif — arahkan ke QR Tiket peserta.';
-
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-
-        const tickScan = () => {
-          if (!cameraStream) return;
-          if (video.readyState === video.HAVE_ENOUGH_DATA) {
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const code = typeof jsQR === 'function' ? jsQR(imgData.data, imgData.width, imgData.height) : null;
-            if (code && code.data) {
-              const now = Date.now();
-              if (code.data !== lastScannedCode || now - lastScannedAt > 2500) {
-                lastScannedCode = code.data;
-                lastScannedAt = now;
-                const no = ekstrakNomorDariQR(code.data);
-                if (no) {
-                  setStatusKehadiran31(no, true, 'Scan QR Kamera');
-                  statusEl.textContent = `✓ QR #${no} terbaca — Status 31 Jan 2027: Hadir`;
-                }
-              }
-            }
-          }
-          scanRafId = requestAnimationFrame(tickScan);
-        };
-        scanRafId = requestAnimationFrame(tickScan);
-      } catch (err) {
-        statusEl.textContent = 'Izin kamera ditolak atau tidak tersedia.';
-      }
-    }
-
-    function hentikanKameraScan() {
-      if (scanRafId) { cancelAnimationFrame(scanRafId); scanRafId = null; }
-      if (cameraStream) {
-        cameraStream.getTracks().forEach(t => t.stop());
-        cameraStream = null;
-      }
-      const video = document.getElementById('videoScanner');
-      if (video) video.srcObject = null;
-      document.getElementById('panelKameraScan')?.classList.add('hidden');
-      const btn = document.getElementById('btnToggleCamera');
-      if (btn) btn.textContent = '📷 Scan QR Kamera';
-    }
-
     async function simpanBarisDaurah(nomor) {
       const n = normNo(nomor);
       const statusBayar = document.getElementById(`selStatus-${n}`)?.value || 'Belum Lunas';
@@ -883,7 +767,7 @@
     }
 
     function tutupModalQR() { document.getElementById('modalQR').classList.add('hidden'); document.getElementById('modalQR').classList.remove('flex'); }
-    function salinLinkQR() { const inp = document.getElementById('qrLinkText'); inp.select(); navigator.clipboard?.writeText(inp.value); alert('Tautan/kode QR berhasil disalin!'); }
+    function salinLinkQR() { const inp = document.getElementById('qrLinkText'); inp.select(); navigator.clipboard?.writeText(inp.value); alert('Tautan registrasi berhasil disalin!'); }
     function resetFormTamu() {
       document.getElementById('guestTicketCard').classList.add('hidden');
       document.getElementById('formGuest').classList.remove('hidden');
@@ -1020,7 +904,6 @@
 
     function gantiHalaman(hal) {
       halamanAktif = hal;
-      if (hal !== 'kehadiran31') hentikanKameraScan();
       document.getElementById('view-sprint').classList.toggle('hidden', hal !== 'sprint');
       document.getElementById('view-registrasi').classList.toggle('hidden', hal !== 'registrasi');
       document.getElementById('view-kehadiran31').classList.toggle('hidden', hal !== 'kehadiran31');
@@ -1032,7 +915,7 @@
     function pilihSesi(sesi) {
       sesiAktif = sesi; const cfg = KONFIG_SESI[sesi];
       document.getElementById('labelSesiAktif').textContent = cfg.kategori;
-      document.getElementById('inputHadiah').value = cfg.defaultHadiah;
+      sinkronInputHadiahOtomatis();
       gantiHalaman('sprint'); renderSemua();
     }
     function renderNavigasi() {
@@ -1148,10 +1031,7 @@
         return `
           <div class="rounded-2xl border ${sudahMenang ? 'border-[#D98327] bg-[#ECE8AF]/35' : 'border-[#4A943E]/40 bg-white'} p-4 shadow-sm flex flex-col gap-2">
             <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${sudahMenang ? 'bg-[#186049] text-[#ECE8AF]' : 'bg-[#D98327] text-white'}">#${n}</span>
-                <button onclick="bukaQRPeserta('${n}')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-[#ECE8AF] text-[#186049] hover:bg-[#D98327] hover:text-white transition">QR</button>
-              </div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${sudahMenang ? 'bg-[#186049] text-[#ECE8AF]' : 'bg-[#D98327] text-white'}">#${n}</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.hadir31Jan ? 'bg-[#4A943E]/20 text-[#186049]' : 'bg-slate-100 text-slate-500'}">${p.hadir31Jan ? 'Hadir 31 Jan' : 'Belum Hadir'}</span>
             </div>
             <div><div class="font-extrabold text-sm text-slate-900">${p.nama}</div><div class="text-[11px] text-slate-500">📍 ${p.alamat || '-'} • ${p.kecamatan || '-'}</div></div>
@@ -1192,13 +1072,10 @@
               </span>
             </td>
             <td class="py-2.5 px-3">
-              <div class="flex items-center gap-1.5">
-                <select onchange="setStatusKehadiran31('${n}', this.value === '1', 'Edit Kolom')" class="text-xs px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold">
-                  <option value="0" ${!p.hadir31Jan ? 'selected' : ''}>Belum Hadir</option>
-                  <option value="1" ${p.hadir31Jan ? 'selected' : ''}>Hadir</option>
-                </select>
-                <button onclick="bukaQRPeserta('${n}')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-[#ECE8AF] text-[#186049] hover:bg-[#D98327] hover:text-white">QR</button>
-              </div>
+              <select onchange="setStatusKehadiran31('${n}', this.value === '1', 'Edit Kolom')" class="text-xs px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-bold">
+                <option value="0" ${!p.hadir31Jan ? 'selected' : ''}>Belum Hadir</option>
+                <option value="1" ${p.hadir31Jan ? 'selected' : ''}>Hadir</option>
+              </select>
             </td>
           </tr>`;
       }).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate-400 italic">Belum ada peserta.</td></tr>';
@@ -1234,6 +1111,7 @@
 
     function renderSemua() {
       renderNavigasi();
+      sinkronInputHadiahOtomatis();
       const tersedia = getPesertaTersedia();
       const hadirCount = semuaPeserta.filter(p => p.hadir31Jan).length;
       const belumHadir = Math.max(0, semuaPeserta.length - hadirCount);
@@ -1276,7 +1154,7 @@
     async function mulaiSprint() {
       if (sedangBerjalan) return;
       const cfg = KONFIG_SESI[sesiAktif];
-      if (semuaPemenang.filter(p => p.kategori === cfg.kategori).length >= cfg.max) { alert(`Kuota ${cfg.kategori} sudah penuh!`); return; }
+      if (semuaPemenang.filter(p => p.kategori === cfg.kategori).length >= cfg.max) { alert(`Kuota ${cfg.kategori} (${cfg.prefix} 1–${cfg.max}) sudah penuh!`); return; }
       const tersedia = getPesertaTersedia();
       if (tersedia.length === 0) { alert('Belum ada peserta tersedia.'); return; }
       sedangBerjalan = true; document.getElementById('btnMulai').disabled = true;
@@ -1319,8 +1197,7 @@
       playFanfare();
       confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 }, colors: ['#D98327', '#ECE8AF', '#4A943E', '#186049'] });
 
-      const detailHadiah = document.getElementById('inputHadiah').value.trim() || cfg.defaultHadiah;
-      const labelHadiah = detailHadiah.toLowerCase().includes(cfg.kategori.toLowerCase()) ? detailHadiah : `${cfg.kategori} - ${detailHadiah}`;
+      const labelHadiah = getLabelHadiahOtomatis(sesiAktif);
       const dataBaru = { waktu: new Date().toISOString().replace('T', ' ').slice(0, 19), kategori: cfg.kategori, nomor: nomorWin, nama: pemenangTerpilih.nama, kecamatan: pemenangTerpilih.kecamatan || '-', hadiah: labelHadiah };
       semuaPemenang.push(dataBaru); pemenangTerpilih.hadiah = labelHadiah; renderSemua();
 
@@ -1371,7 +1248,6 @@
     }
 
     window.addEventListener('hashchange', terapkanModeTampilan);
-    window.addEventListener('beforeunload', hentikanKameraScan);
     terapkanModeTampilan();
   </script>
 </body>
