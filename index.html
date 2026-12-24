@@ -629,7 +629,7 @@
   </div>
 
   <script>
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbztfH8hN9g8RL7T-50e9zTvw7PixL7lVb_BeqXEPUEfp7Ur6oA4IMmYEx6q_OI_fASJRg/exec";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwbnXWoXfgKBZueYpVRucGELg04NSyHM4uTGOuGVuoaSgNctee3Q-zfTTDNWoljz8OB/exec";
     const HARGA_TIKET_DAURAH = 25000;
     const TOTAL_TIKET = 110;
     const QUEUE_KEY = "sprint_sync_queue_v1";
@@ -794,35 +794,77 @@
       bukaModalPin(role, cb);
     }
 
+    function jsonpVerifyPin_(url, role, pin, timeoutMs = 7000) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'cbPin_' + Date.now() + '_' + Math.floor(Math.random() * 1e5);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('JSONP timeout'));
+        }, timeoutMs);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          delete window[cbName];
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        const q = new URLSearchParams({
+          action: 'verifyRolePin',
+          role,
+          pin,
+          callback: cbName,
+          t: Date.now()
+        });
+        script.src = `${url}?${q.toString()}`;
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('JSONP load error'));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
     async function verifikasiPinAdmin(e) {
       e.preventDefault();
       const pin = document.getElementById('inputPinAdmin').value.trim();
       const errEl = document.getElementById('pinErrorMsg');
       errEl.textContent = 'Memeriksa PIN...';
 
-      if (!gasUrl || gasUrl === 'URL_APPS_SCRIPT_ANDA') {
+      const cleanUrl = String(gasUrl || '').trim();
+      if (!cleanUrl || cleanUrl === 'URL_APPS_SCRIPT_ANDA') {
         errEl.textContent = 'URL Apps Script belum diatur.';
         return;
       }
 
       let valid = false;
       try {
-        const res = await postGas({ action: 'verifyRolePin', role: targetRolePin, pin }, 7000);
+        const res = await postGas({ action: 'verifyRolePin', role: targetRolePin, pin }, 6500);
         valid = Boolean(res && res.valid === true);
       } catch (errPost) {
         try {
           const q = new URLSearchParams({ action: 'verifyRolePin', role: targetRolePin, pin, t: Date.now() });
-          const resGet = await fetch(`${gasUrl}?${q.toString()}`, { redirect: 'follow' });
+          const resGet = await fetch(`${cleanUrl}?${q.toString()}`, { redirect: 'follow' });
           const dataGet = await resGet.json();
           valid = Boolean(dataGet && dataGet.valid === true);
         } catch (errGet) {
-          errEl.textContent = 'Gagal menghubungi Apps Script. Cek deploy "Anyone" & New version.';
-          return;
+          try {
+            const dataJp = await jsonpVerifyPin_(cleanUrl, targetRolePin, pin, 7000);
+            valid = Boolean(dataJp && dataJp.valid === true);
+          } catch (errJp) {
+            errEl.textContent = 'Gagal menghubungi Apps Script. Cek akses "Anyone" & URL /exec.';
+            return;
+          }
         }
       }
 
       if (!valid) {
-        errEl.textContent = 'PIN tidak sesuai. Silakan coba lagi.';
+        errEl.textContent = 'PIN ditolak server. Periksa kembali PIN & deployment Code.gs.';
         return;
       }
 
