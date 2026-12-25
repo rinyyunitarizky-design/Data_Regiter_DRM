@@ -291,9 +291,9 @@
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="bg-[#074c56] text-[#e7c86b]">
-              <th class="py-2.5 px-4 font-extrabold">Total Terjual</th>
-              <th class="py-2.5 px-4 font-extrabold">Total Hadir (Sprint)</th>
-              <th class="py-2.5 px-4 font-extrabold">Lunas (Kuning)</th>
+              <th class="py-2.5 px-4 font-extrabold">Total Tiket Terjual</th>
+              <th class="py-2.5 px-4 font-extrabold">Total Kehadiran</th>
+              <th class="py-2.5 px-4 font-extrabold">Tiket Lunas (Kuning)</th>
               <th class="py-2.5 px-4 font-extrabold">Belum Lunas (Putih)</th>
               <th class="py-2.5 px-4 font-extrabold">Pemenang Sprint</th>
             </tr>
@@ -340,7 +340,7 @@
       <div class="machine-display rounded-3xl p-6 lg:p-8 text-center text-white relative overflow-hidden">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#e7c86b] text-[#e7c86b] text-xs font-extrabold tracking-widest uppercase mb-3">
           <span class="w-2 h-2 rounded-full bg-[#e7c86b] animate-pulse"></span>
-          MESIN SPRINT DOORPRIZE • 001–110 • HANYA HADIR
+          MESIN SPRINT DOORPRIZE • 001–110 • 10 DETIK • HANYA HADIR
         </div>
         <div id="displayNomor" class="text-6xl lg:text-8xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-[#fbf4dc] to-[#e7c86b] my-1">SIAP!</div>
         <div id="displayNama" class="text-sm lg:text-xl font-bold text-[#fbf4dc] min-h-[30px]">Tekan MULAI SPRINT (10 Detik) untuk mengacak tiket Hadir</div>
@@ -454,7 +454,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-extrabold text-[#074c56]">🗓️ Status Kehadiran Digital — 31 Januari 2027</h2>
-            <p class="text-xs text-slate-500">Scan barcode peserta otomatis menandai <strong>Hadir</strong>, menampilkan status <strong>Lunas / Belum Lunas</strong> & <strong>Cash / Transfer</strong>, lalu menyinkron ke Sheet & Sprint.</p>
+            <p class="text-xs text-slate-500">Scan barcode peserta otomatis menandai <strong>Hadir</strong> + tanggal/jam kedatangan, menampilkan <strong>Lunas / Belum Lunas</strong> & <strong>Cash / Transfer</strong>, lalu menyinkron ke semua menu & Sheet.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="bukaModalScanPeserta()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#b5262b] text-white hover:bg-[#87191d]">📷 Scan Barcode Peserta</button>
@@ -471,6 +471,7 @@
                 <th class="py-2.5 px-3">No</th>
                 <th class="py-2.5 px-3">Nama</th>
                 <th class="py-2.5 px-3">PJ Tiket</th>
+                <th class="py-2.5 px-3">Waktu Kedatangan</th>
                 <th class="py-2.5 px-3">Status Tiket</th>
                 <th class="py-2.5 px-3">Status 31 Jan 2027</th>
                 <th class="py-2.5 px-3">Edit Langsung</th>
@@ -642,7 +643,6 @@
     const DEFAULT_PINS = { tiket: "1112", sprint: "1212" };
     const DURASI_ACAK_MS = 10000;
 
-    // 11 PJ (001–110) — dirapikan agar 21–30 Lilianti & 31–40 Anita tidak tumpang tindih
     const PJ_RANGES = [
       { min: 1, max: 10, pj: 'Riny' },
       { min: 11, max: 20, pj: 'Herni' },
@@ -695,8 +695,29 @@
       const found = PJ_RANGES.find(r => n >= r.min && n <= r.max);
       return found ? found.pj : 'Panitia Umum';
     };
+    const formatWaktuSekarang = () => {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    };
     const getQueue = () => JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
     const setQueue = q => localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+
+    function getRingkasanTiket() {
+      const terjual = semuaPeserta.filter(p => String(p.nama || '').trim());
+      const hadir = terjual.filter(p => p.hadir31Jan).length;
+      const lunas = terjual.filter(p => p.statusBayar === 'Lunas').length;
+      const belumLunas = Math.max(0, terjual.length - lunas);
+      const belumTerjual = Math.max(0, TOTAL_TIKET - terjual.length);
+      return {
+        totalTerjual: terjual.length,
+        totalKehadiran: hadir,
+        totalLunas: lunas,
+        totalBelumLunas: belumLunas,
+        belumTerjual,
+        totalPemenang: semuaPemenang.length
+      };
+    }
 
     function isiDropdownPj() {
       const opts = PJ_RANGES.map(r => `<option value="${r.pj}">${r.pj} (${String(r.min).padStart(3,'0')}–${String(r.max).padStart(3,'0')})</option>`).join('');
@@ -922,11 +943,14 @@
     }
 
     function normalisasiPeserta(p) {
+      const waktuKedatangan = String(p.waktuKedatangan || p.waktu || '').trim();
       return {
         ...p,
         nomor: normNo(p.nomor),
         noHp: normHp(p.noHp),
         pjTiket: getPjByNomor(p.nomor),
+        waktu: waktuKedatangan,
+        waktuKedatangan,
         hadir31Jan: Boolean(p.hadir31Jan),
         statusBayar: String(p.statusBayar || '').toLowerCase() === 'lunas' ? 'Lunas' : 'Belum Lunas',
         metodeBayar: String(p.metodeBayar || '').toLowerCase() === 'transfer' ? 'Transfer' : 'Cash'
@@ -948,7 +972,7 @@
       }
 
       badge.textContent = 'Sync cepat...';
-      flushQueue();
+      await flushQueue();
 
       try {
         const controller = new AbortController();
@@ -1026,29 +1050,33 @@
         const n = normNo(nomor);
         const target = semuaPeserta.find(item => normNo(item.nomor) === n);
         if (!target) {
-          document.getElementById('notifKehadiran31').textContent = `Nomor tiket #${n} tidak ditemukan.`;
+          const notif = document.getElementById('notifKehadiran31');
+          if (notif) notif.textContent = `Nomor tiket #${n} tidak ditemukan.`;
           return;
         }
+        const waktuCatat = hadir ? (target.waktuKedatangan || formatWaktuSekarang()) : '';
         target.hadir31Jan = Boolean(hadir);
+        target.waktuKedatangan = waktuCatat;
+        target.waktu = waktuCatat;
         localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
         renderSemua();
 
         const pj = getPjByNomor(n);
         const info = `#${n} • ${target.nama || 'Tanpa Nama'} • PJ: ${pj} • ${target.statusBayar} (${target.metodeBayar})`;
         const notif = document.getElementById('notifKehadiran31');
-        if (notif) notif.textContent = `✓ ${info} → ${hadir ? 'HADIR' : 'BELUM HADIR'} (${sumberLabel})`;
+        if (notif) notif.textContent = `✓ ${info} → ${hadir ? 'HADIR' : 'BELUM HADIR'}${waktuCatat ? ' (' + waktuCatat + ')' : ''} [${sumberLabel}]`;
 
         const box = document.getElementById('scanResultBox');
         if (box && hadir) {
           box.classList.remove('hidden');
           document.getElementById('scanResultTitle').textContent = `✓ HADIR TERCATAT: #${n} — ${target.nama}`;
-          document.getElementById('scanResultMeta').textContent = `PJ: ${pj} • Tiket: ${target.statusBayar} (${target.metodeBayar})`;
+          document.getElementById('scanResultMeta').textContent = `Waktu: ${waktuCatat} • PJ: ${pj} • Tiket: ${target.statusBayar} (${target.metodeBayar})`;
         }
 
-        const payload = { action: 'scanQRHadir', nomor: n, hadir31Jan: Boolean(hadir), sumber: sumberLabel };
+        const payload = { action: 'scanQRHadir', nomor: n, hadir31Jan: Boolean(hadir), waktuKedatangan: waktuCatat, sumber: sumberLabel };
         if (gasUrl) {
           try {
-            const res = await postGas(payload, 6000);
+            const res = await postGas(payload, 8000);
             if (res.status === 'success' && Array.isArray(res.peserta)) {
               semuaPeserta = res.peserta.map(normalisasiPeserta);
               localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
@@ -1065,7 +1093,7 @@
         const pj = getPjByNomor(n);
         let p = semuaPeserta.find(item => normNo(item.nomor) === n);
         if (!p) {
-          p = normalisasiPeserta({ nomor: n, pjTiket: pj, nama: '', alamat: '', kecamatan: '', noHp: '', waktu: '', hadiah: '', hadir31Jan: false, statusBayar: statusBayar || 'Belum Lunas', metodeBayar: metodeBayar || 'Cash' });
+          p = normalisasiPeserta({ nomor: n, pjTiket: pj, nama: '', alamat: '', kecamatan: '', noHp: '', waktu: '', waktuKedatangan: '', hadiah: '', hadir31Jan: false, statusBayar: statusBayar || 'Belum Lunas', metodeBayar: metodeBayar || 'Cash' });
           semuaPeserta.push(p);
         } else {
           if (statusBayar) p.statusBayar = statusBayar;
@@ -1077,7 +1105,14 @@
 
         const payload = { action: 'updateAdminPeserta', nomor: n, pjTiket: pj, statusBayar: p.statusBayar, metodeBayar: p.metodeBayar };
         if (gasUrl) {
-          try { await postGas(payload, 6000); } catch (_) { const q = getQueue(); q.push(payload); setQueue(q); }
+          try {
+            const res = await postGas(payload, 8000);
+            if (res.status === 'success' && Array.isArray(res.peserta)) {
+              semuaPeserta = res.peserta.map(normalisasiPeserta);
+              localStorage.setItem('sprint_peserta_lokal', JSON.stringify(semuaPeserta));
+              renderSemua();
+            }
+          } catch (_) { const q = getQueue(); q.push(payload); setQueue(q); }
         }
       });
     }
@@ -1108,7 +1143,7 @@
         const win = winMap.get(n);
         return {
           'Nomor Peserta': n,
-          'Waktu Kedatangan': p.waktu || '-',
+          'Waktu Kedatangan': p.waktuKedatangan || p.waktu || '-',
           'Nama Lengkap': p.nama || '-',
           'Alamat': p.alamat || '-',
           'Kecamatan': p.kecamatan || '-',
@@ -1138,13 +1173,80 @@
     function savePDF() {
       const rows = getRows7Kolom();
       if (!rows.length) { alert('Belum ada data peserta untuk disimpan ke PDF.'); return; }
+      const ring = getRingkasanTiket();
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-      doc.setFontSize(14); doc.setTextColor(7, 76, 86);
-      doc.text('REKAP REGISTRASI, KONTROL TIKET & PEMENANG — 1448 H', 14, 15);
+
+      doc.setFontSize(14);
+      doc.setTextColor(7, 76, 86);
+      doc.text('REKAP REGISTRASI, KEHADIRAN & KONTROL TIKET — 1448 H', 14, 14);
+
+      doc.setFontSize(9);
+      doc.setTextColor(70, 85, 95);
+      doc.text(`Dicetak: ${new Date().toLocaleString('id-ID')} • Rentang Tiket: 001–110 (11 PJ)`, 14, 20);
+
+      doc.autoTable({
+        startY: 24,
+        head: [[
+          'Total Tiket Terjual',
+          'Total Kehadiran',
+          'Total Tiket Lunas',
+          'Total Tiket Belum Lunas',
+          'Belum Terjual',
+          'Pemenang Sprint'
+        ]],
+        body: [[
+          String(ring.totalTerjual),
+          String(ring.totalKehadiran),
+          String(ring.totalLunas),
+          String(ring.totalBelumLunas),
+          String(ring.belumTerjual),
+          String(ring.totalPemenang)
+        ]],
+        theme: 'grid',
+        styles: { fontSize: 9, halign: 'center', fontStyle: 'bold', cellPadding: 2.5 },
+        headStyles: { fillColor: [181, 38, 43], textColor: [255, 255, 255] },
+        bodyStyles: { fillColor: [251, 244, 220], textColor: [7, 76, 86] }
+      });
+
       const headers = [['Nomor Peserta', 'Waktu Kedatangan', 'Nama Lengkap', 'Alamat', 'Kecamatan', 'Nomor HP', 'Hadiah']];
       const body = rows.map(r => headers[0].map(h => String(r[h] ?? '')));
-      doc.autoTable({ head: headers, body, startY: 22, styles: { fontSize: 8 }, headStyles: { fillColor: [7, 76, 86], textColor: [231, 200, 107] } });
+      doc.autoTable({
+        head: headers,
+        body,
+        startY: doc.lastAutoTable.finalY + 6,
+        styles: { fontSize: 8, cellPadding: 2 },
+        headStyles: { fillColor: [7, 76, 86], textColor: [231, 200, 107] },
+        alternateRowStyles: { fillColor: [242, 248, 249] }
+      });
+
+      const mapPeserta = new Map(semuaPeserta.map(p => [normNo(p.nomor), p]));
+      const kontrolBody = [];
+      for (let i = 1; i <= TOTAL_TIKET; i++) {
+        const n = normNo(i);
+        const p = mapPeserta.get(n);
+        kontrolBody.push([
+          n,
+          getPjByNomor(n),
+          p?.nama || 'Belum Terjual',
+          p?.hadir31Jan ? 'Hadir' : 'Belum',
+          p?.statusBayar || '-',
+          p?.metodeBayar || '-',
+          getWarnaTiket(p).toUpperCase()
+        ]);
+      }
+      doc.addPage();
+      doc.setFontSize(13);
+      doc.setTextColor(7, 76, 86);
+      doc.text('LAMPIRAN KONTROL TIKET 11 PJ (001–110)', 14, 14);
+      doc.autoTable({
+        head: [['No', 'PJ Tiket', 'Nama Peserta', 'Kehadiran', 'Status Bayar', 'Metode', 'Warna']],
+        body: kontrolBody,
+        startY: 20,
+        styles: { fontSize: 7.5, cellPadding: 1.6 },
+        headStyles: { fillColor: [7, 76, 86], textColor: [231, 200, 107] }
+      });
+
       doc.save(`Doorprize_1448H_${new Date().toISOString().slice(0, 10)}.pdf`);
     }
 
@@ -1309,7 +1411,7 @@
         if (pjFilter && pj !== pjFilter) return false;
         return !q || (p.nama || '').toLowerCase().includes(q) || normNo(p.nomor).includes(q) || pj.toLowerCase().includes(q) || (p.statusBayar || '').toLowerCase().includes(q) || (p.metodeBayar || '').toLowerCase().includes(q);
       });
-      document.getElementById('countKartuPeserta').textContent = semuaPeserta.length;
+      document.getElementById('countKartuPeserta').textContent = semuaPeserta.filter(p => String(p.nama || '').trim()).length;
       const container = document.getElementById('gridKartuPeserta');
       const winMap = new Map(semuaPemenang.map(p => [normNo(p.nomor), p]));
       if (!filtered.length) { container.innerHTML = '<div class="col-span-full py-10 text-center text-slate-400 text-xs italic">Belum ada data peserta.</div>'; return; }
@@ -1332,6 +1434,7 @@
                 ${p.metodeBayar}
               </button>
             </div>
+            <div class="text-[10px] opacity-80">🕒 ${p.waktuKedatangan || p.waktu || '-'}</div>
             <div class="text-[11px] font-bold">🎁 ${labelHadiah}</div>
           </div>`;
       }).join('');
@@ -1375,17 +1478,13 @@
     }
 
     function renderAdminTables() {
-      const terjual = semuaPeserta.filter(p => String(p.nama || '').trim());
-      const hadirCount = terjual.filter(p => p.hadir31Jan).length;
-      const lunasCount = terjual.filter(p => p.statusBayar === 'Lunas').length;
-      const belumLunasCount = Math.max(0, terjual.length - lunasCount);
-
-      document.getElementById('badgeHadir31').textContent = hadirCount;
-      document.getElementById('tblTotalPendaftaran').textContent = terjual.length;
-      document.getElementById('tblTotalKehadiran').textContent = hadirCount;
-      document.getElementById('tblTiketLunas').textContent = lunasCount;
-      document.getElementById('tblTiketBelumLunas').textContent = belumLunasCount;
-      document.getElementById('tblTotalPemenang').textContent = semuaPemenang.length;
+      const ring = getRingkasanTiket();
+      document.getElementById('badgeHadir31').textContent = ring.totalKehadiran;
+      document.getElementById('tblTotalPendaftaran').textContent = ring.totalTerjual;
+      document.getElementById('tblTotalKehadiran').textContent = ring.totalKehadiran;
+      document.getElementById('tblTiketLunas').textContent = ring.totalLunas;
+      document.getElementById('tblTiketBelumLunas').textContent = ring.totalBelumLunas;
+      document.getElementById('tblTotalPemenang').textContent = ring.totalPemenang;
 
       const qH = (document.getElementById('cariKehadiran31')?.value || '').toLowerCase();
       const filtered = semuaPeserta.filter(p => !qH || (p.nama || '').toLowerCase().includes(qH) || normNo(p.nomor).includes(qH) || normHp(p.noHp).includes(qH));
@@ -1397,6 +1496,7 @@
             <td class="py-2.5 px-3 font-extrabold">#${n}</td>
             <td class="py-2.5 px-3 font-bold">${p.nama || '-'}</td>
             <td class="py-2.5 px-3">${getPjByNomor(n)}</td>
+            <td class="py-2.5 px-3 font-mono text-[11px]">${p.waktuKedatangan || p.waktu || '-'}</td>
             <td class="py-2.5 px-3">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${p.statusBayar === 'Lunas' ? 'bg-yellow-200 text-yellow-900' : 'bg-slate-200 text-slate-800'}">
                 ${p.statusBayar} (${p.metodeBayar})
@@ -1414,19 +1514,19 @@
               </select>
             </td>
           </tr>`;
-      }).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate-400 italic">Belum ada peserta.</td></tr>';
+      }).join('') || '<tr><td colspan="7" class="py-6 text-center text-slate-400 italic">Belum ada peserta.</td></tr>';
     }
 
     function renderSemua() {
       syncPinUI(); renderNavigasi(); sinkronInputHadiahOtomatis();
+      const ring = getRingkasanTiket();
       const tersedia = getPesertaTersedia();
-      const hadirCount = semuaPeserta.filter(p => p.hadir31Jan && String(p.nama || '').trim()).length;
       const c1 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.hiburan1.kategori).length;
       const c2 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.hiburan2.kategori).length;
       const c3 = semuaPemenang.filter(p => p.kategori === KONFIG_SESI.utama.kategori).length;
 
-      document.getElementById('badgeTotalReg').textContent = semuaPeserta.filter(p => String(p.nama || '').trim()).length;
-      document.getElementById('statTotalPeserta').textContent = hadirCount;
+      document.getElementById('badgeTotalReg').textContent = ring.totalTerjual;
+      document.getElementById('statTotalPeserta').textContent = ring.totalKehadiran;
       document.getElementById('logRincianPeserta').textContent = `Siap sprint: ${tersedia.length} • Menang: ${semuaPemenang.length}`;
       document.getElementById('statSesi1').textContent = c1; document.getElementById('statSesi2').textContent = c2; document.getElementById('statUtama').textContent = c3;
       document.getElementById('infoSisa').textContent = `Tersedia: ${tersedia.length} nomor hadir`;
@@ -1501,7 +1601,7 @@
         confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 }, colors: ['#b5262b', '#e7c86b', '#0e7c8b', '#074c56'] });
 
         const labelHadiah = getLabelHadiahOtomatis(sesiAktif);
-        const dataBaru = { waktu: new Date().toISOString().replace('T', ' ').slice(0, 19), kategori: cfg.kategori, nomor: nomorWin, nama: pemenangTerpilih.nama, kecamatan: pemenangTerpilih.kecamatan || '-', hadiah: labelHadiah };
+        const dataBaru = { waktu: formatWaktuSekarang(), kategori: cfg.kategori, nomor: nomorWin, nama: pemenangTerpilih.nama, kecamatan: pemenangTerpilih.kecamatan || '-', hadiah: labelHadiah };
         semuaPemenang.push(dataBaru); pemenangTerpilih.hadiah = labelHadiah; renderSemua();
 
         document.getElementById('winNomor').textContent = dataBaru.nomor; document.getElementById('winNama').textContent = dataBaru.nama;
